@@ -1654,6 +1654,34 @@ let userEmail = "";
 let userProfile = {};
 let uploadedImages = { photo: "", signature: "" };
 
+function normApp(a) {
+  if (!a) return {};
+  return {
+    ...a,
+    refNo: a.refNo || a.referenceNumber || a.refNumber || a.referenceNo || a.id || "",
+    fullName: a.fullName || a.name || "",
+    fatherName: a.fatherName || a.fathersName || a.guardianName || "",
+    district: a.district || "",
+    block: a.block || a.developmentBlock || a.devBlock || "",
+    lac: a.lac || a.constituency || "",
+    mobile: a.mobile || a.phone || "",
+    whatsapp: a.whatsapp || a.whatsappNumber || "",
+    email: a.email || "",
+    status: a.status || "Pending",
+    pdfFileId: a.pdfFileId || a.pdfId || a.pdfFile || "",
+    photoFileId: a.photoFileId || a.photoId || "",
+    signatureFileId: a.signatureFileId || a.sigFileId || a.signatureId || "",
+    timestamp: a.timestamp || a.submittedAt || a.createdAt || ""
+  };
+}
+
+function formatShortDate(val) {
+  if (!val) return "";
+  const d = new Date(val);
+  if (isNaN(d.getTime())) return String(val);
+  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+}
+
 function calculateAgeFromDOB(dobStr) {
   if (!dobStr) return { age: null, ageGroup: "" };
   const dob = new Date(dobStr);
@@ -1708,7 +1736,7 @@ function showToast(msg, type = "info") {
   t.className = "toast " + type;
   t.textContent = msg;
   c.appendChild(t);
-  setTimeout(() => t.remove(), 4000);
+  setTimeout(() => t.remove(), 4500);
 }
 
 function setLoading(show, text = "Loading, please wait...") {
@@ -1979,7 +2007,8 @@ async function loadMyDashboard() {
   const box = document.getElementById("myDashboardContent");
   try {
     const res = await apiCall("getMyDashboard", { idToken }, false);
-    const apps = res.applications || (res.data && res.data.applications) || [];
+    const rawApps = res.applications || (res.data && res.data.applications) || [];
+    const apps = rawApps.map(normApp);
     if (!apps.length) {
       box.innerHTML = `<div class="card"><p>No applications submitted yet. Click <strong>New EOI Application</strong> to register.</p></div>`;
       return;
@@ -1988,12 +2017,12 @@ async function loadMyDashboard() {
       <thead><tr><th>Ref No</th><th>Full Name</th><th>District / Block</th><th>Submitted On</th><th>Status</th><th>PDF</th></tr></thead>
       <tbody>
         ${apps.map(a => `<tr>
-          <td><strong>${a.refNo}</strong></td>
+          <td><strong>${a.refNo || "-"}</strong></td>
           <td>${a.fullName}</td>
-          <td>${a.district} / ${a.block}</td>
-          <td>${a.timestamp || ""}</td>
+          <td>${a.district} / ${a.block || "-"}</td>
+          <td>${formatShortDate(a.timestamp)}</td>
           <td><span class="status-pill st-${(a.status||"pending").toLowerCase()}">${a.status}</span></td>
-          <td>${a.pdfFileId ? `<button class="btn btn-navy btn-sm" onclick="downloadDoc('${a.pdfFileId}','${a.refNo}.pdf')">Download PDF</button>` : "-"}</td>
+          <td>${a.pdfFileId ? `<button class="btn btn-navy btn-sm" onclick="downloadDoc('${a.pdfFileId}','${a.refNo || 'AJD_EOI'}.pdf','${a.refNo}')">Download PDF</button>` : "-"}</td>
         </tr>`).join("")}
       </tbody>
     </table></div>`;
@@ -2014,6 +2043,7 @@ async function submitEOI(e) {
     showToast("Please upload both Photo and Signature images.", "error");
     return;
   }
+  const blockVal = document.getElementById("f_block").value;
   const payload = {
     idToken,
     fullName: document.getElementById("f_fullName").value.trim(),
@@ -2028,16 +2058,22 @@ async function submitEOI(e) {
     whatsapp: document.getElementById("f_whatsapp").value.trim(),
     email: userProfile.email,
     district: document.getElementById("f_district").value,
-    block: document.getElementById("f_block").value,
+    block: blockVal,
+    developmentBlock: blockVal,
     lac: document.getElementById("f_lac").value.trim(),
     village: document.getElementById("f_village").value.trim(),
     postOffice: document.getElementById("f_po").value.trim(),
+    po: document.getElementById("f_po").value.trim(),
     policeStation: document.getElementById("f_ps").value.trim(),
+    ps: document.getElementById("f_ps").value.trim(),
     pinCode: document.getElementById("f_pin").value.trim(),
+    pin: document.getElementById("f_pin").value.trim(),
     voterId: document.getElementById("f_epic").value.trim(),
+    epic: document.getElementById("f_epic").value.trim(),
     education: document.getElementById("f_education").value,
     occupation: document.getElementById("f_occupation").value.trim(),
     preferredWing: document.getElementById("f_wing").value,
+    wing: document.getElementById("f_wing").value,
     referredBy: document.getElementById("f_referredBy").value.trim(),
     experience: document.getElementById("f_experience").value.trim(),
     motivation: document.getElementById("f_motivation").value.trim(),
@@ -2046,7 +2082,7 @@ async function submitEOI(e) {
   };
   try {
     const res = await apiCall("submitApplication", payload);
-    const refNo = res.refNo || (res.data && res.data.refNo) || "";
+    const refNo = res.refNo || res.referenceNumber || (res.data && (res.data.refNo || res.data.referenceNumber)) || "";
     showToast("Application submitted! Ref No: " + refNo, "success");
     document.getElementById("eoiForm").reset();
     document.getElementById("ageCalcDisplay").style.display = "none";
@@ -2060,15 +2096,41 @@ async function submitEOI(e) {
   }
 }
 
-async function downloadDoc(fileId, fileName) {
+async function downloadDoc(fileId, fileName, refNo = "") {
   try {
-    const res = await apiCall("getOfficialDocument", { idToken, fileId });
-    const b64 = res.base64 || (res.data && res.data.base64);
-    const mime = res.mimeType || (res.data && res.data.mimeType) || "application/pdf";
+    const res = await apiCall("getOfficialDocument", {
+      idToken,
+      fileId,
+      refNo,
+      referenceNumber: refNo,
+      docType: "pdf",
+      type: "pdf"
+    });
+    const d = res.data || res;
+    if (d.url || d.downloadUrl) {
+      window.open(d.url || d.downloadUrl, "_blank");
+      return;
+    }
+    const b64 = d.base64 || d.fileData || d.pdfBase64 || d.content;
+    if (!b64) {
+      throw new Error("PDF data not returned by server.");
+    }
+    const mime = d.mimeType || "application/pdf";
+    const byteChars = atob(b64);
+    const byteNums = new Array(byteChars.length);
+    for (let i = 0; i < byteChars.length; i++) {
+      byteNums[i] = byteChars.charCodeAt(i);
+    }
+    const blob = new Blob([new Uint8Array(byteNums)], { type: mime });
+    const blobUrl = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.href = `data:${mime};base64,${b64}`;
+    link.href = blobUrl;
     link.download = fileName || "AJD_Document.pdf";
+    document.body.appendChild(link);
     link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+    showToast("PDF downloaded!", "success");
   } catch (err) {
     showToast("Download failed: " + err.message, "error");
   }
@@ -2095,15 +2157,16 @@ async function loadOfficialApps() {
   const search = document.getElementById("offSearchInput").value.trim();
   try {
     const res = await apiCall("getOfficialApplications", { idToken, status, district, search });
-    const apps = res.applications || (res.data && res.data.applications) || [];
+    const rawApps = res.applications || (res.data && res.data.applications) || [];
+    const apps = rawApps.map(normApp);
     if (!apps.length) {
       body.innerHTML = `<tr><td colspan="6" style="text-align:center;">No matching applications found.</td></tr>`;
       return;
     }
     body.innerHTML = apps.map(a => `<tr>
-      <td><strong>${a.refNo}</strong></td>
+      <td><strong>${a.refNo || "-"}</strong></td>
       <td>${a.fullName}<br><small style="color:var(--muted);">${a.email||""}</small></td>
-      <td>${a.district} / ${a.block}</td>
+      <td>${a.district} / ${a.block || "-"}</td>
       <td>${a.mobile}</td>
       <td><span class="status-pill st-${(a.status||"pending").toLowerCase()}">${a.status}</span></td>
       <td><button class="btn btn-navy btn-sm" onclick="viewAppDetail('${a.refNo}')">Review</button></td>
@@ -2114,9 +2177,18 @@ async function loadOfficialApps() {
 }
 
 async function viewAppDetail(refNo) {
+  if (!refNo || refNo === "undefined") {
+    showToast("Reference number missing for this record.", "error");
+    return;
+  }
   try {
-    const res = await apiCall("getOfficialApplicationDetail", { idToken, refNo });
-    const a = res.application || (res.data && res.data.application) || res;
+    const res = await apiCall("getOfficialApplicationDetail", {
+      idToken,
+      refNo,
+      referenceNumber: refNo
+    });
+    const raw = res.application || (res.data && res.data.application) || res.data || res;
+    const a = normApp(raw);
     document.getElementById("modalTitle").textContent = `Application ${a.refNo} — ${a.fullName}`;
     document.getElementById("modalBody").innerHTML = `
       <div class="grid-2" style="font-size:13.5px;margin-bottom:16px;">
@@ -2128,7 +2200,7 @@ async function viewAppDetail(refNo) {
         <div><strong>Education / Occ:</strong> ${a.education||"-"} / ${a.occupation||"-"}</div>
       </div>
       <div style="margin-bottom:16px;">
-        ${a.pdfFileId ? `<button class="btn btn-outline btn-sm" onclick="downloadDoc('${a.pdfFileId}','${a.refNo}.pdf')">Download PDF</button>` : ""}
+        ${a.pdfFileId ? `<button class="btn btn-outline btn-sm" onclick="downloadDoc('${a.pdfFileId}','${a.refNo}.pdf','${a.refNo}')">Download PDF</button>` : ""}
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);">
         <button class="btn btn-success btn-sm" onclick="updateAppStatus('${a.refNo}','Approved')">Approve</button>
@@ -2147,7 +2219,7 @@ function closeModal() { document.getElementById("appModal").classList.remove("sh
 async function updateAppStatus(refNo, status) {
   const remarks = prompt(`Optional remarks for marking ${refNo} as ${status}:`, "") || "";
   try {
-    await apiCall("updateApplicationStatus", { idToken, refNo, status, remarks });
+    await apiCall("updateApplicationStatus", { idToken, refNo, referenceNumber: refNo, status, remarks });
     showToast(`Application ${refNo} marked ${status}`, "success");
     closeModal();
     loadOfficialApps();
@@ -2159,7 +2231,7 @@ async function updateAppStatus(refNo, status) {
 async function deleteMember(refNo) {
   if (!confirm(`Permanently remove record ${refNo}?`)) return;
   try {
-    await apiCall("removeMember", { idToken, refNo });
+    await apiCall("removeMember", { idToken, refNo, referenceNumber: refNo });
     showToast("Record removed", "success");
     closeModal();
     loadOfficialApps();
@@ -2369,7 +2441,7 @@ async function loadCandidateDashboard() {
     const d = res.data || res;
     const cand = d.candidate || userProfile.candidate || {};
     document.getElementById("candMeta").textContent = `${cand.fullName || ""} • ${cand.district || ""} (${cand.lac || ""})`;
-    const members = d.members || [];
+    const members = (d.members || []).map(normApp);
     const grievances = d.grievances || [];
     const events = d.events || [];
     document.getElementById("candMemberCount").textContent = members.length;
@@ -2408,7 +2480,7 @@ async function loadOfficialReports() {
     const list = res.reports || (res.data && res.data.reports) || [];
     if (!list.length) { body.innerHTML = '<tr><td colspan="5">No candidate ground reports yet.</td></tr>'; return; }
     body.innerHTML = list.map(r => `<tr>
-      <td>${r.timestamp || ""}</td>
+      <td>${formatShortDate(r.timestamp)}</td>
       <td><strong>${r.candidateName}</strong><br><small>${r.candidateEmail}</small></td>
       <td>${r.district} / ${r.lac}</td>
       <td><strong>${r.subject}</strong></td>
