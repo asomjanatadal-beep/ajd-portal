@@ -39,7 +39,7 @@
     }
 
     .wrap {
-      max-width: 940px;
+      max-width: 960px;
       margin: 24px auto 48px;
       padding: 0 16px;
     }
@@ -343,7 +343,6 @@
       border-left: 5px solid #16A34A;
     }
 
-    /* Digital Member Card */
     .member-card {
       border: 1.5px solid var(--ajd-border);
       border-radius: 14px;
@@ -399,8 +398,28 @@
     .badge.approved { background: #DCFCE7; color: #166534; }
     .badge.rejected, .badge.withdrawn { background: #FEE2E2; color: #991B1B; }
     .badge.review { background: #FEF3C7; color: #92400E; }
+    .badge.red { background: #FEE2E2; color: #B91C1C; }
 
-    /* Referral Box */
+    .event-card {
+      border: 1px solid var(--ajd-border);
+      border-left: 4px solid var(--ajd-red);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #FFFFFF;
+    }
+    .event-card.past {
+      border-left-color: #94A3B8;
+      background: #F8FAFC;
+    }
+    .event-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
     .referral-box {
       background: #EEF2FA;
       border: 1.5px solid #C7D2FE;
@@ -423,7 +442,6 @@
       font-size: 13px;
     }
 
-    /* Official Tabs & Stats */
     .tab-bar {
       display: flex;
       gap: 8px;
@@ -540,6 +558,7 @@
         <div class="nav-buttons">
           <button onclick="showApplication()">New Application</button>
           <button class="btn-light" onclick="loadDashboard()">My Dashboard</button>
+          <button class="btn-light" onclick="openEventsView()">Events &amp; Meetings</button>
           <button id="officialNavBtn" class="btn-light hidden" onclick="loadOfficialPanel()">Official Login</button>
           <button class="btn-light" onclick="signOut()">Sign Out</button>
         </div>
@@ -549,14 +568,56 @@
     </div>
   </div>
 
+  <!-- PUBLIC / MEMBER EVENTS FEED (Visible on Home + Events tab) -->
+  <div id="eventsSection" class="card">
+    <div class="card-header">
+      <div>
+        <h2>AJD Events &amp; Meetings</h2>
+        <p class="small">Central, District &amp; Block level public programmes and organisational meetings across Assam.</p>
+      </div>
+      <button class="secondary" onclick="loadEventsFeed()">Refresh Events</button>
+    </div>
+
+    <div class="row-3">
+      <div>
+        <label style="margin-top:0;">Show</label>
+        <select id="evFilterTime" onchange="renderEventsList()">
+          <option value="all">All Events</option>
+          <option value="upcoming">Upcoming Events</option>
+          <option value="past">Completed / Past Events</option>
+        </select>
+      </div>
+      <div>
+        <label style="margin-top:0;">Committee Level</label>
+        <select id="evFilterLevel" onchange="renderEventsList()">
+          <option value="">All Levels</option>
+          <option value="Central">Central</option>
+          <option value="District">District</option>
+          <option value="Block">Block</option>
+        </select>
+      </div>
+      <div>
+        <label style="margin-top:0;">District</label>
+        <select id="evFilterDistrict" onchange="renderEventsList()">
+          <option value="">All Districts</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Search Events</label>
+    <input id="evFilterSearch" placeholder="Search by title, venue, block..." oninput="renderEventsList()">
+
+    <div id="eventsListWrap" style="margin-top: 16px;">
+      <p class="small">Loading events...</p>
+    </div>
+  </div>
+
   <!-- APPLICATION FORM -->
   <div id="application" class="card hidden">
     <div class="card-header">
       <div>
         <h2>Applicant Registration Form</h2>
-        <p class="small">
-          Fields marked with * are required. Photo and signature can be any image format, max 10 MB each.
-        </p>
+        <p class="small">Fields marked with * are required. Photo and signature can be any image format, max 10 MB each.</p>
       </div>
     </div>
 
@@ -615,20 +676,26 @@
       <label>Voter ID / EPIC Number (Optional)</label>
       <input name="voterId" maxlength="30" placeholder="Optional">
 
-      <div class="section-title">2. Full Address &amp; Constituency Details</div>
+      <div class="section-title">2. Full Address &amp; Constituency Details (Assam)</div>
 
       <div class="row-3">
         <div>
           <label>District *</label>
-          <input name="district" required maxlength="100" placeholder="e.g., Kokrajhar">
+          <select name="district" id="formDistrict" required onchange="onFormDistrictChange()">
+            <option value="">Select District</option>
+          </select>
         </div>
         <div>
           <label>Assembly Constituency (LAC) *</label>
-          <input name="lac" required maxlength="100" placeholder="e.g., Kokrajhar East">
+          <select name="lac" id="formLac" required>
+            <option value="">Select District first</option>
+          </select>
         </div>
         <div>
-          <label>Block / GP / Ward *</label>
-          <input name="block" required maxlength="100" placeholder="Block, GP or Municipal Ward">
+          <label>Block / GP / Municipal Ward *</label>
+          <select name="block" id="formBlock" required>
+            <option value="">Select District first</option>
+          </select>
         </div>
       </div>
 
@@ -782,11 +849,174 @@
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzYy02k024EicVru6IXEevCZzinl4mD9_5TTeMJUdVPxMIZD_esaa_yuzSfEiGLGMc0cw/exec";
 const PORTAL_BASE_URL = "https://asomjanatadal-beep.github.io/ajd-portal/";
 
+const OFFICIAL_POSITIONS = [
+  "President",
+  "Working President",
+  "Vice President",
+  "General Secretary",
+  "Secretary",
+  "Organising Secretary",
+  "Treasurer",
+  "Spokesperson",
+  "Executive Member",
+  "Youth Wing Convenor",
+  "Women Wing Convenor",
+  "IT & Social Media Coordinator",
+  "Other"
+];
+
+// All 35 Assam Districts with Development Blocks & Assembly Constituencies (LACs)
+const ASSAM_DATA = {
+  "Bajali": {
+    blocks: ["Bajali", "Bhawanipur", "Jalah (Part)", "Pathsala Municipal Area"],
+    lacs: ["Bajali", "Bhabanipur-Sorbhog (Part)"]
+  },
+  "Baksa": {
+    blocks: ["Baksa", "Barama", "Dhamdhama", "Gobardhana", "Jalah", "Tihu-Barama"],
+    lacs: ["Baksa (ST)", "Barama (ST)", "Manas"]
+  },
+  "Barpeta": {
+    blocks: ["Barpeta", "Chakchaka", "Chenga", "Gomaphulbari", "Mandia", "Pakabetbari", "Rupshi", "Sarukhetri", "Barpeta Municipal Area"],
+    lacs: ["Barpeta (SC)", "Chenga", "Mandia", "Pakabetbari", "Srijangram (Part)"]
+  },
+  "Biswanath": {
+    blocks: ["Baghmara", "Behali", "Biswanath", "Chaiduar", "Pub-Chaiduar", "Sakomatha", "Sootea (Part)"],
+    lacs: ["Behali (SC)", "Biswanath", "Gohpur"]
+  },
+  "Bongaigaon": {
+    blocks: ["Boitamari", "Dangtol", "Manikpur", "Srijangram", "Tapattari", "Bongaigaon Municipal Area"],
+    lacs: ["Abhayapuri", "Bongaigaon", "Srijangram"]
+  },
+  "Cachar": {
+    blocks: ["Banskandi", "Barjalenga", "Binnakandi", "Borkhola", "Kalain", "Katigorah", "Lakhipur", "Narsingpur", "Palonghat", "Rajabazar", "Salchapra", "Silchar", "Sonai", "Tapang", "Udharbond", "Silchar Municipal Area"],
+    lacs: ["Barkhola", "Dholai (SC)", "Katigorah", "Lakhipur", "Silchar", "Sonai", "Udharbond"]
+  },
+  "Charaideo": {
+    blocks: ["Lakuwa", "Mahmara", "Sapekhati", "Sonari", "Sonari Municipal Area"],
+    lacs: ["Mahmora", "Sonari"]
+  },
+  "Chirang": {
+    blocks: ["Borobazar", "Manikpur (Part)", "Sidli-Chirang", "Kajalgaon Municipal Area"],
+    lacs: ["Bijni", "Sidli-Chirang (ST)"]
+  },
+  "Darrang": {
+    blocks: ["Bechimari", "Dalgaon-Sialmari", "Kalaigaon (Part)", "Pachim-Mangaldai", "Pub-Mangaldai", "Sipajhar", "Mangaldai Municipal Area"],
+    lacs: ["Dalgaon", "Mangaldai", "Sipajhar"]
+  },
+  "Dhemaji": {
+    blocks: ["Bordoloni", "Dhemaji", "Machkhowa", "Murkongselek", "Sissiborgaon", "Dhemaji Municipal Area"],
+    lacs: ["Dhemaji (ST)", "Jonai (ST)", "Sissiborgaon"]
+  },
+  "Dhubri": {
+    blocks: ["Agomani", "Bilasipara", "Birshing-Jarua", "Chapor-Salkocha", "Debitola", "Gauripur", "Golakganj", "Jamadarhat", "Mahamaya", "Nayeralga", "Rupshi", "Dhubri Municipal Area"],
+    lacs: ["Bilasipara", "Birsing Jarua", "Dhubri", "Gauripur", "Golakganj"]
+  },
+  "Dibrugarh": {
+    blocks: ["Barbaruah", "Joypur", "Khowang", "Lahowal", "Panitola", "Tengakhat", "Tingkhong", "Dibrugarh Municipal Area"],
+    lacs: ["Chabua-Lahowal", "Dibrugarh", "Duliajan", "Khowang", "Naharkatiya", "Tingkhong"]
+  },
+  "Dima Hasao": {
+    blocks: ["Diyungbra", "Harangajao", "Jatinga Valley (Maibang)", "New Sangbar", "Diyung Valley", "Haflong Municipal Area"],
+    lacs: ["Haflong (ST)"]
+  },
+  "Goalpara": {
+    blocks: ["Balijana", "Jaleswar", "Kharmuza", "Krishnai", "Kushdhowa", "Lakhipur", "Matia", "Rongjuli", "Goalpara Municipal Area"],
+    lacs: ["Dudhnoi (ST)", "Goalpara East", "Goalpara West (ST)", "Jaleswar"]
+  },
+  "Golaghat": {
+    blocks: ["Gomariguri", "Kakodonga", "Kathalguri", "Morongi", "Podumoni", "Sarupathar", "South Golaghat", "Golaghat Municipal Area"],
+    lacs: ["Bokakhat", "Dergaon", "Golaghat", "Khumtai", "Sarupathar"]
+  },
+  "Hailakandi": {
+    blocks: ["Algapur", "Hailakandi", "Katlicherra", "Lala", "South Hailakandi", "Hailakandi Municipal Area"],
+    lacs: ["Algapur-Katlicherra", "Hailakandi"]
+  },
+  "Hojai": {
+    blocks: ["Binakandi", "Dhalpukhuri", "Jugijan", "Lumding", "Odali", "Hojai Municipal Area"],
+    lacs: ["Binnakandi", "Hojai", "Lumding"]
+  },
+  "Jorhat": {
+    blocks: ["Baghchung", "Central Jorhat (Chipahikhola)", "Jorhat", "Jorhat East", "Kaliapani", "North West Jorhat", "Titabor", "Jorhat Municipal Area"],
+    lacs: ["Jorhat", "Mariani", "Teok", "Titabor"]
+  },
+  "Kamrup": {
+    blocks: ["Bangaon", "Bezera", "Bihdia-Jajikona", "Boko", "Chamaria", "Chhaygaon", "Chayani Barduar", "Goroimari", "Hajo", "Kamalpur", "Rani", "Rangia", "Rampur", "Sualkuchi"],
+    lacs: ["Boko-Chaygaon (ST)", "Chamaria", "Dispur (Part)", "Hajo-Sualkuchi (SC)", "Jalukbari (Part)", "Kamalpur", "Palasbari", "Rangia"]
+  },
+  "Kamrup Metropolitan": {
+    blocks: ["Chandrapur", "Dimoria", "Rani (Part)", "Guwahati Municipal Corporation (GMC)"],
+    lacs: ["Dimoria (SC)", "Dispur", "Guwahati Central", "Jalukbari", "New Guwahati"]
+  },
+  "Karbi Anglong": {
+    blocks: ["Bokajan", "Howraghat", "Langsomepi", "Lumbajong", "Nilip", "Rongmongwe", "Samelangso", "Diphu Municipal Area"],
+    lacs: ["Bokajan (ST)", "Diphu (ST)", "Howraghat (ST)", "Rongkhang (ST)"]
+  },
+  "Kokrajhar": {
+    blocks: ["Dotma", "Gossaigaon", "Hatidhura", "Kachugaon", "Kokrajhar", "Mahamaya (Part)", "Rupshi (Part)", "Kokrajhar Municipal Area"],
+    lacs: ["Baokhungri", "Dotma (ST)", "Gossaigaon", "Kokrajhar (ST)", "Parbatjhora"]
+  },
+  "Lakhimpur": {
+    blocks: ["Bihpuria", "Boginadi", "Dhakuakhana", "Ghilamara", "Karunabari", "Lakhimpur", "Narayanpur", "Nowboicha", "Telahi", "North Lakhimpur Municipal Area"],
+    lacs: ["Bihpuria", "Dhakuakhana (ST)", "Lakhimpur", "Nowboicha (SC)", "Ranganadi"]
+  },
+  "Majuli": {
+    blocks: ["Majuli", "Ujani Majuli", "Garamur Area"],
+    lacs: ["Majuli (ST)"]
+  },
+  "Morigaon": {
+    blocks: ["Bhurbandha", "Dolongghat", "Kapili", "Laharighat", "Mayong", "Moirabari", "Morigaon Municipal Area"],
+    lacs: ["Jagiroad (SC)", "Laharighat", "Morigaon"]
+  },
+  "Nagaon": {
+    blocks: ["Bajiagaon", "Barhampur", "Batadraba", "Dolongghat (Part)", "Juria", "Kampur", "Kathiatoli", "Khagarijan", "Laokhowa", "Pachim Kaliabor", "Pakimoria", "Pub Kaliabor", "Raha", "Rupahihat", "Nagaon Municipal Area"],
+    lacs: ["Barhampur", "Batadroba", "Dhing", "Kaliabor", "Nagaon-Batadraba", "Raha (SC)", "Rupohihat", "Samaguri"]
+  },
+  "Nalbari": {
+    blocks: ["Barbhag", "Barkhetri", "Borigog Banbhag", "Madhupur", "Paschim Nalbari", "Pub Nalbari", "Tihu", "Nalbari Municipal Area"],
+    lacs: ["Barkhetri", "Nalbari", "Tihu"]
+  },
+  "Sivasagar": {
+    blocks: ["Amguri", "Demow", "Gaurisagar", "Nazira", "Sivasagar", "Sivasagar Municipal Area"],
+    lacs: ["Demow", "Nazira", "Sibsagar"]
+  },
+  "Sonitpur": {
+    blocks: ["Balipara", "Bihaguri", "Borchola", "Dhekiajuli", "Gabhoru", "Naduar", "Rangapara", "Tezpur Municipal Area"],
+    lacs: ["Barchalla", "Dhekiajuli", "Naduar", "Rangapara", "Tezpur"]
+  },
+  "South Salmara-Mankachar": {
+    blocks: ["Fekamari", "Mankachar", "South Salmara", "Hatsingimari Area"],
+    lacs: ["Mankachar"]
+  },
+  "Sribhumi": {
+    blocks: ["Badarpur", "Dullavcherra", "Lowairpoa", "North Karimganj", "Patharkandi", "Ramkrishna Nagar", "South Karimganj", "Sribhumi Municipal Area"],
+    lacs: ["Karimganj North", "Karimganj South", "Patharkandi", "Ram Krishna Nagar (SC)"]
+  },
+  "Tamulpur": {
+    blocks: ["Goreswar", "Nagrijuli", "Tamulpur", "Tamulpur Municipal Area"],
+    lacs: ["Goreswar", "Tamulpur (ST)"]
+  },
+  "Tinsukia": {
+    blocks: ["Guijan", "Hapjan", "Itakhuli", "Kakopathar", "Margherita", "Sadiya", "Saikhowa", "Tinsukia Municipal Area"],
+    lacs: ["Digboi", "Doom Dooma", "Makum", "Margherita", "Sadiya", "Tinsukia"]
+  },
+  "Udalguri": {
+    blocks: ["Bechimari (Part)", "Bhergaon", "Kalaigaon", "Khoirabari", "Mazbat", "Paschim Mangaldai (Part)", "Rowta", "Udalguri", "Udalguri Municipal Area"],
+    lacs: ["Bhergaon", "Mazbat", "Tangla", "Udalguri (ST)"]
+  },
+  "West Karbi Anglong": {
+    blocks: ["Amri", "Chinthong", "Rongkhang", "Socheng", "Hamren Area"],
+    lacs: ["Baithalangso (ST)"]
+  }
+};
+
+const ALL_DISTRICTS = Object.keys(ASSAM_DATA).sort();
+
 let idToken = "";
 let googleClientId = "";
 let currentProfile = null;
 let officialRecords = [];
 let officialsList = [];
+let allEvents = [];
 
 async function callApi(action, payload = {}) {
   const res = await fetch(WEB_APP_URL, {
@@ -800,14 +1030,50 @@ async function callApi(action, payload = {}) {
   return json.data;
 }
 
+function populateDistrictSelect(selectEl, includeAllLabel) {
+  if (!selectEl) return;
+  let opts = `<option value="">${includeAllLabel || "Select District"}</option>`;
+  ALL_DISTRICTS.forEach(d => {
+    opts += `<option value="${safe(d)}">${safe(d)}</option>`;
+  });
+  selectEl.innerHTML = opts;
+}
+
+function onFormDistrictChange() {
+  const dist = document.getElementById("formDistrict").value;
+  const lacEl = document.getElementById("formLac");
+  const blockEl = document.getElementById("formBlock");
+
+  if (!dist || !ASSAM_DATA[dist]) {
+    lacEl.innerHTML = `<option value="">Select District first</option>`;
+    blockEl.innerHTML = `<option value="">Select District first</option>`;
+    return;
+  }
+
+  const lacs = ASSAM_DATA[dist].lacs;
+  const blocks = ASSAM_DATA[dist].blocks;
+
+  lacEl.innerHTML = `<option value="">Select Assembly Constituency</option>` +
+    lacs.map(l => `<option value="${safe(l)}">${safe(l)}</option>`).join("") +
+    `<option value="Other">Other</option>`;
+
+  blockEl.innerHTML = `<option value="">Select Block / Ward</option>` +
+    blocks.map(b => `<option value="${safe(b)}">${safe(b)}</option>`).join("") +
+    `<option value="Other">Other</option>`;
+}
+
 window.addEventListener("DOMContentLoaded", async () => {
-  // Capture ?ref=AS000100 from invite link
+  populateDistrictSelect(document.getElementById("formDistrict"), "Select District");
+  populateDistrictSelect(document.getElementById("evFilterDistrict"), "All Districts");
+
   const params = new URLSearchParams(window.location.search);
   const refParam = (params.get("ref") || "").trim().toUpperCase();
   if (refParam) {
     const refInput = document.getElementById("referredByInput");
     if (refInput) refInput.value = refParam;
   }
+
+  loadEventsFeed();
 
   try {
     const config = await callApi("getConfig");
@@ -848,7 +1114,9 @@ async function onGoogleLogin(response) {
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("userBox").classList.remove("hidden");
 
-    const roleTag = currentProfile.isOfficial ? ` (${currentProfile.role})` : "";
+    const roleTag = currentProfile.isOfficial
+      ? ` (${currentProfile.role}${currentProfile.position ? " — " + currentProfile.position : ""})`
+      : "";
     document.getElementById("signedInAs").textContent =
       "Signed in as " + currentProfile.email + roleTag;
 
@@ -867,11 +1135,7 @@ async function onGoogleLogin(response) {
 function previewFile(input, imgId) {
   const img = document.getElementById(imgId);
   const file = input.files && input.files[0];
-  if (!file) {
-    img.style.display = "none";
-    img.src = "";
-    return;
-  }
+  if (!file) { img.style.display = "none"; img.src = ""; return; }
   const url = URL.createObjectURL(file);
   img.onload = () => URL.revokeObjectURL(url);
   img.src = url;
@@ -884,6 +1148,13 @@ function showApplication() {
   document.getElementById("application").classList.remove("hidden");
 }
 
+function openEventsView() {
+  clearError();
+  hidePanels();
+  document.getElementById("eventsSection").classList.remove("hidden");
+  loadEventsFeed();
+}
+
 function statusBadgeClass(status) {
   const s = String(status || "").toLowerCase();
   if (s === "approved") return "badge approved";
@@ -893,11 +1164,83 @@ function statusBadgeClass(status) {
 }
 
 /************************************************************
- APPLICANT DASHBOARD (STATUS, DIGITAL CARD, PDF & REFERRALS)
+ EVENTS FEED (FOR ALL MEMBERS & HOME PAGE)
+************************************************************/
+async function loadEventsFeed() {
+  const wrap = document.getElementById("eventsListWrap");
+  try {
+    allEvents = await callApi("getEvents");
+    renderEventsList();
+  } catch (err) {
+    wrap.innerHTML = `<p class="small">Could not load events right now.</p>`;
+  }
+}
+
+function renderEventsList() {
+  const wrap = document.getElementById("eventsListWrap");
+  const timeFilter = document.getElementById("evFilterTime").value;
+  const levelFilter = document.getElementById("evFilterLevel").value;
+  const distFilter = document.getElementById("evFilterDistrict").value;
+  const q = (document.getElementById("evFilterSearch").value || "").trim().toLowerCase();
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  const filtered = allEvents.filter(ev => {
+    const isPast = ev.date && ev.date < today;
+    if (timeFilter === "upcoming" && isPast) return false;
+    if (timeFilter === "past" && !isPast) return false;
+    if (levelFilter && ev.level !== levelFilter) return false;
+    if (distFilter && ev.district !== distFilter) return false;
+    if (q) {
+      const hay = [ev.title, ev.eventType, ev.district, ev.block, ev.venue, ev.description].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  // Sort: upcoming first (closest date), then past
+  filtered.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  if (!filtered.length) {
+    wrap.innerHTML = "<p class='small'>No events or meetings match your selected filter.</p>";
+    return;
+  }
+
+  wrap.innerHTML = filtered.map(ev => {
+    const isPast = ev.date && ev.date < today;
+    const areaText = ev.level === "Central"
+      ? "All Assam (Central)"
+      : ev.level === "District"
+        ? ev.district + " District"
+        : ev.district + " / " + ev.block;
+
+    return `
+      <div class="event-card ${isPast ? 'past' : ''}">
+        <div class="event-meta">
+          <span class="badge ${isPast ? '' : 'red'}">${isPast ? 'Completed' : 'Upcoming'}</span>
+          <span class="badge">${safe(ev.level)} Level</span>
+          <span class="badge">${safe(ev.eventType)}</span>
+        </div>
+        <h3 style="margin:4px 0;">${safe(ev.title)}</h3>
+        <p class="small">
+          <b>Date:</b> ${safe(ev.date)} ${ev.time ? "&bull; <b>Time:</b> " + safe(ev.time) : ""}
+          &bull; <b>Area:</b> ${safe(areaText)}
+        </p>
+        <p class="small"><b>Venue:</b> ${safe(ev.venue)}</p>
+        ${ev.description ? `<p style="font-size:13px;margin-top:6px;">${safe(ev.description)}</p>` : ""}
+        <p class="small" style="margin-top:6px;">Posted by: ${safe(ev.postedByRole || "Official")}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+/************************************************************
+ APPLICANT DASHBOARD
 ************************************************************/
 async function loadDashboard() {
   clearError();
   hidePanels();
+  document.getElementById("eventsSection").classList.remove("hidden");
   const box = document.getElementById("dashboard");
   box.classList.remove("hidden");
   box.innerHTML = "<p>Loading your dashboard...</p>";
@@ -1013,7 +1356,7 @@ function copyInviteLink() {
 }
 
 /************************************************************
- OFFICIAL LOGIN PANEL (SUPER ADMIN, CENTRAL, DISTRICT, BLOCK)
+ OFFICIAL LOGIN PANEL
 ************************************************************/
 async function loadOfficialPanel() {
   clearError();
@@ -1023,10 +1366,18 @@ async function loadOfficialPanel() {
   box.innerHTML = "<p>Loading Official Panel...</p>";
 
   try {
-    officialRecords = await callApi("getOfficialApplications");
+    const promises = [
+      callApi("getOfficialApplications"),
+      callApi("getEvents")
+    ];
     if (currentProfile && currentProfile.isSuperAdmin) {
-      officialsList = await callApi("getOfficials");
+      promises.push(callApi("getOfficials"));
     }
+    const results = await Promise.all(promises);
+    officialRecords = results[0];
+    allEvents = results[1];
+    if (results[2]) officialsList = results[2];
+
     renderOfficialPanel("apps");
   } catch (err) {
     box.classList.add("hidden");
@@ -1040,9 +1391,8 @@ function renderOfficialPanel(activeTab) {
   const review = officialRecords.filter(r => r.status === "Under Review").length;
   const approved = officialRecords.filter(r => r.status === "Approved").length;
 
-  let scopeLabel = currentProfile.role;
-  if (currentProfile.assignedDistrict) scopeLabel += " — " + currentProfile.assignedDistrict;
-  if (currentProfile.assignedBlock) scopeLabel += " / " + currentProfile.assignedBlock;
+  let scopeLabel = currentProfile.role + (currentProfile.position ? " — " + currentProfile.position : "");
+  if (currentProfile.assignedDistrict) scopeLabel += " (" + currentProfile.assignedDistrict + (currentProfile.assignedBlock ? " / " + currentProfile.assignedBlock : "") + ")";
 
   const box = document.getElementById("officialPanel");
   box.innerHTML = `
@@ -1054,13 +1404,15 @@ function renderOfficialPanel(activeTab) {
       <span class="badge">${safe(currentProfile.role)}</span>
     </div>
 
-    ${currentProfile.isSuperAdmin ? `
-      <div class="tab-bar">
-        <button class="${activeTab === 'apps' ? 'btn-navy' : 'secondary'}" onclick="renderOfficialPanel('apps')">Applications (${total})</button>
+    <div class="tab-bar">
+      <button class="${activeTab === 'apps' ? 'btn-navy' : 'secondary'}" onclick="renderOfficialPanel('apps')">Applications (${total})</button>
+      <button class="${activeTab === 'events' ? 'btn-navy' : 'secondary'}" onclick="renderOfficialPanel('events')">Post &amp; Manage Events (${allEvents.length})</button>
+      ${currentProfile.isSuperAdmin ? `
         <button class="${activeTab === 'officials' ? 'btn-navy' : 'secondary'}" onclick="renderOfficialPanel('officials')">Manage Officials (${officialsList.length})</button>
-      </div>
-    ` : ""}
+      ` : ""}
+    </div>
 
+    <!-- TAB 1: APPLICATIONS -->
     <div id="officialAppsTab" class="${activeTab === 'apps' ? '' : 'hidden'}">
       <div class="stats-grid">
         <div class="stat-box red"><div class="stat-num">${total}</div><div class="stat-lbl">Total in Scope</div></div>
@@ -1091,51 +1443,282 @@ function renderOfficialPanel(activeTab) {
       <div id="officialDetailBox" class="hidden" style="margin-top: 20px;"></div>
     </div>
 
-    <div id="officialManageTab" class="${activeTab === 'officials' ? '' : 'hidden'}">
-      <h3>Add or Update Committee Official</h3>
-      <p class="small">Officials sign in with their own Google Account (Gmail) and automatically see only their assigned region.</p>
+    <!-- TAB 2: EVENTS & MEETINGS -->
+    <div id="officialEventsTab" class="${activeTab === 'events' ? '' : 'hidden'}">
+      <h3>Post New Event / Meeting</h3>
+      <p class="small">Events posted here appear on all members' Home / Events feed.</p>
 
       <div class="row">
         <div>
-          <label>Official Gmail Address *</label>
-          <input id="offEmail" placeholder="example@gmail.com">
+          <label>Event Title *</label>
+          <input id="evTitle" placeholder="e.g., District Workers Meeting">
         </div>
         <div>
-          <label>Official Full Name</label>
-          <input id="offName" placeholder="Full Name">
+          <label>Event Type *</label>
+          <select id="evType">
+            <option>Public Meeting</option>
+            <option>Committee Meeting</option>
+            <option>Public Rally</option>
+            <option>Membership Drive</option>
+            <option>Online Meeting</option>
+            <option>Other</option>
+          </select>
         </div>
       </div>
 
       <div class="row-3">
         <div>
-          <label>Committee Level *</label>
-          <select id="offRole">
-            <option>Central Committee</option>
-            <option>District Committee</option>
-            <option>Block Committee</option>
+          <label>Event Level *</label>
+          <select id="evLevel" onchange="onEventLevelChange()" ${(!currentProfile.isSuperAdmin && currentProfile.role !== 'Central Committee') ? 'disabled' : ''}>
+            <option value="Central">Central</option>
+            <option value="District">District</option>
+            <option value="Block">Block</option>
           </select>
         </div>
-        <div>
-          <label>Assigned District (for District / Block)</label>
-          <input id="offDistrict" placeholder="e.g., Kokrajhar">
+        <div id="evDistWrap" class="hidden">
+          <label>District *</label>
+          <select id="evDistrict" onchange="onEventDistrictChange()"></select>
         </div>
-        <div>
-          <label>Assigned Block / LAC (for Block)</label>
-          <input id="offBlock" placeholder="e.g., Kokrajhar East">
+        <div id="evBlockWrap" class="hidden">
+          <label>Block *</label>
+          <select id="evBlock"></select>
         </div>
       </div>
 
-      <button class="btn-navy" onclick="addOrUpdateOfficial()">Save Official</button>
+      <div class="row">
+        <div>
+          <label>Event Date *</label>
+          <input type="date" id="evDate">
+        </div>
+        <div>
+          <label>Event Time</label>
+          <input id="evTime" placeholder="e.g., 11:00 AM">
+        </div>
+      </div>
 
-      <h3 style="margin-top:24px;">Active &amp; Disabled Officials</h3>
-      <div class="table-wrap" id="officialsListWrap"></div>
+      <label>Venue / Location *</label>
+      <input id="evVenue" placeholder="Address, Town Hall, or Online Link">
+
+      <label>Description / Agenda</label>
+      <textarea id="evDesc" placeholder="Brief details about the meeting or programme"></textarea>
+
+      <button class="btn-navy" onclick="submitNewEvent()">Publish Event</button>
+
+      <h3 style="margin-top:24px;">All Posted Events</h3>
+      <div id="officialEventsListWrap"></div>
     </div>
+
+    <!-- TAB 3: MANAGE OFFICIALS (SUPER ADMIN ONLY) -->
+    ${currentProfile.isSuperAdmin ? `
+      <div id="officialManageTab" class="${activeTab === 'officials' ? '' : 'hidden'}">
+        <h3>Add or Update Committee Official</h3>
+        <p class="small">Select Committee Level and Position. District &amp; Block dropdowns appear automatically only when needed.</p>
+
+        <div class="row">
+          <div>
+            <label>Official Gmail Address *</label>
+            <input id="offEmail" placeholder="example@gmail.com">
+          </div>
+          <div>
+            <label>Official Full Name</label>
+            <input id="offName" placeholder="Full Name">
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Committee Level *</label>
+            <select id="offRole" onchange="onOffRoleChange()">
+              <option value="Central Committee">Central Committee</option>
+              <option value="District Committee">District Committee</option>
+              <option value="Block Committee">Block Committee</option>
+            </select>
+          </div>
+          <div>
+            <label>Official Position *</label>
+            <select id="offPosition">
+              ${OFFICIAL_POSITIONS.map(p => `<option value="${safe(p)}">${safe(p)}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div id="offDistWrap" class="hidden">
+            <label>Assigned District *</label>
+            <select id="offDistrict" onchange="onOffDistrictChange()"></select>
+          </div>
+          <div id="offBlockWrap" class="hidden">
+            <label>Assigned Block *</label>
+            <select id="offBlock"></select>
+          </div>
+        </div>
+
+        <button class="btn-navy" style="margin-top:14px;" onclick="addOrUpdateOfficial()">Save Official</button>
+
+        <h3 style="margin-top:24px;">Active &amp; Disabled Officials</h3>
+        <div class="table-wrap" id="officialsListWrap"></div>
+      </div>
+    ` : ""}
   `;
 
   if (activeTab === "apps") filterOfficialTable();
-  if (activeTab === "officials" && currentProfile.isSuperAdmin) renderOfficialsList();
+  if (activeTab === "events") initOfficialEventsTab();
+  if (activeTab === "officials" && currentProfile.isSuperAdmin) {
+    populateDistrictSelect(document.getElementById("offDistrict"), "Select District");
+    onOffRoleChange();
+    renderOfficialsList();
+  }
 }
 
+/************************************************************
+ DYNAMIC OFFICIAL DROPDOWNS
+************************************************************/
+function onOffRoleChange() {
+  const role = document.getElementById("offRole").value;
+  const distWrap = document.getElementById("offDistWrap");
+  const blockWrap = document.getElementById("offBlockWrap");
+
+  if (role === "Central Committee") {
+    distWrap.classList.add("hidden");
+    blockWrap.classList.add("hidden");
+  } else if (role === "District Committee") {
+    distWrap.classList.remove("hidden");
+    blockWrap.classList.add("hidden");
+  } else if (role === "Block Committee") {
+    distWrap.classList.remove("hidden");
+    blockWrap.classList.remove("hidden");
+    onOffDistrictChange();
+  }
+}
+
+function onOffDistrictChange() {
+  const dist = document.getElementById("offDistrict").value;
+  const blockEl = document.getElementById("offBlock");
+  if (!dist || !ASSAM_DATA[dist]) {
+    blockEl.innerHTML = `<option value="">Select District first</option>`;
+    return;
+  }
+  blockEl.innerHTML = `<option value="">Select Block</option>` +
+    ASSAM_DATA[dist].blocks.map(b => `<option value="${safe(b)}">${safe(b)}</option>`).join("") +
+    `<option value="Other">Other</option>`;
+}
+
+/************************************************************
+ OFFICIAL EVENTS TAB LOGIC
+************************************************************/
+function initOfficialEventsTab() {
+  populateDistrictSelect(document.getElementById("evDistrict"), "Select District");
+  const evLevelEl = document.getElementById("evLevel");
+
+  if (currentProfile.role === "District Committee") {
+    evLevelEl.value = "District";
+    document.getElementById("evDistrict").value = currentProfile.assignedDistrict;
+    document.getElementById("evDistrict").disabled = true;
+  } else if (currentProfile.role === "Block Committee") {
+    evLevelEl.value = "Block";
+    document.getElementById("evDistrict").value = currentProfile.assignedDistrict;
+    document.getElementById("evDistrict").disabled = true;
+    onEventDistrictChange();
+    document.getElementById("evBlock").value = currentProfile.assignedBlock;
+    document.getElementById("evBlock").disabled = true;
+  }
+
+  onEventLevelChange();
+  renderOfficialEventsList();
+}
+
+function onEventLevelChange() {
+  const lvl = document.getElementById("evLevel").value;
+  const distWrap = document.getElementById("evDistWrap");
+  const blockWrap = document.getElementById("evBlockWrap");
+
+  if (lvl === "Central") {
+    distWrap.classList.add("hidden");
+    blockWrap.classList.add("hidden");
+  } else if (lvl === "District") {
+    distWrap.classList.remove("hidden");
+    blockWrap.classList.add("hidden");
+  } else {
+    distWrap.classList.remove("hidden");
+    blockWrap.classList.remove("hidden");
+    onEventDistrictChange();
+  }
+}
+
+function onEventDistrictChange() {
+  const dist = document.getElementById("evDistrict").value;
+  const blockEl = document.getElementById("evBlock");
+  if (!dist || !ASSAM_DATA[dist]) {
+    blockEl.innerHTML = `<option value="">Select District first</option>`;
+    return;
+  }
+  blockEl.innerHTML = `<option value="">Select Block</option>` +
+    ASSAM_DATA[dist].blocks.map(b => `<option value="${safe(b)}">${safe(b)}</option>`).join("") +
+    `<option value="Other">Other</option>`;
+}
+
+async function submitNewEvent() {
+  clearError();
+  const ev = {
+    title: document.getElementById("evTitle").value,
+    eventType: document.getElementById("evType").value,
+    level: document.getElementById("evLevel").value,
+    district: document.getElementById("evDistrict").value,
+    block: document.getElementById("evBlock").value,
+    date: document.getElementById("evDate").value,
+    time: document.getElementById("evTime").value,
+    venue: document.getElementById("evVenue").value,
+    description: document.getElementById("evDesc").value
+  };
+
+  try {
+    await callApi("createEvent", { event: ev });
+    allEvents = await callApi("getEvents");
+    renderOfficialPanel("events");
+    alert("Event published!");
+  } catch (err) {
+    showError(err);
+  }
+}
+
+function renderOfficialEventsList() {
+  const wrap = document.getElementById("officialEventsListWrap");
+  if (!allEvents.length) {
+    wrap.innerHTML = "<p class='small'>No events posted yet.</p>";
+    return;
+  }
+  wrap.innerHTML = allEvents.slice().reverse().map(ev => {
+    const canDel = currentProfile.isSuperAdmin || (ev.postedByEmail || "").toLowerCase() === currentProfile.email.toLowerCase();
+    return `
+      <div class="event-card">
+        <div class="event-meta">
+          <span class="badge">${safe(ev.level)}</span>
+          <span class="badge">${safe(ev.eventType)}</span>
+          <span class="small">${safe(ev.date)} ${safe(ev.time)}</span>
+        </div>
+        <b>${safe(ev.title)}</b> — <span class="small">${safe(ev.venue)}</span>
+        ${ev.district ? `<div class="small">Area: ${safe(ev.district)}${ev.block ? " / " + safe(ev.block) : ""}</div>` : ""}
+        ${canDel ? `<div style="margin-top:8px;"><button class="secondary" style="padding:5px 10px;" onclick="removePostedEvent('${safe(ev.eventId)}')">Delete Event</button></div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+async function removePostedEvent(eventId) {
+  if (!confirm("Delete this event?")) return;
+  clearError();
+  try {
+    await callApi("deleteEvent", { eventId });
+    allEvents = allEvents.filter(e => e.eventId !== eventId);
+    renderOfficialEventsList();
+  } catch (err) {
+    showError(err);
+  }
+}
+
+/************************************************************
+ OFFICIAL APPLICATIONS TABLE & DETAIL
+************************************************************/
 function filterOfficialTable() {
   const q = (document.getElementById("officialSearch").value || "").trim().toLowerCase();
   const st = document.getElementById("officialStatusFilter").value;
@@ -1253,9 +1836,7 @@ async function saveOfficialStatus(referenceId) {
 }
 
 async function deleteMember(referenceId) {
-  if (!confirm("Are you sure you want to permanently remove member " + referenceId + " and trash their documents?")) {
-    return;
-  }
+  if (!confirm("Are you sure you want to permanently remove member " + referenceId + " and trash their documents?")) return;
   clearError();
   try {
     await callApi("removeMember", { referenceId });
@@ -1305,7 +1886,7 @@ function renderOfficialsList() {
         <tr>
           <th>Gmail</th>
           <th>Name</th>
-          <th>Role</th>
+          <th>Committee &amp; Position</th>
           <th>Assigned Area</th>
           <th>Status</th>
           <th>Action</th>
@@ -1316,7 +1897,7 @@ function renderOfficialsList() {
           <tr>
             <td>${safe(o.email)}</td>
             <td>${safe(o.name || "-")}</td>
-            <td><b>${safe(o.role)}</b></td>
+            <td><b>${safe(o.role)}</b>${o.position ? "<br><span class='small'>" + safe(o.position) + "</span>" : ""}</td>
             <td>${safe(o.district || "All Assam")}${o.block ? " / " + safe(o.block) : ""}</td>
             <td><span class="${o.status === 'Active' ? 'badge approved' : 'badge rejected'}">${safe(o.status)}</span></td>
             <td><button class="secondary" style="margin:0;padding:5px 10px;" onclick="deleteOfficial('${safe(o.email)}')">Remove</button></td>
@@ -1333,6 +1914,7 @@ async function addOrUpdateOfficial() {
     email: document.getElementById("offEmail").value,
     name: document.getElementById("offName").value,
     role: document.getElementById("offRole").value,
+    position: document.getElementById("offPosition").value,
     district: document.getElementById("offDistrict").value,
     block: document.getElementById("offBlock").value,
     status: "Active"
@@ -1418,7 +2000,7 @@ document.getElementById("appForm").addEventListener("submit", async event => {
 });
 
 /************************************************************
- UNIVERSAL IMAGE READER (Supports any image format up to 10 MB)
+ UNIVERSAL IMAGE READER & FILE HELPERS
 ************************************************************/
 function readUpload(file) {
   return new Promise((resolve, reject) => {
@@ -1490,13 +2072,14 @@ function signOut() {
   document.getElementById("officialNavBtn").classList.add("hidden");
   clearError();
   hidePanels();
+  document.getElementById("eventsSection").classList.remove("hidden");
   if (window.google && google.accounts && google.accounts.id) {
     google.accounts.id.disableAutoSelect();
   }
 }
 
 function hidePanels() {
-  ["application", "result", "dashboard", "officialPanel"].forEach(id => {
+  ["application", "result", "dashboard", "officialPanel", "eventsSection"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
 }
