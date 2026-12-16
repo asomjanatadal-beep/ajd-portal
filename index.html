@@ -44,6 +44,128 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
 
+    /* Top Live Progress Bar */
+    .top-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      z-index: 9999;
+      background: linear-gradient(90deg, var(--red), #F59E0B, var(--navy));
+      transition: width 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .top-progress.active { opacity: 1; }
+
+    /* Global Action Loader Overlay */
+    .global-loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 26, 60, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 9500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .global-loader.open { display: flex; }
+    .loader-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 30px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border-top: 4px solid var(--red);
+      max-width: 340px;
+      width: 100%;
+    }
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid var(--navy-soft);
+      border-top-color: var(--red);
+      border-right-color: var(--navy);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+    .spinner-sm {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid var(--navy-soft);
+      border-top-color: var(--red);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Skeleton Shimmer */
+    .skeleton {
+      background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* Floating Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 9600;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+    }
+    .toast {
+      background: var(--navy-dark);
+      color: var(--white);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      border-left: 5px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: slideIn 0.25s ease;
+    }
+    .toast.ok { border-left-color: #22C55E; }
+    .toast.err { border-left-color: var(--red); background: #7F1D1D; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Scroll To Top Button */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      border: 2px solid var(--white);
+      box-shadow: var(--shadow-md);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .scroll-top-btn.show { display: flex; }
+    .scroll-top-btn:hover { background: var(--red); transform: translateY(-2px); }
+
     /* Tricolor Top Strip */
     .tricolor-bar {
       height: 5px;
@@ -135,11 +257,7 @@
       display: block;
       white-space: nowrap;
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-    }
+    .nav-links { display: flex; align-items: center; gap: 2px; }
     .nav-link {
       padding: 7px 10px;
       font-size: 13px;
@@ -150,7 +268,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .nav-link:hover { color: var(--navy); background: var(--navy-soft); }
+    .nav-link:hover, .nav-link.active { color: var(--navy); background: var(--navy-soft); }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .btn {
@@ -190,8 +308,6 @@
       cursor: pointer;
       color: var(--navy);
     }
-
-    /* Mobile Drawer */
     .mobile-menu {
       display: none;
       background: var(--white);
@@ -276,12 +392,7 @@
       letter-spacing: -0.5px;
     }
     .hero h2 span { color: #FCA5A5; }
-    .hero-lead {
-      font-size: 16px;
-      color: #DBEAFE;
-      margin-bottom: 24px;
-      max-width: 580px;
-    }
+    .hero-lead { font-size: 16px; color: #DBEAFE; margin-bottom: 24px; max-width: 580px; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
     .hero-stats {
       display: grid;
@@ -293,7 +404,7 @@
     .stat-box strong { display: block; font-size: 22px; font-weight: 800; color: var(--white); }
     .stat-box span { font-size: 12px; color: #BFDBFE; }
 
-    /* Portal Access Card in Hero */
+    /* Portal Access Card */
     .portal-card {
       background: var(--white);
       color: var(--text);
@@ -349,6 +460,10 @@
     .card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
     .card p { font-size: 13.8px; color: var(--muted); }
 
+    /* Smooth Reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
     /* District Explorer */
     .explorer-box {
       background: var(--white);
@@ -358,14 +473,7 @@
       box-shadow: var(--shadow-sm);
     }
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .chip {
-      background: var(--navy-soft);
-      color: var(--navy);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
+    .chip { background: var(--navy-soft); color: var(--navy); padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
     .chip.red { background: var(--red-soft); color: var(--red); }
 
     /* Events Section */
@@ -402,26 +510,14 @@
     }
     .event-card.central { border-left-color: var(--red); }
     .event-card.block { border-left-color: #0284C7; }
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
     .badge-navy { background: var(--navy-soft); color: var(--navy); }
     .badge-red { background: var(--red-soft); color: var(--red); }
     .badge-green { background: var(--green-soft); color: var(--green); }
     .badge-amber { background: var(--amber-soft); color: var(--amber); }
 
     /* FAQ Accordion */
-    .faq-item {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
+    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
     .faq-q {
       width: 100%;
       text-align: left;
@@ -436,12 +532,7 @@
       align-items: center;
       cursor: pointer;
     }
-    .faq-a {
-      display: none;
-      padding: 0 20px 16px;
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .faq-a { display: none; padding: 0 20px 16px; font-size: 14px; color: var(--muted); }
     .faq-item.open .faq-a { display: block; }
 
     /* Workspace Panel */
@@ -512,9 +603,15 @@
       font-size: 14px;
       background: var(--white);
     }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      outline: none;
-      border-color: var(--navy);
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--navy); }
+    .img-preview {
+      margin-top: 8px;
+      max-width: 140px;
+      max-height: 140px;
+      border-radius: 10px;
+      border: 2px solid var(--navy);
+      object-fit: cover;
+      display: none;
     }
     .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
     .check-pill {
@@ -631,10 +728,23 @@
     }
     @media (max-width: 640px) {
       .form-grid, .grid-2, .eoi-body { grid-template-columns: 1fr; }
+      .toast-container { left: 16px; right: 16px; bottom: 16px; }
     }
   </style>
 </head>
 <body>
+  <!-- Top Progress Bar & Global Loader -->
+  <div class="top-progress" id="topProgress"></div>
+  <div class="global-loader" id="globalLoader">
+    <div class="loader-card">
+      <div class="spinner"></div>
+      <div id="globalLoaderText" style="font-weight:700; color:var(--navy); font-size:15px;">Loading, please wait...</div>
+      <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Axom Jonota Dol Digital Portal</div>
+    </div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑</button>
+
   <div class="tricolor-bar"></div>
 
   <!-- Top Announcement Ticker -->
@@ -669,7 +779,7 @@
         </div>
       </div>
 
-      <nav class="nav-links">
+      <nav class="nav-links" id="desktopNav">
         <a class="nav-link" href="#about">About AJD</a>
         <a class="nav-link" href="#vision">Vision</a>
         <a class="nav-link" href="#structure">Districts</a>
@@ -728,8 +838,9 @@
           <h3>AJD Digital Portal Login</h3>
           <p class="sub">Sign in securely with your Google Account to apply, check status, or access Official Committee tools.</p>
           <div id="joinHintBanner" class="alert alert-info">Step 1: Sign in with your Google Account below to open the EOI Application Form.</div>
-          <div id="googleBtnWrap" style="min-height:46px; display:flex; align-items:center;">
-            <span style="font-size:13px; color:#6B7280;">Loading Google Sign-In...</span>
+          <div id="googleBtnWrap" style="min-height:48px; display:flex; align-items:center; gap:10px;">
+            <span class="spinner-sm"></span>
+            <span style="font-size:13px; color:#4B5563; font-weight:600;">Connecting to AJD Sign-In...</span>
           </div>
           <div id="referralBanner" class="alert alert-info" style="margin-top:12px;"></div>
           <div class="role-list">
@@ -794,7 +905,9 @@
 
           <!-- TAB 1: MY DASHBOARD -->
           <div id="tab-dashboard">
-            <div id="dashLoading" style="color:var(--muted); font-size:14px;">Loading your dashboard...</div>
+            <div id="dashLoading" style="display:flex; align-items:center; gap:10px; color:var(--muted); font-size:14px;">
+              <span class="spinner-sm"></span> Loading your dashboard...
+            </div>
             <div id="dashEmpty" class="hidden">
               <div class="card" style="text-align:center; padding:34px;">
                 <h3>No Application Submitted Yet</h3>
@@ -888,8 +1001,16 @@
 
               <div class="form-section-title">Part 2: Contact &amp; Full Address (Assam)</div>
               <div class="form-grid">
-                <div class="form-group"><label>Mobile Number *</label><input type="tel" id="f_mobile" required pattern="[0-9]{10}" placeholder="10-digit mobile number" /></div>
-                <div class="form-group"><label>WhatsApp Number *</label><input type="tel" id="f_whatsapp" required pattern="[0-9]{10}" placeholder="10-digit WhatsApp number" /></div>
+                <div class="form-group"><label>Mobile Number *</label><input type="tel" id="f_mobile" required pattern="[0-9]{10}" placeholder="10-digit mobile number" oninput="syncWhatsappIfChecked()" /></div>
+                <div class="form-group">
+                  <label style="display:flex; justify-content:space-between; align-items:center;">
+                    <span>WhatsApp Number *</span>
+                    <span style="font-weight:500; font-size:12px; color:var(--navy); cursor:pointer;">
+                      <input type="checkbox" id="sameAsMobile" onchange="syncWhatsappIfChecked()" /> Same as Mobile
+                    </span>
+                  </label>
+                  <input type="tel" id="f_whatsapp" required pattern="[0-9]{10}" placeholder="10-digit WhatsApp number" />
+                </div>
                 <div class="form-group">
                   <label>District *</label>
                   <select id="f_district" required onchange="onFormDistrictChange()">
@@ -977,11 +1098,13 @@
               <div class="form-grid">
                 <div class="form-group">
                   <label>Passport Size Photo (JPG/PNG/WebP, max 10MB) *</label>
-                  <input type="file" id="f_photo" accept="image/*" required />
+                  <input type="file" id="f_photo" accept="image/*" required onchange="previewImage(this, 'photoPreview')" />
+                  <img id="photoPreview" class="img-preview" alt="Photo Preview" />
                 </div>
                 <div class="form-group">
                   <label>Signature Image (White background, max 10MB) *</label>
-                  <input type="file" id="f_signature" accept="image/*" required />
+                  <input type="file" id="f_signature" accept="image/*" required onchange="previewImage(this, 'sigPreview')" />
+                  <img id="sigPreview" class="img-preview" style="max-height:80px;" alt="Signature Preview" />
                 </div>
               </div>
 
@@ -1161,17 +1284,17 @@
         <p>Axom Jonota Dol (<span class="assamese">অসম জনতা দল</span>) stands for accountable regional leadership, dignified livelihoods, and democratic participation from every village and ward.</p>
       </div>
       <div class="grid-3">
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon red">🏛️</div>
           <h3>Central Committee</h3>
           <p>State-level leadership shaping policy, vision, constitutional transparency, and statewide coordination across Assam.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon">🗺️</div>
           <h3>35 District Committees</h3>
           <p>Dedicated district teams verifying local applications, addressing regional grievances, and organizing district conventions.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon red">🤝</div>
           <h3>Block &amp; LAC Committees</h3>
           <p>Grassroots organizers at the Block, GP, and Ward level connecting directly with families, youth, and farmers.</p>
@@ -1189,32 +1312,32 @@
         <p>Practical, people-first priorities designed around Assam's real economic, social, and cultural needs.</p>
       </div>
       <div class="grid-3">
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon">💼</div>
           <h3>1. Youth Jobs &amp; Skill Assam</h3>
           <p>Transparent recruitment, local entrepreneurship support, MSME credit access, and modern skill hubs in every district.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon red">🌾</div>
           <h3>2. Farmers &amp; Flood Resilience</h3>
           <p>Scientific flood &amp; erosion mitigation, fair MSP procurement, cold-storage networks, and agri-processing cooperatives.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon">🏥</div>
           <h3>3. Quality Schools &amp; Healthcare</h3>
           <p>Upgraded government schools, mother-tongue &amp; digital education, and equipped primary health centres in remote blocks.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon red">⚖️</div>
           <h3>4. Clean Digital Governance</h3>
           <p>Zero-tolerance toward corruption, citizen-auditable public works, and fast digital grievance redressal.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon">🛡️</div>
           <h3>5. Land, Identity &amp; Culture</h3>
           <p>Protecting indigenous land rights, preserving Assam's diverse linguistic &amp; cultural heritage, and ensuring social harmony.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon red">👩‍💼</div>
           <h3>6. Women &amp; SHG Empowerment</h3>
           <p>Direct market linkages for Women Self-Help Groups, handloom weavers, and safe public spaces across towns and villages.</p>
@@ -1231,7 +1354,7 @@
         <h2>Explore All 35 Districts, LACs &amp; Blocks</h2>
         <p>Select any district of Assam below to view its mapped Assembly Constituencies (LACs) and Development Blocks.</p>
       </div>
-      <div class="explorer-box">
+      <div class="explorer-box reveal">
         <div class="form-group" style="max-width:420px; margin:0 auto;">
           <label for="publicDistSelect">Choose Assam District</label>
           <select id="publicDistSelect" onchange="renderPublicDistrictExplorer()"></select>
@@ -1276,7 +1399,10 @@
         <input type="text" id="evSearchFilter" placeholder="Search event or venue..." oninput="renderPublicEvents()" />
       </div>
       <div class="grid-3" id="publicEventsGrid">
-        <div class="card" style="grid-column:1/-1; text-align:center;">Loading events...</div>
+        <!-- Skeleton Loading Cards -->
+        <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div>
+        <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div>
+        <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div>
       </div>
     </div>
   </section>
@@ -1290,17 +1416,17 @@
         <p>Completely free, paperless, and transparent digital onboarding.</p>
       </div>
       <div class="grid-3">
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon red">1</div>
           <h3>Sign In &amp; Fill EOI Form</h3>
           <p>Sign in using your Google Account, enter your personal &amp; address details, choose your District/LAC/Block, and upload your Photo &amp; Signature.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon">2</div>
           <h3>Committee Verification</h3>
           <p>Your local Block, District, or Central Committee reviews your application transparently inside the Official Panel.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon red">3</div>
           <h3>Get Digital Card &amp; PDF</h3>
           <p>Access your unique Reference ID (e.g. AS000100), download your AJD Tricolor Self-Declaration PDF, and invite others via your referral link.</p>
@@ -1440,13 +1566,72 @@
       events: []
     };
 
+    // =========================================================================
+    // LOADING & TOAST HELPERS
+    // =========================================================================
+    let activeRequests = 0;
+    function startTopProgress() {
+      activeRequests++;
+      const bar = document.getElementById('topProgress');
+      bar.classList.add('active');
+      bar.style.width = '72%';
+    }
+    function stopTopProgress() {
+      activeRequests = Math.max(0, activeRequests - 1);
+      if (activeRequests === 0) {
+        const bar = document.getElementById('topProgress');
+        bar.style.width = '100%';
+        setTimeout(() => { bar.classList.remove('active'); bar.style.width = '0%'; }, 250);
+      }
+    }
+    function showGlobalLoader(text = 'Loading, please wait...') {
+      document.getElementById('globalLoaderText').textContent = text;
+      document.getElementById('globalLoader').classList.add('open');
+    }
+    function hideGlobalLoader() {
+      document.getElementById('globalLoader').classList.remove('open');
+    }
+    function showToast(msg, type = 'ok') {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:800;">✕</button>`;
+      box.appendChild(el);
+      setTimeout(() => { if (el.parentElement) el.remove(); }, 5000);
+    }
+
+    // =========================================================================
+    // INIT & SCROLL UX
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
+      startTopProgress();
       populateAllDistrictDropdowns();
       renderPublicDistrictExplorer();
       checkReferralParam();
-      await loadPublicEvents();
-      await initConfigAndAuth();
+      initScrollAnimations();
+      await Promise.all([loadPublicEvents(), initConfigAndAuth()]);
+      stopTopProgress();
     });
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('scrollTopBtn').classList.toggle('show', window.scrollY > 360);
+      const sections = ['about', 'vision', 'structure', 'events', 'join-guide', 'faq'];
+      let current = '';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 130) current = id;
+      }
+      document.querySelectorAll('#desktopNav .nav-link').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+
+    function initScrollAnimations() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
 
     function checkReferralParam() {
       const ref = new URLSearchParams(window.location.search).get('ref');
@@ -1482,16 +1667,21 @@
     }
 
     async function apiCall(action, payload = {}) {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, idToken: state.idToken, ...payload })
-      });
-      const data = await res.json();
-      if (!data.ok && data.error && /token|expired|sign in/i.test(data.error) && state.idToken) {
-        signOut(true);
+      startTopProgress();
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, idToken: state.idToken, ...payload })
+        });
+        const data = await res.json();
+        if (!data.ok && data.error && /token|expired|sign in/i.test(data.error) && state.idToken) {
+          signOut(true);
+        }
+        return data;
+      } finally {
+        stopTopProgress();
       }
-      return data;
     }
 
     function extractClientId(obj) {
@@ -1516,7 +1706,7 @@
           state.clientId = cid;
           initGoogleButton();
         } else {
-          document.getElementById('googleBtnWrap').innerHTML = `<span style="color:#B91C1C;font-size:13px;">${cfg.error || 'Google Client ID not returned by server. Please refresh.'}</span>`;
+          document.getElementById('googleBtnWrap').innerHTML = `<span style="color:#B91C1C;font-size:13px;">${cfg.error || 'Google Client ID unavailable. Please refresh.'}</span>`;
         }
       } catch (e) {
         document.getElementById('googleBtnWrap').innerHTML = '<span style="color:#B91C1C;font-size:13px;">Could not reach AJD server. Please refresh.</span>';
@@ -1537,7 +1727,10 @@
         callback: async (resp) => {
           state.idToken = resp.credential;
           localStorage.setItem('ajd_id_token', state.idToken);
+          showGlobalLoader('Signing you in securely...');
           await handlePostSignIn();
+          hideGlobalLoader();
+          showToast('Signed in successfully!', 'ok');
         }
       });
       google.accounts.id.renderButton(
@@ -1601,8 +1794,9 @@
       document.getElementById('heroOfficialBtn').classList.add('hidden');
       document.getElementById('tabBtn-official').classList.add('hidden');
       document.getElementById('navLoginBtn').textContent = 'Member / Official Login';
-      if (!silent && window.google?.accounts?.id) {
-        google.accounts.id.disableAutoSelect();
+      if (!silent) {
+        showToast('Signed out.', 'ok');
+        if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
       }
     }
 
@@ -1612,9 +1806,7 @@
 
     function highlightLoginCard(showJoinHint = false) {
       const card = document.getElementById('portalCard');
-      if (showJoinHint) {
-        document.getElementById('joinHintBanner').classList.add('show');
-      }
+      if (showJoinHint) document.getElementById('joinHintBanner').classList.add('show');
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
       card.classList.add('pulse-highlight');
       setTimeout(() => card.classList.remove('pulse-highlight'), 1800);
@@ -1646,6 +1838,7 @@
     }
 
     function showAlert(msg, type = 'ok') {
+      showToast(msg, type === 'err' ? 'err' : 'ok');
       const el = document.getElementById('wsAlert');
       el.className = `alert show alert-${type}`;
       el.textContent = msg;
@@ -1653,12 +1846,12 @@
     }
 
     async function loadMyDashboard() {
-      document.getElementById('dashLoading').classList.remove('hidden');
+      document.getElementById('dashLoading').style.display = 'flex';
       document.getElementById('dashEmpty').classList.add('hidden');
       document.getElementById('dashContent').classList.add('hidden');
 
       const res = await apiCall('getMyDashboard');
-      document.getElementById('dashLoading').classList.add('hidden');
+      document.getElementById('dashLoading').style.display = 'none';
 
       const app = res.application || (res.applications && res.applications[0]);
       if (!res.ok || !app) {
@@ -1703,9 +1896,7 @@
         showAlert('PDF not found for this application.', 'err');
         return;
       }
-      const btn = document.getElementById('dashPdfBtn');
-      btn.disabled = true;
-      btn.textContent = 'Preparing PDF...';
+      showGlobalLoader('Generating your Official PDF...');
       try {
         const res = await apiCall('getOfficialDocument', { fileId: state.myApp.pdfFileId, referenceId: state.myApp.referenceId, docType: 'pdf' });
         if (res.ok && res.dataUrl) {
@@ -1713,13 +1904,28 @@
           a.href = res.dataUrl;
           a.download = res.fileName || `${state.myApp.referenceId}_Self_Declaration.pdf`;
           a.click();
+          showToast('PDF downloaded!', 'ok');
         } else {
           showAlert(res.error || 'Could not download PDF.', 'err');
         }
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Download Official PDF';
+        hideGlobalLoader();
       }
+    }
+
+    // Form UX Helpers
+    function syncWhatsappIfChecked() {
+      if (document.getElementById('sameAsMobile').checked) {
+        document.getElementById('f_whatsapp').value = document.getElementById('f_mobile').value;
+      }
+    }
+    function previewImage(input, imgId) {
+      const img = document.getElementById(imgId);
+      const file = input.files && input.files[0];
+      if (!file) { img.style.display = 'none'; return; }
+      const reader = new FileReader();
+      reader.onload = (e) => { img.src = e.target.result; img.style.display = 'block'; };
+      reader.readAsDataURL(file);
     }
 
     function onFormDistrictChange() {
@@ -1765,14 +1971,13 @@
       e.preventDefault();
       const btn = document.getElementById('submitAppBtn');
       btn.disabled = true;
-      btn.textContent = 'Submitting & Generating PDF...';
+      showGlobalLoader('Submitting Application & Creating Official PDF...');
 
       try {
         const photoFile = document.getElementById('f_photo').files[0];
         const sigFile = document.getElementById('f_signature').files[0];
         const photo = await normalizeImageToJpeg(photoFile, 900);
         const sig = await normalizeImageToJpeg(sigFile, 700);
-
         const areas = Array.from(document.querySelectorAll('#participationChecks input:checked')).map(c => c.value);
 
         const payload = {
@@ -1810,8 +2015,10 @@
 
         const res = await apiCall('submitApplication', payload);
         if (res.ok) {
-          showAlert(`Application submitted successfully! Reference ID: ${res.referenceId}`, 'ok');
+          showAlert(`Application submitted! Reference ID: ${res.referenceId}`, 'ok');
           document.getElementById('appForm').reset();
+          document.getElementById('photoPreview').style.display = 'none';
+          document.getElementById('sigPreview').style.display = 'none';
           await loadMyDashboard();
           openWorkspaceTab('dashboard');
         } else {
@@ -1820,8 +2027,8 @@
       } catch (err) {
         showAlert(err.message || 'Error submitting form.', 'err');
       } finally {
+        hideGlobalLoader();
         btn.disabled = false;
-        btn.textContent = 'Submit Official Application';
       }
     }
 
@@ -1836,7 +2043,7 @@
 
     async function loadOfficialApplications() {
       const tbody = document.getElementById('offAppsTbody');
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Loading applications...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;"><span class="spinner-sm"></span> Loading applications...</td></tr>';
       const res = await apiCall('getOfficialApplications');
       if (!res.ok) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#DC2626;">${res.error || 'Error loading'}</td></tr>`;
@@ -1874,7 +2081,7 @@
     async function openAppDetail(refId) {
       document.getElementById('detailModal').classList.add('open');
       document.getElementById('modalTitle').textContent = `Application: ${refId}`;
-      document.getElementById('modalBody').innerHTML = 'Loading full details...';
+      document.getElementById('modalBody').innerHTML = '<div style="text-align:center;padding:24px;"><span class="spinner-sm"></span> Loading applicant record...</div>';
 
       const res = await apiCall('getOfficialApplicationDetail', { referenceId: refId });
       if (!res.ok) {
@@ -1914,25 +2121,29 @@
     }
 
     async function changeAppStatus(refId, status) {
+      showGlobalLoader(`Updating ${refId} to ${status}...`);
       const res = await apiCall('updateApplicationStatus', { referenceId: refId, status });
+      hideGlobalLoader();
       if (res.ok) {
         closeModal();
         showAlert(`${refId} updated to ${status}.`, 'ok');
         loadOfficialApplications();
       } else {
-        alert(res.error || 'Update failed');
+        showToast(res.error || 'Update failed', 'err');
       }
     }
 
     async function deleteMemberRecord(refId) {
       if (!confirm(`Are you sure you want to permanently remove ${refId}? This will delete their record and files.`)) return;
+      showGlobalLoader(`Removing ${refId}...`);
       const res = await apiCall('removeMember', { referenceId: refId });
+      hideGlobalLoader();
       if (res.ok) {
         closeModal();
         showAlert(`Member ${refId} removed.`, 'ok');
         loadOfficialApplications();
       } else {
-        alert(res.error || 'Could not remove member.');
+        showToast(res.error || 'Could not remove member.', 'err');
       }
     }
 
@@ -1972,7 +2183,7 @@
 
     async function loadOfficials() {
       const tbody = document.getElementById('officialsTbody');
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Loading officials...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;"><span class="spinner-sm"></span> Loading officials...</td></tr>';
       const res = await apiCall('getOfficials');
       if (!res.ok) {
         tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">${res.error}</td></tr>`;
@@ -1995,8 +2206,7 @@
 
     async function saveOfficialForm(e) {
       e.preventDefault();
-      const btn = document.getElementById('saveOfficialBtn');
-      btn.disabled = true;
+      showGlobalLoader('Saving Committee Official...');
       const role = document.getElementById('o_role').value;
       const res = await apiCall('saveOfficial', {
         email: document.getElementById('o_email').value.trim(),
@@ -2007,7 +2217,7 @@
         block: role === 'Block Committee' ? document.getElementById('o_block').value : '',
         status: 'Active'
       });
-      btn.disabled = false;
+      hideGlobalLoader();
       if (res.ok) {
         showAlert('Committee Official saved successfully.', 'ok');
         e.target.reset();
@@ -2020,7 +2230,9 @@
 
     async function deleteOfficial(email) {
       if (!confirm(`Remove official ${email}?`)) return;
+      showGlobalLoader('Removing official...');
       const res = await apiCall('removeOfficial', { email });
+      hideGlobalLoader();
       if (res.ok) {
         showAlert('Official removed.', 'ok');
         loadOfficials();
@@ -2102,8 +2314,7 @@
 
     async function createEventForm(e) {
       e.preventDefault();
-      const btn = document.getElementById('createEventBtn');
-      btn.disabled = true;
+      showGlobalLoader('Publishing Event...');
       const res = await apiCall('createEvent', {
         title: document.getElementById('e_title').value.trim(),
         level: document.getElementById('e_level').value,
@@ -2114,7 +2325,7 @@
         venue: document.getElementById('e_venue').value.trim(),
         description: document.getElementById('e_desc').value.trim()
       });
-      btn.disabled = false;
+      hideGlobalLoader();
       if (res.ok) {
         showAlert('Event published successfully!', 'ok');
         e.target.reset();
@@ -2127,7 +2338,9 @@
 
     async function removeEvent(eventId) {
       if (!confirm('Delete this event?')) return;
+      showGlobalLoader('Deleting event...');
       const res = await apiCall('deleteEvent', { eventId });
+      hideGlobalLoader();
       if (res.ok) {
         showAlert('Event deleted.', 'ok');
         await loadPublicEvents();
