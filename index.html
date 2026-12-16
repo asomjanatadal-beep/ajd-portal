@@ -44,7 +44,6 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
 
-    /* Top Live Progress Bar */
     .top-progress {
       position: fixed;
       top: 0;
@@ -58,7 +57,6 @@
     }
     .top-progress.active { opacity: 1; }
 
-    /* Global Action Loader Overlay */
     .global-loader {
       position: fixed;
       inset: 0;
@@ -763,7 +761,6 @@
     </div>
   </section>
 
-  <!-- Authenticated Workspace Area -->
   <section id="workspaceArea">
     <div class="container">
       <div class="workspace-shell">
@@ -908,7 +905,7 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label>Development Block / GP / Municipal Ward *</label>
+                  <label>Development Block *</label>
                   <select id="f_block" required>
                     <option value="">Select District First</option>
                   </select>
@@ -1084,7 +1081,7 @@
                     </select>
                   </div>
                   <div class="form-group hidden" id="o_blockWrap">
-                    <label>Assigned Block / LAC *</label>
+                    <label>Assigned Block *</label>
                     <select id="o_block">
                       <option value="">Select District First</option>
                     </select>
@@ -1127,7 +1124,7 @@
                       <option value="All Assam">All Assam</option>
                     </select>
                   </div>
-                  <div class="form-group"><label>Block / Place *</label><input type="text" id="e_block" required placeholder="e.g. Guwahati / Kokrajhar East" /></div>
+                  <div class="form-group"><label>Block / Place *</label><input type="text" id="e_block" required placeholder="e.g. Guwahati / Kokrajhar" /></div>
                   <div class="form-group"><label>Date *</label><input type="date" id="e_date" required /></div>
                   <div class="form-group"><label>Time *</label><input type="text" id="e_time" required placeholder="e.g. 11:00 AM" /></div>
                   <div class="form-group"><label>Venue / Location *</label><input type="text" id="e_venue" required placeholder="Hall / Field / Address" /></div>
@@ -1198,8 +1195,8 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Statewide Presence</span>
-        <h2>Explore All 35 Districts, LACs &amp; Blocks</h2>
-        <p>Select any district of Assam below to view its mapped Assembly Constituencies (LACs) and Development Blocks.</p>
+        <h2>Explore All 35 Districts, LACs &amp; Official Blocks</h2>
+        <p>Select any district of Assam below to view its mapped Assembly Constituencies (LACs) and Official Development Blocks.</p>
       </div>
       <div class="explorer-box reveal">
         <div class="form-group" style="max-width:420px; margin:0 auto;">
@@ -1212,7 +1209,7 @@
             <div class="chip-wrap" id="pubLacChips"></div>
           </div>
           <div>
-            <h4 style="color:var(--red); font-size:15px;">Development Blocks / Urban Areas</h4>
+            <h4 style="color:var(--red); font-size:15px;">Official Development Blocks</h4>
             <div class="chip-wrap" id="pubBlockChips"></div>
           </div>
         </div>
@@ -1347,41 +1344,42 @@
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzYy02k024EicVru6IXEevCZzinl4mD9_5TTeMJUdVPxMIZD_esaa_yuzSfEiGLGMc0cw/exec';
 
+    // Exact Official 35 Districts of Assam & Official Development Blocks
     const ASSAM_DATA = {
-      "Bajali": { lacs: ["Bajali", "Bhawanipur-Sorbhog"], blocks: ["Bajali", "Jalah", "Bhawanipur", "Pathsala Municipal"] },
-      "Baksa": { lacs: ["Tamulpur", "Barama", "Chapaguri", "Manas"], blocks: ["Baksa", "Barama", "Gobardhana", "Jalah", "Dhamdhama"] },
-      "Barpeta": { lacs: ["Barpeta", "Chenga", "Pakabetbari", "Mandia", "Srijangram"], blocks: ["Barpeta", "Chenga", "Gobindapur", "Mandia", "Pakabetbari", "Ruposhi", "Gomaphulbari"] },
-      "Biswanath": { lacs: ["Biswanath", "Behali", "Gohpur"], blocks: ["Biswanath", "Baghmara", "Behali", "Chaiduar", "Pub Chaiduar", "Sakomatha", "Sootea"] },
-      "Bongaigaon": { lacs: ["Bongaigaon", "Abhayapuri"], blocks: ["Boitamari", "Dangtol", "Manikpur", "Srijangram", "Tapattary"] },
+      "Bajali": { lacs: ["Bajali", "Bhawanipur-Sorbhog"], blocks: ["Bajali", "Bhabanipur"] },
+      "Baksa": { lacs: ["Tamulpur", "Barama", "Chapaguri", "Manas"], blocks: ["Barama", "Baska", "Dhamdhama", "Jalah"] },
+      "Barpeta": { lacs: ["Barpeta", "Chenga", "Pakabetbari", "Mandia", "Srijangram"], blocks: ["Barpeta", "Chakchaka", "Chenga", "Gobardhana", "Gomaphulbari", "Mandia", "Pakabetbari", "Ruposhi", "Sarukhetri"] },
+      "Biswanath": { lacs: ["Biswanath", "Behali", "Gohpur"], blocks: ["Baghmara", "Behali", "Biswanath", "Chaiduar", "Naduar", "Pub Chaiduar", "Sakomatha", "Sootea"] },
+      "Bongaigaon": { lacs: ["Bongaigaon", "Abhayapuri"], blocks: ["Boitamari", "Dangtol", "Srijangram", "Tapattary"] },
       "Cachar": { lacs: ["Silchar", "Sonai", "Dholai", "Udharbond", "Lakhipur", "Barkhola", "Katigorah"], blocks: ["Banskandi", "Barjalenga", "Binnakandi", "Borkhola", "Kalain", "Katigorah", "Lakhipur", "Narsingpur", "Palonghat", "Rajabazar", "Salchapra", "Silchar", "Sonai", "Tapang", "Udharbond"] },
-      "Charaideo": { lacs: ["Sonari", "Mahmora"], blocks: ["Lakuwa", "Mahmora", "Sapekhati", "Sonari"] },
-      "Chirang": { lacs: ["Sidli-Chirang", "Bijni"], blocks: ["Borobazar", "Manikpur", "Sidli-Chirang"] },
-      "Darrang": { lacs: ["Mangaldoi", "Sipajhar", "Dalgaon"], blocks: ["Bechimari", "Dalgaon-Sialmari", "Kalaigaon", "Pachim Mangaldai", "Pub Mangaldai", "Sipajhar"] },
+      "Charaideo": { lacs: ["Sonari", "Mahmora"], blocks: ["Lakuwa", "Sapekhati", "Sonari", "West Abhaipur"] },
+      "Chirang": { lacs: ["Sidli-Chirang", "Bijni"], blocks: ["Borobazar", "Manikpur", "Manikpur Part", "Sidli-Chirang"] },
+      "Darrang": { lacs: ["Mangaldoi", "Sipajhar", "Dalgaon"], blocks: ["Bechimari", "Dalgaon-Sialmari", "Goreswar", "Khoirabari", "Pachim-Mangaldai", "Pub-Mangaldai", "Sipajhar"] },
       "Dhemaji": { lacs: ["Dhemaji", "Jonai", "Sissiborgaon"], blocks: ["Bordoloni", "Dhemaji", "Machkhowa", "Murkongselek", "Sissiborgaon"] },
-      "Dhubri": { lacs: ["Dhubri", "Gauripur", "Golakganj", "Bilasipara", "Birsing Jarua"], blocks: ["Agomani", "Bilasipara", "Birshing Jarua", "Chapor-Salkocha", "Debattar Hasdaha", "Gauripur", "Golakganj", "Jamadarhat", "Mahamaya", "Nayeralga", "Rupshi"] },
+      "Dhubri": { lacs: ["Dhubri", "Gauripur", "Golakganj", "Bilasipara", "Birsing Jarua"], blocks: ["Agomani", "Bilasipara", "Birshing-Jarua", "Chapar Salkocha", "Debitola", "Gauripur", "Golakganj", "Hatidhura", "Mahamaya", "Nayeralga", "Rupshi"] },
       "Dibrugarh": { lacs: ["Dibrugarh", "Khowang", "Chabua-Lahowal", "Duliajan", "Tingkhong", "Naharkatia"], blocks: ["Barbaruah", "Joypur", "Khowang", "Lahoal", "Panitola", "Tengakhat", "Tingkhong"] },
-      "Dima Hasao": { lacs: ["Haflong"], blocks: ["Diyungbra", "Harangajao", "Jatinga Valley", "New Sangbar", "Maibang"] },
-      "Goalpara": { lacs: ["Goalpara West", "Goalpara East", "Dudhnoi", "Jaleswar"], blocks: ["Balijana", "Jaleswar", "Kharmuza", "Kuchdhowa", "Krishnai", "Lakhipur", "Matia", "Rongjuli"] },
-      "Golaghat": { lacs: ["Golaghat", "Dergaon", "Bokakhat", "Khumtai", "Sarupathar"], blocks: ["Golaghat Central", "Golaghat East", "Golaghat North", "Golaghat South", "Golaghat West", "Gamariguri", "Kakodonga", "Morongi"] },
+      "Dima Hasao": { lacs: ["Haflong"], blocks: ["Diyang Valley", "Diyungbra", "Harangajao", "Jatinga Valley", "New Sangbar"] },
+      "Goalpara": { lacs: ["Goalpara West", "Goalpara East", "Dudhnoi", "Jaleswar"], blocks: ["Balijana", "Jaleswar", "Kharmuza", "Krishnai", "Kuchdhowa", "Lakhipur", "Matia", "Rongjuli"] },
+      "Golaghat": { lacs: ["Golaghat", "Dergaon", "Bokakhat", "Khumtai", "Sarupathar"], blocks: ["Golaghat Central", "Golaghat East", "Golaghat North", "Golaghat South", "Golaghat West", "Gomariguri", "Kakodonga", "Morongi"] },
       "Hailakandi": { lacs: ["Hailakandi", "Algapur-Katlicherra"], blocks: ["Algapur", "Hailakandi", "Katlicherra", "Lala", "South Hailakandi"] },
-      "Hojai": { lacs: ["Hojai", "Lumding", "Binnakandi"], blocks: ["Dhalpukhuri", "Jugijan", "Lanka", "Lumding", "Udali"] },
-      "Jorhat": { lacs: ["Jorhat", "Titabor", "Mariani", "Teok"], blocks: ["Baghchung", "Jorhat", "Jorhat Central", "Jorhat East", "Kaliapani", "Titabor"] },
-      "Kamrup": { lacs: ["Palasbari", "Chaygaon", "Boko-Chaygaon", "Hajo-Sualkuchi", "Rangia", "Kamalpur"], blocks: ["Bihdia-Jajikona", "Boko", "Bongaon", "Chamaria", "Chayani Barduar", "Goroimari", "Hajo", "Kamalpur", "Rampur", "Rangia", "Sualkuchi"] },
-      "Kamrup Metropolitan": { lacs: ["Dispur", "Dimoria", "New Guwahati", "Central Guwahati", "Jalukbari"], blocks: ["Chandrapur", "Dimoria", "Rani", "Guwahati Municipal Corp (GMC)"] },
+      "Hojai": { lacs: ["Hojai", "Lumding", "Binnakandi"], blocks: ["Binakandi", "Dhalpukhuri", "Jugijan", "Lumding", "Udali"] },
+      "Jorhat": { lacs: ["Jorhat", "Titabor", "Mariani", "Teok"], blocks: ["Jorhat", "Jorhat Central", "Jorhat East", "Kaliapani", "North West Jorhat", "Titabor"] },
+      "Kamrup": { lacs: ["Palasbari", "Chaygaon", "Boko-Chaygaon", "Hajo-Sualkuchi", "Rangia", "Kamalpur"], blocks: ["Bezera", "Bihdia-Jajikona", "Boko", "Bongaon", "Chamaria", "Chayani", "Chaygaon", "Goroimari", "Hajo", "Kamalpur", "Rampur", "Rangia", "Rani", "Sualkuchi"] },
+      "Kamrup Metro": { lacs: ["Dispur", "Dimoria", "New Guwahati", "Central Guwahati", "Jalukbari"], blocks: ["Bezera (Part)", "Chandrapur", "Dimoria", "Rani (Part)"] },
       "Karbi Anglong": { lacs: ["Bokajan", "Howraghat", "Diphu"], blocks: ["Bokajan", "Howraghat", "Langsomepi", "Lumbajong", "Nilip", "Rongmongwe", "Samelangso"] },
-      "Karimganj (Sribhumi)": { lacs: ["Karimganj North", "Karimganj South", "Patharkandi", "Ramkrishna Nagar"], blocks: ["Badarpur", "Dullavcherra", "Lowairpoa", "North Karimganj", "Patharkandi", "Ramkrishna Nagar", "South Karimganj"] },
-      "Kokrajhar": { lacs: ["Gossaigaon", "Dotma", "Kokrajhar", "Baokhungri", "Parbatjhora"], blocks: ["Chapor", "Dotma", "Gossaigaon", "Hatidhura", "Kachugaon", "Kokrajhar", "Mahamaya", "Rupshi"] },
+      "Karimganj": { lacs: ["Karimganj North", "Karimganj South", "Patharkandi", "Ramkrishna Nagar"], blocks: ["Badarpur", "Dullavcherra", "Lowairpoa", "North Karimganj", "Patharkandi", "Ramkrishna Nagar", "South Karimganj"] },
+      "Kokrajhar": { lacs: ["Gossaigaon", "Dotma", "Kokrajhar", "Baokhungri", "Parbatjhora"], blocks: ["Chapor-Salkocha-BTC", "Dotma", "Gossaigaon", "Kachugaon", "Kokrajhar"] },
       "Lakhimpur": { lacs: ["Bihpuria", "Ronganadi", "Nowboicha", "Lakhimpur", "Dhakuakhana"], blocks: ["Bihpuria", "Boginadi", "Dhakuakhana", "Ghilamara", "Karunabari", "Lakhimpur", "Narayanpur", "Nowboicha", "Telahi"] },
       "Majuli": { lacs: ["Majuli"], blocks: ["Majuli", "Ujani Majuli"] },
-      "Morigaon": { lacs: ["Jagiroad", "Laharighat", "Morigaon"], blocks: ["Bhurbandha", "Dolongghat", "Kapili", "Laharighat", "Mayong", "Moirabari"] },
-      "Nagaon": { lacs: ["Dhing", "Rupohihat", "Kaliabor", "Samaguri", "Barhampur", "Nagaon-Batadrava", "Raha"], blocks: ["Bajiagaon", "Batadrava", "Dolongghat", "Juria", "Kaliabor", "Kathiatoli", "Khagarijan", "Laokhowa", "Pachim Kaliabor", "Pakhibori", "Raha", "Rupahihat"] },
-      "Nalbari": { lacs: ["Nalbari", "Tihu", "Barkhetri"], blocks: ["Banekuchi", "Barbhag", "Barkhetri", "Barigog Banbhag", "Madhupur", "Pachim Nalbari", "Pub Nalbari", "Tihu"] },
+      "Morigaon": { lacs: ["Jagiroad", "Laharighat", "Morigaon"], blocks: ["Bhurbandha", "Dolongghat (Part)", "Kapili", "Laharighat", "Mayang", "Moirabari"] },
+      "Nagaon": { lacs: ["Dhing", "Rupohihat", "Kaliabor", "Samaguri", "Barhampur", "Nagaon-Batadrava", "Raha"], blocks: ["Bajiagaon", "Barhampur", "Batadrava", "Dolongghat", "Juria", "Kaliabor", "Kapili Pt. I", "Kathiatoli", "Khagarijan", "Laokhowa", "Moirabari Part", "Pachim Kaliabor", "Pakhimoria", "Raha", "Rupahi"] },
+      "Nalbari": { lacs: ["Nalbari", "Tihu", "Barkhetri"], blocks: ["Barigog Banbhag", "Barkhetri", "Borbhag", "Madhupur", "Paschim Nalbari", "Pub Nalbari", "Tihu"] },
       "Sivasagar": { lacs: ["Demow", "Sibsagar", "Nazira"], blocks: ["Amguri", "Demow", "Gaurisagar", "Nazira", "Sivasagar"] },
-      "Sonitpur": { lacs: ["Dhekiajuli", "Barchalla", "Tezpur", "Rangapara", "Naduar"], blocks: ["Balipara", "Bihaguri", "Borchala", "Dhekiajuli", "Gabhoru", "Naduar", "Rangapara"] },
-      "South Salmara-Mankachar": { lacs: ["Mankachar"], blocks: ["Fekamari", "Mankachar", "South Salmara"] },
+      "Sonitpur": { lacs: ["Dhekiajuli", "Barchalla", "Tezpur", "Rangapara", "Naduar"], blocks: ["Balipara", "Bihaguri", "Borchala", "Dhekiajuli", "Gabhoru", "Rangapara"] },
+      "South Salmara-Mankachar": { lacs: ["Mankachar"], blocks: ["Fekamari", "Jamadarhat", "Mankachar", "South Salmara"] },
       "Tamulpur": { lacs: ["Goreswar", "Tamulpur"], blocks: ["Goreswar", "Nagrijuli", "Tamulpur"] },
       "Tinsukia": { lacs: ["Sadiya", "Doom Dooma", "Margherita", "Digboi", "Makum", "Tinsukia"], blocks: ["Guijan", "Hapjan", "Itakhuli", "Kakopathar", "Margherita", "Sadiya", "Saikhowa"] },
-      "Udalguri": { lacs: ["Mazbat", "Udalguri", "Bhergaon", "Tangla"], blocks: ["Bechimari", "Bhergaon", "Kalaigaon", "Khoirabari", "Mazbat", "Rowta", "Udalguri"] },
+      "Udalguri": { lacs: ["Mazbat", "Udalguri", "Bhergaon", "Tangla"], blocks: ["Bechimari", "Bhergaon", "Borsola", "Kalaigaon", "Mazbat", "Odalguri", "Paschim-Mangaldai", "Pub-Mangaldai", "Rowta"] },
       "West Karbi Anglong": { lacs: ["Rongkhang"], blocks: ["Amri", "Chinthong", "Rongkhang", "Socheng"] }
     };
 
@@ -1489,7 +1487,7 @@
           sel.appendChild(opt);
         });
       });
-      document.getElementById('publicDistSelect').value = 'Kamrup Metropolitan';
+      document.getElementById('publicDistSelect').value = 'Kamrup Metro';
     }
 
     function renderPublicDistrictExplorer() {
@@ -1579,7 +1577,6 @@
         return;
       }
 
-      // Normalize profile fields across any backend shape
       const p = prof.profile || prof.user || prof.data || prof;
       const email = p.email || prof.email || p.userEmail || prof.userEmail || parseJwtEmail(state.idToken) || 'Member';
       const roleStr = String(p.role || prof.role || p.roleLabel || prof.roleLabel || p.accessLevel || '').toLowerCase();
@@ -1588,7 +1585,6 @@
       let official = p.official || prof.official || null;
       let isOfficial = Boolean(isSuperAdmin || p.isOfficial || prof.isOfficial || official || roleStr.includes('committee') || roleStr.includes('official'));
 
-      // Server-side verification fallback if flags were nested/different
       let prefetchedApps = null;
       if (!isOfficial) {
         const probeApps = await apiCall('getOfficialApplications');
@@ -1803,7 +1799,7 @@
       const d = document.getElementById('f_district').value;
       const data = ASSAM_DATA[d] || { lacs: [], blocks: [] };
       document.getElementById('f_lac').innerHTML = '<option value="">Select LAC</option>' + data.lacs.map(x => `<option>${x}</option>`).join('');
-      document.getElementById('f_block').innerHTML = '<option value="">Select Block / GP</option>' + data.blocks.map(x => `<option>${x}</option>`).join('');
+      document.getElementById('f_block').innerHTML = '<option value="">Select Block</option>' + data.blocks.map(x => `<option>${x}</option>`).join('');
     }
 
     function normalizeImageToJpeg(file, maxDim = 1000) {
