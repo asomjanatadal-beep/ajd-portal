@@ -3,149 +3,396 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Axom Jonota Dol — Applicant Registration</title>
+  <title>Axom Jonota Dol (অসম জনতা দল) — Applicant Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
+    :root {
+      --ajd-red: #D92B2B;
+      --ajd-red-dark: #B51F1F;
+      --ajd-navy: #152D63;
+      --ajd-navy-dark: #0E1F47;
+      --ajd-bg: #F3F5F9;
+      --ajd-card: #FFFFFF;
+      --ajd-text: #1A2233;
+      --ajd-muted: #5A657A;
+      --ajd-border: #DCE2EC;
+    }
+
     * { box-sizing: border-box; }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #f3f5f8;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', Arial, sans-serif;
+      background: var(--ajd-bg);
       margin: 0;
-      color: #20242a;
+      color: var(--ajd-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* AJD Tricolor Flag Bar */
+    .flag-bar {
+      height: 8px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--ajd-red) 0%, var(--ajd-red) 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, var(--ajd-navy) 66.66%, var(--ajd-navy) 100%);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
     }
 
     .wrap {
-      max-width: 860px;
-      margin: 24px auto;
-      padding: 16px;
+      max-width: 900px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
     }
 
+    /* Hero / Brand Header Card */
+    .hero-card {
+      background: linear-gradient(135deg, var(--ajd-navy-dark) 0%, var(--ajd-navy) 70%, #1F3E82 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(21, 45, 99, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(217, 43, 43, 0.18);
+      pointer-events: none;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .emblem-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 3px solid var(--ajd-red);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-text h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: 0.4px;
+      color: #FFFFFF;
+    }
+
+    .assamese-title {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E2E8F0;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ajd-pill {
+      background: var(--ajd-red);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      margin: 0;
+    }
+
+    /* Auth / Nav Area inside Hero */
+    .auth-panel {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .login-box-inner {
+      background: #FFFFFF;
+      color: var(--ajd-text);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .signed-in-text {
+      font-size: 13.5px;
+      color: #E2E8F0;
+      margin: 0 0 10px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Main Content Cards */
     .card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      background: var(--ajd-card);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 18px;
+      border: 1px solid var(--ajd-border);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
-    h1 { font-size: 22px; margin: 0 0 4px; color: #182d4f; }
-    h2 { font-size: 18px; margin-top: 0; color: #182d4f; }
-    h3 { font-size: 15px; margin: 16px 0 8px; color: #182d4f; }
+    .card-header {
+      border-bottom: 2px solid #F1F5F9;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
 
-    p { line-height: 1.5; color: #4b5563; margin: 6px 0; }
+    .card-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--ajd-navy);
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ajd-navy);
+      background: #EEF2FA;
+      border-left: 4px solid var(--ajd-red);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 24px 0 12px;
+    }
+
+    h3 { font-size: 16px; margin: 16px 0 8px; color: var(--ajd-navy); }
+    p { line-height: 1.55; color: var(--ajd-muted); margin: 6px 0; }
+    .small { font-size: 12.5px; color: var(--ajd-muted); }
 
     label {
       display: block;
       font-weight: 600;
       font-size: 13px;
-      margin: 13px 0 6px;
+      color: var(--ajd-text);
+      margin: 14px 0 6px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #ccd2da;
-      border-radius: 8px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--ajd-border);
+      border-radius: 10px;
       font-size: 14px;
-      background: #ffffff;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--ajd-text);
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    textarea { min-height: 85px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--ajd-navy);
+      box-shadow: 0 0 0 3px rgba(21, 45, 99, 0.12);
+    }
 
+    textarea { min-height: 88px; resize: vertical; }
+
+    /* Buttons */
     button {
-      background: #182d4f;
-      color: #ffffff;
+      background: var(--ajd-red);
+      color: #FFFFFF;
       border: 0;
-      border-radius: 8px;
-      padding: 10px 16px;
+      border-radius: 10px;
+      padding: 11px 18px;
       font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
-      margin-top: 12px;
-      margin-right: 6px;
+      transition: background 0.2s, transform 0.1s;
     }
+
+    button:hover:not(:disabled) { background: var(--ajd-red-dark); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+
+    button.btn-navy {
+      background: var(--ajd-navy);
+    }
+    button.btn-navy:hover:not(:disabled) { background: var(--ajd-navy-dark); }
+
+    button.btn-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    button.btn-light:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); }
 
     button.secondary {
-      background: #eef2f7;
-      color: #182d4f;
-      border: 1px solid #cbd5e1;
+      background: #F1F5F9;
+      color: var(--ajd-navy);
+      border: 1px solid #CBD5E1;
     }
+    button.secondary:hover:not(:disabled) { background: #E2E8F0; }
 
     button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .hidden { display: none; }
-    .small { font-size: 12px; color: #5f6773; }
-
-    .success {
-      background: #edf8ef;
-      padding: 16px;
-      border-radius: 10px;
-      border: 1px solid #b7e1c0;
-    }
-
-    .error {
-      color: #a32222;
-      white-space: pre-wrap;
-      margin-top: 10px;
-      font-size: 13px;
-    }
-
-    .info-box {
-      background: #f8fafc;
-      border: 1px solid #dce3ec;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin: 12px 0;
-      font-size: 12.5px;
-      color: #374151;
-    }
+    .hidden { display: none !important; }
 
     .row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .upload-box {
+      border: 1.5px dashed #B6C2D6;
+      border-radius: 12px;
+      padding: 14px;
+      background: #FAFCFF;
+    }
+
+    .upload-preview {
+      margin-top: 10px;
+      max-height: 110px;
+      border-radius: 8px;
+      border: 1px solid var(--ajd-border);
+      display: none;
     }
 
     .check {
       display: flex;
-      gap: 9px;
+      gap: 10px;
       align-items: flex-start;
-      font-weight: normal;
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 1.5;
       margin: 12px 0;
+      cursor: pointer;
     }
 
     .check input {
-      width: auto;
-      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--ajd-navy);
+      flex-shrink: 0;
+    }
+
+    .info-box {
+      background: #F8FAFC;
+      border: 1px solid var(--ajd-border);
+      border-left: 4px solid var(--ajd-navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .error {
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+    }
+    .error:empty { display: none; }
+
+    .success {
+      background: #F0FDF4;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #BBF7D0;
+      border-left: 5px solid #16A34A;
+    }
+
+    .ref-card {
+      background: #F8FAFC;
+      border: 1.5px solid var(--ajd-border);
+      border-top: 4px solid var(--ajd-red);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .ref {
-      font-size: 26px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      color: #183b65;
-      margin: 6px 0 12px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--ajd-navy);
     }
 
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
-      background: #e5edf8;
-      color: #183b65;
+      font-weight: 700;
+      background: #E0E7FF;
+      color: var(--ajd-navy);
     }
 
-    .divider {
-      border: 0;
-      border-top: 1px solid #e5e7eb;
-      margin: 20px 0;
+    /* Admin Stats & Table */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 14px 0 18px;
     }
+
+    .stat-box {
+      background: #F8FAFC;
+      border: 1px solid var(--ajd-border);
+      border-top: 3px solid var(--ajd-navy);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-box.red { border-top-color: var(--ajd-red); }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--ajd-navy); }
+    .stat-lbl { font-size: 12px; color: var(--ajd-muted); font-weight: 600; }
 
     .table-wrap {
       overflow-x: auto;
-      margin-top: 12px;
+      margin-top: 14px;
+      border: 1px solid var(--ajd-border);
+      border-radius: 10px;
     }
 
     table {
@@ -156,72 +403,111 @@
 
     th, td {
       text-align: left;
-      padding: 9px 8px;
-      border-bottom: 1px solid #e5e7eb;
+      padding: 11px 10px;
+      border-bottom: 1px solid #E5E7EB;
     }
 
     th {
-      background: #f8fafc;
-      color: #182d4f;
+      background: var(--ajd-navy);
+      color: #FFFFFF;
       font-weight: 600;
     }
+
+    tr:hover td { background: #F8FAFC; }
 
     .doc-preview {
       margin-top: 10px;
       max-width: 240px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      border: 1px solid var(--ajd-border);
+      border-radius: 8px;
       display: block;
     }
 
-    @media (max-width: 640px) {
-      .row { grid-template-columns: 1fr; }
-      .wrap { margin: 8px auto; padding: 10px; }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ajd-muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .row, .stats-grid { grid-template-columns: 1fr; }
+      .wrap { margin: 14px auto 32px; }
+      .hero-card, .card { padding: 18px; }
+      .brand-text h1 { font-size: 20px; }
     }
   </style>
 </head>
 <body>
+
+<div class="flag-bar"></div>
+
 <div class="wrap">
 
-  <!-- HEADER -->
-  <div class="card">
-    <h1>AXOM JONOTA DOL (অসম জনতা দল)</h1>
-    <p>Proposed Regional Political Organisation — Assam</p>
-    <p class="small">Applicant Registration &amp; Expression of Interest Portal</p>
-
-    <div id="loginBox">
-      <div id="googleButton" style="margin-top: 12px;"></div>
-      <p class="small" id="loginStatus">Loading Google Sign-In...</p>
+  <!-- HERO HEADER -->
+  <div class="hero-card">
+    <div class="brand-row">
+      <div class="emblem-box" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" stroke="#152D63" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="21" stroke="#D92B2B" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <polygon points="32,7 38,24 56,24 41,35 47,52 32,42 17,52 23,35 8,24 26,24" fill="none" stroke="#152D63" stroke-width="2"/>
+          <circle cx="32" cy="32" r="6" fill="#D92B2B"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>AXOM JONOTA DOL</h1>
+        <div class="assamese-title">
+          <span>অসম জনতা দল</span>
+          <span class="ajd-pill">AJD</span>
+        </div>
+        <p class="subtitle">অসমৰ বাবে, জনতাৰ বাবে &bull; Applicant Registration &amp; Expression of Interest Portal</p>
+      </div>
     </div>
 
-    <div id="userBox" class="hidden">
-      <p id="signedInAs"></p>
-      <button onclick="showApplication()">New Application</button>
-      <button onclick="loadDashboard()">My Dashboard</button>
-      <button id="adminNavBtn" class="hidden" onclick="loadAdminDashboard()">Admin Dashboard</button>
-      <button class="secondary" onclick="signOut()">Sign Out</button>
-    </div>
+    <div class="auth-panel">
+      <div id="loginBox">
+        <div class="login-box-inner">
+          <div id="googleButton"></div>
+          <span class="small" id="loginStatus">Loading Google Sign-In...</span>
+        </div>
+      </div>
 
-    <div id="message" class="error"></div>
+      <div id="userBox" class="hidden">
+        <p class="signed-in-text" id="signedInAs"></p>
+        <div class="nav-buttons">
+          <button onclick="showApplication()">New Application</button>
+          <button class="btn-light" onclick="loadDashboard()">My Dashboard</button>
+          <button id="adminNavBtn" class="btn-light hidden" onclick="loadAdminDashboard()">Admin Dashboard</button>
+          <button class="btn-light" onclick="signOut()">Sign Out</button>
+        </div>
+      </div>
+
+      <div id="message" class="error"></div>
+    </div>
   </div>
 
   <!-- APPLICATION FORM -->
   <div id="application" class="card hidden">
-    <h2>Applicant Registration Form</h2>
-    <p class="small">
-      Please provide accurate information. All required fields must be completed.
-      Photo and signature can be any standard image format, maximum 10 MB each.
-    </p>
+    <div class="card-header">
+      <h2>Applicant Registration Form</h2>
+      <p class="small">
+        Please provide accurate information. Fields marked with * are required.
+        Photo and signature can be any standard image format, up to 10 MB each.
+      </p>
+    </div>
 
     <form id="appForm">
+      <div class="section-title">1. Personal &amp; Location Details</div>
+
       <label>Full Name *</label>
-      <input name="fullName" required maxlength="100">
+      <input name="fullName" required maxlength="100" placeholder="Enter your full name">
 
       <div class="row">
         <div>
           <label>Age Group *</label>
           <select name="ageGroup" required>
-            <option value="">Select</option>
+            <option value="">Select age group</option>
             <option>18–25</option>
             <option>26–35</option>
             <option>36–45</option>
@@ -231,29 +517,41 @@
         </div>
         <div>
           <label>District *</label>
-          <input name="district" required maxlength="100">
+          <input name="district" required maxlength="100" placeholder="e.g., Kamrup Metro, Kokrajhar">
         </div>
       </div>
 
       <label>Town / Village *</label>
-      <input name="town" required maxlength="150">
+      <input name="town" required maxlength="150" placeholder="Enter your town or village">
 
       <div class="row">
         <div>
           <label>Mobile Number *</label>
-          <input name="mobile" required maxlength="20">
+          <input name="mobile" required maxlength="20" placeholder="10-digit mobile number">
         </div>
         <div>
           <label>WhatsApp Number</label>
-          <input name="whatsapp" maxlength="20">
+          <input name="whatsapp" maxlength="20" placeholder="Optional">
         </div>
       </div>
 
-      <label>Highest Educational Qualification *</label>
-      <input name="education" required>
+      <div class="section-title">2. Education &amp; Background</div>
 
-      <label>Current Profession *</label>
-      <input name="profession" required>
+      <div class="row">
+        <div>
+          <label>Highest Educational Qualification *</label>
+          <input name="education" required placeholder="e.g., Graduate, 12th">
+        </div>
+        <div>
+          <label>Current Profession *</label>
+          <input name="profession" required placeholder="e.g., Teacher, Student, Business">
+        </div>
+      </div>
+
+      <label>Previous Social / Organisational Experience</label>
+      <textarea name="experience" placeholder="Optional — briefly mention any prior community or social work"></textarea>
+
+      <div class="section-title">3. Vision &amp; Participation</div>
 
       <label>Areas Where You May Contribute *</label>
       <textarea
@@ -262,28 +560,27 @@
         placeholder="Youth leadership, local organisation, policy research, community engagement, digital media, social work, etc."
       ></textarea>
 
-      <label>Are you interested in taking future organisational responsibilities? *</label>
-      <select name="leadership" required>
-        <option value="">Select</option>
-        <option>Yes</option>
-        <option>Maybe</option>
-        <option>Volunteer only</option>
-      </select>
-
-      <label>Previous Social / Organisational Experience</label>
-      <textarea name="experience"></textarea>
-
-      <label>Why Are You Interested in This Initiative? *</label>
-      <textarea name="reason" required></textarea>
-
-      <label>Time You Can Contribute Weekly *</label>
-      <select name="availability" required>
-        <option value="">Select</option>
-        <option>1–3 hours</option>
-        <option>4–7 hours</option>
-        <option>8–15 hours</option>
-        <option>15+ hours</option>
-      </select>
+      <div class="row">
+        <div>
+          <label>Interested in Future Organisational Responsibilities? *</label>
+          <select name="leadership" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>Maybe</option>
+            <option>Volunteer only</option>
+          </select>
+        </div>
+        <div>
+          <label>Time You Can Contribute Weekly *</label>
+          <select name="availability" required>
+            <option value="">Select</option>
+            <option>1–3 hours</option>
+            <option>4–7 hours</option>
+            <option>8–15 hours</option>
+            <option>15+ hours</option>
+          </select>
+        </div>
+      </div>
 
       <label>Preferred Participation Mode *</label>
       <select name="workMode" required>
@@ -293,18 +590,30 @@
         <option>Both</option>
       </select>
 
+      <label>Why Are You Interested in This Initiative? *</label>
+      <textarea name="reason" required placeholder="Share your motivation"></textarea>
+
       <label>What Should Be the Priorities of a New Regional Political Organisation in Assam? *</label>
-      <textarea name="priorities" required></textarea>
+      <textarea name="priorities" required placeholder="Share key priorities for Assam"></textarea>
 
-      <hr class="divider">
+      <div class="section-title">4. Photograph &amp; Signature Upload</div>
 
-      <label>Passport-Size Photograph (Any image format, max 10 MB) *</label>
-      <input type="file" id="photo" accept="image/*" required>
+      <div class="row">
+        <div class="upload-box">
+          <label style="margin-top: 0;">Passport-Size Photograph *</label>
+          <p class="small">Any image format, max 10 MB</p>
+          <input type="file" id="photo" accept="image/*" required onchange="previewFile(this, 'photoThumb')">
+          <img id="photoThumb" class="upload-preview" alt="Photo preview">
+        </div>
+        <div class="upload-box">
+          <label style="margin-top: 0;">Your Signature Image *</label>
+          <p class="small">Any image format, max 10 MB</p>
+          <input type="file" id="signature" accept="image/*" required onchange="previewFile(this, 'sigThumb')">
+          <img id="sigThumb" class="upload-preview" alt="Signature preview">
+        </div>
+      </div>
 
-      <label>Your Signature Image (Any image format, max 10 MB) *</label>
-      <input type="file" id="signature" accept="image/*" required>
-
-      <hr class="divider">
+      <div class="section-title">5. Self-Declaration &amp; Privacy Notice</div>
 
       <div class="info-box">
         <b>Privacy &amp; Data Protection Notice:</b>
@@ -326,7 +635,9 @@
         </span>
       </label>
 
-      <button type="submit" id="submitBtn">Submit Application</button>
+      <button type="submit" id="submitBtn" style="margin-top: 16px; padding: 13px 26px; font-size: 15px;">
+        Submit Application
+      </button>
     </form>
   </div>
 
@@ -338,6 +649,10 @@
 
   <!-- ADMIN DASHBOARD -->
   <div id="adminDashboard" class="card hidden"></div>
+
+  <div class="footer">
+    Axom Jonota Dol (অসম জনতা দল) &bull; Proposed Regional Political Organisation, Assam
+  </div>
 
 </div>
 
@@ -352,7 +667,7 @@ let googleClientId = "";
 let adminRecords = [];
 
 /************************************************************
- BACKEND API HELPER (POST with text/plain to avoid CORS preflight)
+ BACKEND API HELPER
 ************************************************************/
 async function callApi(action, payload = {}) {
   const res = await fetch(WEB_APP_URL, {
@@ -416,7 +731,7 @@ async function onGoogleLogin(response) {
     const profile = await callApi("getLoginProfile");
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("userBox").classList.remove("hidden");
-    document.getElementById("signedInAs").textContent = "Signed in: " + profile.email;
+    document.getElementById("signedInAs").textContent = "Signed in as " + profile.email;
 
     if (profile.isAdmin) {
       document.getElementById("adminNavBtn").classList.remove("hidden");
@@ -431,6 +746,23 @@ async function onGoogleLogin(response) {
 }
 
 /************************************************************
+ IMAGE PREVIEW IN FORM
+************************************************************/
+function previewFile(input, imgId) {
+  const img = document.getElementById(imgId);
+  const file = input.files && input.files[0];
+  if (!file) {
+    img.style.display = "none";
+    img.src = "";
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  img.onload = () => URL.revokeObjectURL(url);
+  img.src = url;
+  img.style.display = "block";
+}
+
+/************************************************************
  SHOW APPLICATION FORM
 ************************************************************/
 function showApplication() {
@@ -440,7 +772,7 @@ function showApplication() {
 }
 
 /************************************************************
- LOAD APPLICANT DASHBOARD
+ APPLICANT DASHBOARD
 ************************************************************/
 async function loadDashboard() {
   clearError();
@@ -464,7 +796,10 @@ function showDashboard(data) {
 
   if (!data.found) {
     box.innerHTML = `
-      <h2>My Dashboard</h2>
+      <div class="card-header">
+        <h2>My Dashboard</h2>
+        <p class="small">Track your expression of interest and download your declaration.</p>
+      </div>
       <p>No application found for this Google account yet.</p>
       <button onclick="showApplication()">Start Application</button>
     `;
@@ -472,15 +807,33 @@ function showDashboard(data) {
   }
 
   box.innerHTML = `
-    <h2>My Dashboard</h2>
-    <p>Applicant: <b>${safe(data.name)}</b></p>
-    <p>Reference ID</p>
-    <div class="ref">${safe(data.referenceId)}</div>
-    <p>Status: <span class="badge">${safe(data.status)}</span></p>
-    <p>District: ${safe(data.district)} (${safe(data.town)})</p>
-    <p>Mobile: ${safe(data.mobile)}</p>
-    <p>Registered Email: ${safe(data.email)}</p>
-    <button id="dashboardDownload">Download Self-Declaration PDF</button>
+    <div class="card-header">
+      <h2>My Dashboard</h2>
+      <p class="small">Your recorded expression of interest with Axom Jonota Dol.</p>
+    </div>
+
+    <div class="ref-card">
+      <div>
+        <div class="small">REFERENCE NUMBER</div>
+        <div class="ref">${safe(data.referenceId)}</div>
+      </div>
+      <span class="badge">${safe(data.status)}</span>
+    </div>
+
+    <div class="row">
+      <div>
+        <p><b>Applicant Name:</b><br>${safe(data.name)}</p>
+        <p><b>District &amp; Town:</b><br>${safe(data.district)} (${safe(data.town)})</p>
+      </div>
+      <div>
+        <p><b>Registered Email:</b><br>${safe(data.email)}</p>
+        <p><b>Mobile Number:</b><br>${safe(data.mobile)}</p>
+      </div>
+    </div>
+
+    <button class="btn-navy" id="dashboardDownload" style="margin-top: 14px;">
+      Download Self-Declaration PDF
+    </button>
   `;
 
   document.getElementById("dashboardDownload").onclick = () => {
@@ -508,18 +861,32 @@ async function loadAdminDashboard() {
 }
 
 function renderAdminDashboard() {
+  const total = adminRecords.length;
+  const submitted = adminRecords.filter(r => r.status === "Submitted").length;
+  const review = adminRecords.filter(r => r.status === "Under Review").length;
+  const approved = adminRecords.filter(r => r.status === "Approved").length;
+
   const box = document.getElementById("adminDashboard");
   box.innerHTML = `
-    <h2>Admin Dashboard</h2>
-    <p class="small">Total Applications: <b>${adminRecords.length}</b></p>
+    <div class="card-header">
+      <h2>Admin Dashboard</h2>
+      <p class="small">Authorised organiser panel for reviewing applications and documents.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box red"><div class="stat-num">${total}</div><div class="stat-lbl">Total Applications</div></div>
+      <div class="stat-box"><div class="stat-num">${submitted}</div><div class="stat-lbl">Submitted</div></div>
+      <div class="stat-box"><div class="stat-num">${review}</div><div class="stat-lbl">Under Review</div></div>
+      <div class="stat-box"><div class="stat-num">${approved}</div><div class="stat-lbl">Approved</div></div>
+    </div>
 
     <div class="row">
       <div>
-        <label>Search (Reference ID, Name, Email, District, Mobile)</label>
+        <label style="margin-top:0;">Search (Reference ID, Name, Email, District, Mobile)</label>
         <input id="adminSearch" placeholder="Type to search..." oninput="filterAdminTable()">
       </div>
       <div>
-        <label>Filter by Status</label>
+        <label style="margin-top:0;">Filter by Status</label>
         <select id="adminStatusFilter" onchange="filterAdminTable()">
           <option value="">All Statuses</option>
           <option>Submitted</option>
@@ -532,7 +899,7 @@ function renderAdminDashboard() {
     </div>
 
     <div class="table-wrap" id="adminTableWrap"></div>
-    <div id="adminDetailBox" class="hidden" style="margin-top: 18px;"></div>
+    <div id="adminDetailBox" class="hidden" style="margin-top: 20px;"></div>
   `;
 
   filterAdminTable();
@@ -551,7 +918,7 @@ function filterAdminTable() {
 
   const wrap = document.getElementById("adminTableWrap");
   if (!filtered.length) {
-    wrap.innerHTML = "<p class='small'>No matching applications found.</p>";
+    wrap.innerHTML = "<p class='small' style='padding:14px;'>No matching applications found.</p>";
     return;
   }
 
@@ -580,7 +947,7 @@ function filterAdminTable() {
         <td>${safe(r.mobile)}</td>
         <td>${safe(r.email)}</td>
         <td><span class="badge">${safe(r.status)}</span></td>
-        <td><button class="secondary" style="margin:0;padding:6px 10px;" onclick="viewAdminDetail('${safe(r.referenceId)}')">View</button></td>
+        <td><button class="secondary" style="margin:0;padding:6px 12px;" onclick="viewAdminDetail('${safe(r.referenceId)}')">View</button></td>
       </tr>
     `;
   });
@@ -614,22 +981,26 @@ async function viewAdminDetail(referenceId) {
         <p><b>Weekly Availability:</b> ${safe(d.availability)} (${safe(d.workMode)})</p>
         <p><b>Priorities:</b> ${safe(d.priorities)}</p>
 
-        <hr class="divider">
-        <label>Update Status</label>
-        <select id="detailStatusSelect" style="max-width: 240px;">
-          <option ${d.status === "Submitted" ? "selected" : ""}>Submitted</option>
-          <option ${d.status === "Under Review" ? "selected" : ""}>Under Review</option>
-          <option ${d.status === "Approved" ? "selected" : ""}>Approved</option>
-          <option ${d.status === "Rejected" ? "selected" : ""}>Rejected</option>
-          <option ${d.status === "Withdrawn" ? "selected" : ""}>Withdrawn</option>
-        </select>
-        <button onclick="saveAdminStatus('${safe(d.referenceId)}')">Save Status</button>
+        <hr style="border:0;border-top:1px solid #dce2ec;margin:14px 0;">
+        <label>Update Application Status</label>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <select id="detailStatusSelect" style="max-width: 240px;">
+            <option ${d.status === "Submitted" ? "selected" : ""}>Submitted</option>
+            <option ${d.status === "Under Review" ? "selected" : ""}>Under Review</option>
+            <option ${d.status === "Approved" ? "selected" : ""}>Approved</option>
+            <option ${d.status === "Rejected" ? "selected" : ""}>Rejected</option>
+            <option ${d.status === "Withdrawn" ? "selected" : ""}>Withdrawn</option>
+          </select>
+          <button class="btn-navy" onclick="saveAdminStatus('${safe(d.referenceId)}')">Save Status</button>
+        </div>
 
-        <hr class="divider">
+        <hr style="border:0;border-top:1px solid #dce2ec;margin:14px 0;">
         <b>Authorised Documents:</b><br>
-        <button class="secondary" onclick="fetchAdminDoc('${safe(d.photoFileId)}', 'photoPreview')">View Photo</button>
-        <button class="secondary" onclick="fetchAdminDoc('${safe(d.signatureFileId)}', 'sigPreview')">View Signature</button>
-        <button class="secondary" onclick="downloadAdminPdf('${safe(d.pdfFileId)}')">Download PDF</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button class="secondary" onclick="fetchAdminDoc('${safe(d.photoFileId)}', 'photoPreview')">View Photo</button>
+          <button class="secondary" onclick="fetchAdminDoc('${safe(d.signatureFileId)}', 'sigPreview')">View Signature</button>
+          <button class="secondary" onclick="downloadAdminPdf('${safe(d.pdfFileId)}')">Download PDF</button>
+        </div>
 
         <div id="photoPreview"></div>
         <div id="sigPreview"></div>
@@ -648,7 +1019,7 @@ async function saveAdminStatus(referenceId) {
     await callApi("updateApplicationStatus", { referenceId, status });
     const row = adminRecords.find(r => r.referenceId === referenceId);
     if (row) row.status = status;
-    filterAdminTable();
+    renderAdminDashboard();
     alert("Status updated to: " + status);
   } catch (err) {
     showError(err);
@@ -707,13 +1078,18 @@ document.getElementById("appForm").addEventListener("submit", async event => {
     box.classList.remove("hidden");
     box.innerHTML = `
       <div class="success">
-        <h2>Thank You — Application Received</h2>
+        <h2 style="margin-top:0;color:#15803D;">Thank You — Application Received</h2>
         <p>Your application has been successfully recorded.</p>
-        <p>Your Reference ID:</p>
-        <div class="ref">${safe(result.referenceId)}</div>
-        <p>Your personalised self-declaration PDF is ready.</p>
-        <button id="downloadNow">Download Self-Declaration PDF</button>
-        <p class="small">You can access your application and document again through My Dashboard after signing in.</p>
+        <div class="ref-card">
+          <div>
+            <div class="small">YOUR REFERENCE NUMBER</div>
+            <div class="ref">${safe(result.referenceId)}</div>
+          </div>
+          <span class="badge">Submitted</span>
+        </div>
+        <p>Your personalised self-declaration PDF is ready to download.</p>
+        <button class="btn-navy" id="downloadNow">Download Self-Declaration PDF</button>
+        <p class="small" style="margin-top:12px;">You can access your application and document again anytime through My Dashboard.</p>
       </div>
     `;
 
@@ -722,6 +1098,8 @@ document.getElementById("appForm").addEventListener("submit", async event => {
     };
 
     formEl.reset();
+    document.getElementById("photoThumb").style.display = "none";
+    document.getElementById("sigThumb").style.display = "none";
   } catch (err) {
     showError(err);
   } finally {
@@ -732,7 +1110,6 @@ document.getElementById("appForm").addEventListener("submit", async event => {
 
 /************************************************************
  UNIVERSAL IMAGE READER (Supports any image format up to 10 MB)
- Converts & optimizes in browser to crisp JPEG for reliable PDF
 ************************************************************/
 function readUpload(file) {
   return new Promise((resolve, reject) => {
