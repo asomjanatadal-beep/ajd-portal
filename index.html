@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Axom Jonota Dol (অসম জনতা দল) — Applicant Portal</title>
+  <title>Axom Jonota Dol (অসম জনতা দল) — Official Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* AJD Tricolor Flag Bar */
     .flag-bar {
       height: 8px;
       width: 100%;
@@ -40,12 +39,11 @@
     }
 
     .wrap {
-      max-width: 900px;
+      max-width: 940px;
       margin: 24px auto 48px;
       padding: 0 16px;
     }
 
-    /* Hero / Brand Header Card */
     .hero-card {
       background: linear-gradient(135deg, var(--ajd-navy-dark) 0%, var(--ajd-navy) 70%, #1F3E82 100%);
       color: #FFFFFF;
@@ -126,7 +124,6 @@
       margin: 0;
     }
 
-    /* Auth / Nav Area inside Hero */
     .auth-panel {
       margin-top: 22px;
       padding-top: 18px;
@@ -157,7 +154,6 @@
       gap: 10px;
     }
 
-    /* Main Content Cards */
     .card {
       background: var(--ajd-card);
       border-radius: 16px;
@@ -171,6 +167,11 @@
       border-bottom: 2px solid #F1F5F9;
       padding-bottom: 14px;
       margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .card-header h2 {
@@ -181,7 +182,7 @@
     }
 
     .section-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -202,12 +203,12 @@
       font-weight: 600;
       font-size: 13px;
       color: var(--ajd-text);
-      margin: 14px 0 6px;
+      margin: 12px 0 6px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border: 1.5px solid var(--ajd-border);
       border-radius: 10px;
       font-size: 14px;
@@ -223,16 +224,15 @@
       box-shadow: 0 0 0 3px rgba(21, 45, 99, 0.12);
     }
 
-    textarea { min-height: 88px; resize: vertical; }
+    textarea { min-height: 82px; resize: vertical; }
 
-    /* Buttons */
     button {
       background: var(--ajd-red);
       color: #FFFFFF;
       border: 0;
       border-radius: 10px;
-      padding: 11px 18px;
-      font-size: 14px;
+      padding: 10px 16px;
+      font-size: 13.5px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -242,10 +242,11 @@
     button:hover:not(:disabled) { background: var(--ajd-red-dark); }
     button:active:not(:disabled) { transform: translateY(1px); }
 
-    button.btn-navy {
-      background: var(--ajd-navy);
-    }
+    button.btn-navy { background: var(--ajd-navy); }
     button.btn-navy:hover:not(:disabled) { background: var(--ajd-navy-dark); }
+
+    button.btn-green { background: #16A34A; }
+    button.btn-green:hover:not(:disabled) { background: #15803D; }
 
     button.btn-light {
       background: rgba(255, 255, 255, 0.14);
@@ -262,12 +263,17 @@
     button.secondary:hover:not(:disabled) { background: #E2E8F0; }
 
     button:disabled { opacity: 0.55; cursor: not-allowed; }
-
     .hidden { display: none !important; }
 
     .row {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 14px;
     }
 
@@ -312,7 +318,7 @@
       border-radius: 10px;
       padding: 14px 16px;
       margin: 16px 0;
-      font-size: 12.8px;
+      font-size: 13px;
       line-height: 1.55;
       color: #334155;
     }
@@ -337,24 +343,47 @@
       border-left: 5px solid #16A34A;
     }
 
-    .ref-card {
-      background: #F8FAFC;
+    /* Digital Member Card */
+    .member-card {
       border: 1.5px solid var(--ajd-border);
-      border-top: 4px solid var(--ajd-red);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin: 14px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(21, 45, 99, 0.08);
+      margin: 14px 0 20px;
+    }
+
+    .member-card-top {
+      background: linear-gradient(90deg, var(--ajd-navy) 0%, #1F3E82 100%);
+      color: #FFFFFF;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      border-bottom: 4px solid var(--ajd-red);
+    }
+
+    .member-card-body {
+      padding: 18px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+    }
+
+    .member-photo {
+      width: 96px;
+      height: 114px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid var(--ajd-navy);
+      background: #F1F5F9;
     }
 
     .ref {
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       color: var(--ajd-navy);
     }
 
@@ -367,8 +396,41 @@
       background: #E0E7FF;
       color: var(--ajd-navy);
     }
+    .badge.approved { background: #DCFCE7; color: #166534; }
+    .badge.rejected, .badge.withdrawn { background: #FEE2E2; color: #991B1B; }
+    .badge.review { background: #FEF3C7; color: #92400E; }
 
-    /* Admin Stats & Table */
+    /* Referral Box */
+    .referral-box {
+      background: #EEF2FA;
+      border: 1.5px solid #C7D2FE;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .ref-link-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .ref-link-row input {
+      flex: 1;
+      min-width: 220px;
+      background: #FFFFFF;
+      font-size: 13px;
+    }
+
+    /* Official Tabs & Stats */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -403,7 +465,7 @@
 
     th, td {
       text-align: left;
-      padding: 11px 10px;
+      padding: 10px 9px;
       border-bottom: 1px solid #E5E7EB;
     }
 
@@ -430,8 +492,8 @@
       margin-top: 24px;
     }
 
-    @media (max-width: 680px) {
-      .row, .stats-grid { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .row, .row-3, .stats-grid { grid-template-columns: 1fr; }
       .wrap { margin: 14px auto 32px; }
       .hero-card, .card { padding: 18px; }
       .brand-text h1 { font-size: 20px; }
@@ -461,7 +523,7 @@
           <span>অসম জনতা দল</span>
           <span class="ajd-pill">AJD</span>
         </div>
-        <p class="subtitle">অসমৰ বাবে, জনতাৰ বাবে &bull; Applicant Registration &amp; Expression of Interest Portal</p>
+        <p class="subtitle">অসমৰ বাবে, জনতাৰ বাবে &bull; Applicant Registration &amp; Official Portal</p>
       </div>
     </div>
 
@@ -478,7 +540,7 @@
         <div class="nav-buttons">
           <button onclick="showApplication()">New Application</button>
           <button class="btn-light" onclick="loadDashboard()">My Dashboard</button>
-          <button id="adminNavBtn" class="btn-light hidden" onclick="loadAdminDashboard()">Admin Dashboard</button>
+          <button id="officialNavBtn" class="btn-light hidden" onclick="loadOfficialPanel()">Official Login</button>
           <button class="btn-light" onclick="signOut()">Sign Out</button>
         </div>
       </div>
@@ -490,20 +552,42 @@
   <!-- APPLICATION FORM -->
   <div id="application" class="card hidden">
     <div class="card-header">
-      <h2>Applicant Registration Form</h2>
-      <p class="small">
-        Please provide accurate information. Fields marked with * are required.
-        Photo and signature can be any standard image format, up to 10 MB each.
-      </p>
+      <div>
+        <h2>Applicant Registration Form</h2>
+        <p class="small">
+          Fields marked with * are required. Photo and signature can be any image format, max 10 MB each.
+        </p>
+      </div>
     </div>
 
     <form id="appForm">
-      <div class="section-title">1. Personal &amp; Location Details</div>
-
-      <label>Full Name *</label>
-      <input name="fullName" required maxlength="100" placeholder="Enter your full name">
+      <div class="section-title">1. Personal &amp; Identity Details</div>
 
       <div class="row">
+        <div>
+          <label>Full Name *</label>
+          <input name="fullName" required maxlength="100" placeholder="Enter your full name">
+        </div>
+        <div>
+          <label>Father's / Guardian's Name *</label>
+          <input name="fatherName" required maxlength="100" placeholder="Enter father's or guardian's name">
+        </div>
+      </div>
+
+      <div class="row-3">
+        <div>
+          <label>Date of Birth *</label>
+          <input type="date" name="dob" required>
+        </div>
+        <div>
+          <label>Gender *</label>
+          <select name="gender" required>
+            <option value="">Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
         <div>
           <label>Age Group *</label>
           <select name="ageGroup" required>
@@ -515,14 +599,7 @@
             <option>Above 60</option>
           </select>
         </div>
-        <div>
-          <label>District *</label>
-          <input name="district" required maxlength="100" placeholder="e.g., Kamrup Metro, Kokrajhar">
-        </div>
       </div>
-
-      <label>Town / Village *</label>
-      <input name="town" required maxlength="150" placeholder="Enter your town or village">
 
       <div class="row">
         <div>
@@ -535,7 +612,48 @@
         </div>
       </div>
 
-      <div class="section-title">2. Education &amp; Background</div>
+      <label>Voter ID / EPIC Number (Optional)</label>
+      <input name="voterId" maxlength="30" placeholder="Optional">
+
+      <div class="section-title">2. Full Address &amp; Constituency Details</div>
+
+      <div class="row-3">
+        <div>
+          <label>District *</label>
+          <input name="district" required maxlength="100" placeholder="e.g., Kokrajhar">
+        </div>
+        <div>
+          <label>Assembly Constituency (LAC) *</label>
+          <input name="lac" required maxlength="100" placeholder="e.g., Kokrajhar East">
+        </div>
+        <div>
+          <label>Block / GP / Ward *</label>
+          <input name="block" required maxlength="100" placeholder="Block, GP or Municipal Ward">
+        </div>
+      </div>
+
+      <label>Town / Village *</label>
+      <input name="town" required maxlength="150" placeholder="Enter your town or village">
+
+      <label>Full Residential Address (House No., Street, Locality) *</label>
+      <textarea name="fullAddress" required placeholder="House / Ward / Road / Locality"></textarea>
+
+      <div class="row-3">
+        <div>
+          <label>Post Office (PO) *</label>
+          <input name="postOffice" required maxlength="100">
+        </div>
+        <div>
+          <label>Police Station (PS) *</label>
+          <input name="policeStation" required maxlength="100">
+        </div>
+        <div>
+          <label>PIN Code *</label>
+          <input name="pinCode" required maxlength="6" pattern="[0-9]{6}" placeholder="6-digit PIN">
+        </div>
+      </div>
+
+      <div class="section-title">3. Education &amp; Background</div>
 
       <div class="row">
         <div>
@@ -551,7 +669,7 @@
       <label>Previous Social / Organisational Experience</label>
       <textarea name="experience" placeholder="Optional — briefly mention any prior community or social work"></textarea>
 
-      <div class="section-title">3. Vision &amp; Participation</div>
+      <div class="section-title">4. Vision, Participation &amp; Referral</div>
 
       <label>Areas Where You May Contribute *</label>
       <textarea
@@ -560,9 +678,9 @@
         placeholder="Youth leadership, local organisation, policy research, community engagement, digital media, social work, etc."
       ></textarea>
 
-      <div class="row">
+      <div class="row-3">
         <div>
-          <label>Interested in Future Organisational Responsibilities? *</label>
+          <label>Future Responsibilities? *</label>
           <select name="leadership" required>
             <option value="">Select</option>
             <option>Yes</option>
@@ -571,7 +689,7 @@
           </select>
         </div>
         <div>
-          <label>Time You Can Contribute Weekly *</label>
+          <label>Weekly Availability *</label>
           <select name="availability" required>
             <option value="">Select</option>
             <option>1–3 hours</option>
@@ -580,15 +698,16 @@
             <option>15+ hours</option>
           </select>
         </div>
+        <div>
+          <label>Participation Mode *</label>
+          <select name="workMode" required>
+            <option value="">Select</option>
+            <option>Online</option>
+            <option>Offline</option>
+            <option>Both</option>
+          </select>
+        </div>
       </div>
-
-      <label>Preferred Participation Mode *</label>
-      <select name="workMode" required>
-        <option value="">Select</option>
-        <option>Online</option>
-        <option>Offline</option>
-        <option>Both</option>
-      </select>
 
       <label>Why Are You Interested in This Initiative? *</label>
       <textarea name="reason" required placeholder="Share your motivation"></textarea>
@@ -596,7 +715,10 @@
       <label>What Should Be the Priorities of a New Regional Political Organisation in Assam? *</label>
       <textarea name="priorities" required placeholder="Share key priorities for Assam"></textarea>
 
-      <div class="section-title">4. Photograph &amp; Signature Upload</div>
+      <label>Referred By (Member Reference ID — Optional)</label>
+      <input name="referredBy" id="referredByInput" maxlength="20" placeholder="e.g., AS000100 (auto-filled if invited via link)">
+
+      <div class="section-title">5. Photograph &amp; Signature Upload</div>
 
       <div class="row">
         <div class="upload-box">
@@ -613,7 +735,7 @@
         </div>
       </div>
 
-      <div class="section-title">5. Self-Declaration &amp; Privacy Notice</div>
+      <div class="section-title">6. Self-Declaration &amp; Privacy Notice</div>
 
       <div class="info-box">
         <b>Privacy &amp; Data Protection Notice:</b>
@@ -647,8 +769,8 @@
   <!-- APPLICANT DASHBOARD -->
   <div id="dashboard" class="card hidden"></div>
 
-  <!-- ADMIN DASHBOARD -->
-  <div id="adminDashboard" class="card hidden"></div>
+  <!-- OFFICIAL LOGIN PANEL -->
+  <div id="officialPanel" class="card hidden"></div>
 
   <div class="footer">
     Axom Jonota Dol (অসম জনতা দল) &bull; Proposed Regional Political Organisation, Assam
@@ -657,44 +779,39 @@
 </div>
 
 <script>
-/************************************************************
- CONFIGURATION — APPS SCRIPT WEB APP URL
-************************************************************/
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzYy02k024EicVru6IXEevCZzinl4mD9_5TTeMJUdVPxMIZD_esaa_yuzSfEiGLGMc0cw/exec";
+const PORTAL_BASE_URL = "https://asomjanatadal-beep.github.io/ajd-portal/";
 
 let idToken = "";
 let googleClientId = "";
-let adminRecords = [];
+let currentProfile = null;
+let officialRecords = [];
+let officialsList = [];
 
-/************************************************************
- BACKEND API HELPER
-************************************************************/
 async function callApi(action, payload = {}) {
   const res = await fetch(WEB_APP_URL, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ action, idToken, ...payload })
   });
-
-  if (!res.ok) {
-    throw new Error("Server returned HTTP " + res.status);
-  }
-
+  if (!res.ok) throw new Error("Server returned HTTP " + res.status);
   const json = await res.json();
-  if (!json.ok) {
-    throw new Error(json.error || "Request failed.");
-  }
+  if (!json.ok) throw new Error(json.error || "Request failed.");
   return json.data;
 }
 
-/************************************************************
- INITIALIZE GOOGLE SIGN-IN
-************************************************************/
 window.addEventListener("DOMContentLoaded", async () => {
+  // Capture ?ref=AS000100 from invite link
+  const params = new URLSearchParams(window.location.search);
+  const refParam = (params.get("ref") || "").trim().toUpperCase();
+  if (refParam) {
+    const refInput = document.getElementById("referredByInput");
+    if (refInput) refInput.value = refParam;
+  }
+
   try {
     const config = await callApi("getConfig");
     googleClientId = config.clientId;
-
     if (!googleClientId) {
       showError("Google Client ID is not configured by administrator.");
       return;
@@ -712,7 +829,9 @@ window.addEventListener("DOMContentLoaded", async () => {
           { theme: "outline", size: "large", shape: "rectangular", text: "continue_with" }
         );
         document.getElementById("loginStatus").textContent =
-          "Sign in with your Google Account to apply or access your dashboard.";
+          refParam
+            ? "Invited by " + refParam + " — Sign in with Google to apply."
+            : "Sign in with your Google Account to apply or access your dashboard.";
       }
     }, 250);
   } catch (err) {
@@ -720,23 +839,23 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
 });
 
-/************************************************************
- GOOGLE LOGIN CALLBACK
-************************************************************/
 async function onGoogleLogin(response) {
   clearError();
   idToken = response.credential;
 
   try {
-    const profile = await callApi("getLoginProfile");
+    currentProfile = await callApi("getLoginProfile");
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("userBox").classList.remove("hidden");
-    document.getElementById("signedInAs").textContent = "Signed in as " + profile.email;
 
-    if (profile.isAdmin) {
-      document.getElementById("adminNavBtn").classList.remove("hidden");
+    const roleTag = currentProfile.isOfficial ? ` (${currentProfile.role})` : "";
+    document.getElementById("signedInAs").textContent =
+      "Signed in as " + currentProfile.email + roleTag;
+
+    if (currentProfile.isOfficial) {
+      document.getElementById("officialNavBtn").classList.remove("hidden");
     } else {
-      document.getElementById("adminNavBtn").classList.add("hidden");
+      document.getElementById("officialNavBtn").classList.add("hidden");
     }
 
     loadDashboard();
@@ -745,9 +864,6 @@ async function onGoogleLogin(response) {
   }
 }
 
-/************************************************************
- IMAGE PREVIEW IN FORM
-************************************************************/
 function previewFile(input, imgId) {
   const img = document.getElementById(imgId);
   const file = input.files && input.files[0];
@@ -762,17 +878,22 @@ function previewFile(input, imgId) {
   img.style.display = "block";
 }
 
-/************************************************************
- SHOW APPLICATION FORM
-************************************************************/
 function showApplication() {
   clearError();
   hidePanels();
   document.getElementById("application").classList.remove("hidden");
 }
 
+function statusBadgeClass(status) {
+  const s = String(status || "").toLowerCase();
+  if (s === "approved") return "badge approved";
+  if (s === "rejected" || s === "withdrawn") return "badge rejected";
+  if (s === "under review") return "badge review";
+  return "badge";
+}
+
 /************************************************************
- APPLICANT DASHBOARD
+ APPLICANT DASHBOARD (STATUS, DIGITAL CARD, PDF & REFERRALS)
 ************************************************************/
 async function loadDashboard() {
   clearError();
@@ -797,8 +918,10 @@ function showDashboard(data) {
   if (!data.found) {
     box.innerHTML = `
       <div class="card-header">
-        <h2>My Dashboard</h2>
-        <p class="small">Track your expression of interest and download your declaration.</p>
+        <div>
+          <h2>My Dashboard</h2>
+          <p class="small">Track your expression of interest and invite new supporters.</p>
+        </div>
       </div>
       <p>No application found for this Google account yet.</p>
       <button onclick="showApplication()">Start Application</button>
@@ -806,34 +929,74 @@ function showDashboard(data) {
     return;
   }
 
+  const inviteLink = PORTAL_BASE_URL + "?ref=" + encodeURIComponent(data.referenceId);
+  const waText = encodeURIComponent(
+    "Join Axom Jonota Dol (অসম জনতা দল) — Submit your Expression of Interest using my referral link: " + inviteLink
+  );
+
+  let refTable = "<p class='small'>No one has joined using your invite link yet. Share your link below to add members!</p>";
+  if (data.referrals && data.referrals.length) {
+    refTable = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ref ID</th><th>Name</th><th>District</th><th>Status</th></tr></thead>
+          <tbody>
+            ${data.referrals.map(r => `
+              <tr>
+                <td><b>${safe(r.referenceId)}</b></td>
+                <td>${safe(r.name)}</td>
+                <td>${safe(r.district)}</td>
+                <td><span class="${statusBadgeClass(r.status)}">${safe(r.status)}</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
   box.innerHTML = `
     <div class="card-header">
-      <h2>My Dashboard</h2>
-      <p class="small">Your recorded expression of interest with Axom Jonota Dol.</p>
+      <div>
+        <h2>My Member Dashboard</h2>
+        <p class="small">Your Application Status, Digital Card, PDF &amp; Referral Network</p>
+      </div>
+      <span class="${statusBadgeClass(data.status)}">Status: ${safe(data.status)}</span>
     </div>
 
-    <div class="ref-card">
-      <div>
-        <div class="small">REFERENCE NUMBER</div>
-        <div class="ref">${safe(data.referenceId)}</div>
+    <div class="member-card">
+      <div class="member-card-top">
+        <b>AXOM JONOTA DOL (অসম জনতা দল)</b>
+        <span class="ajd-pill">EOI CARD</span>
       </div>
-      <span class="badge">${safe(data.status)}</span>
+      <div class="member-card-body">
+        ${data.photoDataUrl ? `<img class="member-photo" src="${data.photoDataUrl}" alt="Member Photo">` : ""}
+        <div style="flex:1;min-width:220px;">
+          <div class="small">REFERENCE NUMBER</div>
+          <div class="ref">${safe(data.referenceId)}</div>
+          <p style="margin:4px 0;"><b>${safe(data.name)}</b></p>
+          ${data.fatherName ? `<p class="small">S/o / D/o / C/o: ${safe(data.fatherName)}</p>` : ""}
+          <p class="small">District: <b>${safe(data.district)}</b> ${data.lac ? " | LAC: <b>" + safe(data.lac) + "</b>" : ""} ${data.block ? " | Block: <b>" + safe(data.block) + "</b>" : ""}</p>
+          <p class="small">Mobile: ${safe(data.mobile)} &bull; ${safe(data.email)}</p>
+        </div>
+      </div>
     </div>
 
-    <div class="row">
-      <div>
-        <p><b>Applicant Name:</b><br>${safe(data.name)}</p>
-        <p><b>District &amp; Town:</b><br>${safe(data.district)} (${safe(data.town)})</p>
-      </div>
-      <div>
-        <p><b>Registered Email:</b><br>${safe(data.email)}</p>
-        <p><b>Mobile Number:</b><br>${safe(data.mobile)}</p>
-      </div>
-    </div>
+    <button class="btn-navy" id="dashboardDownload">Download Self-Declaration PDF</button>
 
-    <button class="btn-navy" id="dashboardDownload" style="margin-top: 14px;">
-      Download Self-Declaration PDF
-    </button>
+    <div class="referral-box">
+      <h3 style="margin-top:0;">Add Members Through Your Profile</h3>
+      <p class="small">Share your personal invite link. Anyone who applies through this link is linked to your Reference ID (<b>${safe(data.referenceId)}</b>).</p>
+      <div class="ref-link-row">
+        <input id="myInviteInput" value="${safe(inviteLink)}" readonly>
+        <button class="btn-navy" onclick="copyInviteLink()">Copy Link</button>
+        <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">
+          <button type="button" class="btn-green">Share on WhatsApp</button>
+        </a>
+      </div>
+      <p style="margin-top:12px;"><b>Members Joined Through You:</b> ${data.referrals ? data.referrals.length : 0}</p>
+      ${refTable}
+    </div>
   `;
 
   document.getElementById("dashboardDownload").onclick = () => {
@@ -841,144 +1004,207 @@ function showDashboard(data) {
   };
 }
 
+function copyInviteLink() {
+  const input = document.getElementById("myInviteInput");
+  input.select();
+  navigator.clipboard.writeText(input.value).then(() => {
+    alert("Invite link copied!");
+  });
+}
+
 /************************************************************
- ADMIN DASHBOARD
+ OFFICIAL LOGIN PANEL (SUPER ADMIN, CENTRAL, DISTRICT, BLOCK)
 ************************************************************/
-async function loadAdminDashboard() {
+async function loadOfficialPanel() {
   clearError();
   hidePanels();
-  const box = document.getElementById("adminDashboard");
+  const box = document.getElementById("officialPanel");
   box.classList.remove("hidden");
-  box.innerHTML = "<p>Loading applications...</p>";
+  box.innerHTML = "<p>Loading Official Panel...</p>";
 
   try {
-    adminRecords = await callApi("getAdminApplications");
-    renderAdminDashboard();
+    officialRecords = await callApi("getOfficialApplications");
+    if (currentProfile && currentProfile.isSuperAdmin) {
+      officialsList = await callApi("getOfficials");
+    }
+    renderOfficialPanel("apps");
   } catch (err) {
     box.classList.add("hidden");
     showError(err);
   }
 }
 
-function renderAdminDashboard() {
-  const total = adminRecords.length;
-  const submitted = adminRecords.filter(r => r.status === "Submitted").length;
-  const review = adminRecords.filter(r => r.status === "Under Review").length;
-  const approved = adminRecords.filter(r => r.status === "Approved").length;
+function renderOfficialPanel(activeTab) {
+  const total = officialRecords.length;
+  const submitted = officialRecords.filter(r => r.status === "Submitted").length;
+  const review = officialRecords.filter(r => r.status === "Under Review").length;
+  const approved = officialRecords.filter(r => r.status === "Approved").length;
 
-  const box = document.getElementById("adminDashboard");
+  let scopeLabel = currentProfile.role;
+  if (currentProfile.assignedDistrict) scopeLabel += " — " + currentProfile.assignedDistrict;
+  if (currentProfile.assignedBlock) scopeLabel += " / " + currentProfile.assignedBlock;
+
+  const box = document.getElementById("officialPanel");
   box.innerHTML = `
     <div class="card-header">
-      <h2>Admin Dashboard</h2>
-      <p class="small">Authorised organiser panel for reviewing applications and documents.</p>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-box red"><div class="stat-num">${total}</div><div class="stat-lbl">Total Applications</div></div>
-      <div class="stat-box"><div class="stat-num">${submitted}</div><div class="stat-lbl">Submitted</div></div>
-      <div class="stat-box"><div class="stat-num">${review}</div><div class="stat-lbl">Under Review</div></div>
-      <div class="stat-box"><div class="stat-num">${approved}</div><div class="stat-lbl">Approved</div></div>
-    </div>
-
-    <div class="row">
       <div>
-        <label style="margin-top:0;">Search (Reference ID, Name, Email, District, Mobile)</label>
-        <input id="adminSearch" placeholder="Type to search..." oninput="filterAdminTable()">
+        <h2>Official Panel</h2>
+        <p class="small">Logged in as: <b>${safe(scopeLabel)}</b></p>
       </div>
-      <div>
-        <label style="margin-top:0;">Filter by Status</label>
-        <select id="adminStatusFilter" onchange="filterAdminTable()">
-          <option value="">All Statuses</option>
-          <option>Submitted</option>
-          <option>Under Review</option>
-          <option>Approved</option>
-          <option>Rejected</option>
-          <option>Withdrawn</option>
-        </select>
-      </div>
+      <span class="badge">${safe(currentProfile.role)}</span>
     </div>
 
-    <div class="table-wrap" id="adminTableWrap"></div>
-    <div id="adminDetailBox" class="hidden" style="margin-top: 20px;"></div>
+    ${currentProfile.isSuperAdmin ? `
+      <div class="tab-bar">
+        <button class="${activeTab === 'apps' ? 'btn-navy' : 'secondary'}" onclick="renderOfficialPanel('apps')">Applications (${total})</button>
+        <button class="${activeTab === 'officials' ? 'btn-navy' : 'secondary'}" onclick="renderOfficialPanel('officials')">Manage Officials (${officialsList.length})</button>
+      </div>
+    ` : ""}
+
+    <div id="officialAppsTab" class="${activeTab === 'apps' ? '' : 'hidden'}">
+      <div class="stats-grid">
+        <div class="stat-box red"><div class="stat-num">${total}</div><div class="stat-lbl">Total in Scope</div></div>
+        <div class="stat-box"><div class="stat-num">${submitted}</div><div class="stat-lbl">Submitted</div></div>
+        <div class="stat-box"><div class="stat-num">${review}</div><div class="stat-lbl">Under Review</div></div>
+        <div class="stat-box"><div class="stat-num">${approved}</div><div class="stat-lbl">Approved</div></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label style="margin-top:0;">Search (Ref ID, Name, Email, District, LAC, Mobile)</label>
+          <input id="officialSearch" placeholder="Type to search..." oninput="filterOfficialTable()">
+        </div>
+        <div>
+          <label style="margin-top:0;">Filter by Status</label>
+          <select id="officialStatusFilter" onchange="filterOfficialTable()">
+            <option value="">All Statuses</option>
+            <option>Submitted</option>
+            <option>Under Review</option>
+            <option>Approved</option>
+            <option>Rejected</option>
+            <option>Withdrawn</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="officialTableWrap"></div>
+      <div id="officialDetailBox" class="hidden" style="margin-top: 20px;"></div>
+    </div>
+
+    <div id="officialManageTab" class="${activeTab === 'officials' ? '' : 'hidden'}">
+      <h3>Add or Update Committee Official</h3>
+      <p class="small">Officials sign in with their own Google Account (Gmail) and automatically see only their assigned region.</p>
+
+      <div class="row">
+        <div>
+          <label>Official Gmail Address *</label>
+          <input id="offEmail" placeholder="example@gmail.com">
+        </div>
+        <div>
+          <label>Official Full Name</label>
+          <input id="offName" placeholder="Full Name">
+        </div>
+      </div>
+
+      <div class="row-3">
+        <div>
+          <label>Committee Level *</label>
+          <select id="offRole">
+            <option>Central Committee</option>
+            <option>District Committee</option>
+            <option>Block Committee</option>
+          </select>
+        </div>
+        <div>
+          <label>Assigned District (for District / Block)</label>
+          <input id="offDistrict" placeholder="e.g., Kokrajhar">
+        </div>
+        <div>
+          <label>Assigned Block / LAC (for Block)</label>
+          <input id="offBlock" placeholder="e.g., Kokrajhar East">
+        </div>
+      </div>
+
+      <button class="btn-navy" onclick="addOrUpdateOfficial()">Save Official</button>
+
+      <h3 style="margin-top:24px;">Active &amp; Disabled Officials</h3>
+      <div class="table-wrap" id="officialsListWrap"></div>
+    </div>
   `;
 
-  filterAdminTable();
+  if (activeTab === "apps") filterOfficialTable();
+  if (activeTab === "officials" && currentProfile.isSuperAdmin) renderOfficialsList();
 }
 
-function filterAdminTable() {
-  const q = (document.getElementById("adminSearch").value || "").trim().toLowerCase();
-  const st = document.getElementById("adminStatusFilter").value;
+function filterOfficialTable() {
+  const q = (document.getElementById("officialSearch").value || "").trim().toLowerCase();
+  const st = document.getElementById("officialStatusFilter").value;
 
-  const filtered = adminRecords.filter(r => {
+  const filtered = officialRecords.filter(r => {
     if (st && r.status !== st) return false;
     if (!q) return true;
-    const hay = [r.referenceId, r.name, r.email, r.district, r.mobile].join(" ").toLowerCase();
+    const hay = [r.referenceId, r.name, r.email, r.district, r.lac, r.block, r.mobile].join(" ").toLowerCase();
     return hay.includes(q);
   });
 
-  const wrap = document.getElementById("adminTableWrap");
+  const wrap = document.getElementById("officialTableWrap");
   if (!filtered.length) {
     wrap.innerHTML = "<p class='small' style='padding:14px;'>No matching applications found.</p>";
     return;
   }
 
-  let html = `
+  wrap.innerHTML = `
     <table>
       <thead>
         <tr>
-          <th>Reference ID</th>
+          <th>Ref ID</th>
           <th>Name</th>
-          <th>District</th>
+          <th>District / LAC</th>
           <th>Mobile</th>
-          <th>Email</th>
           <th>Status</th>
           <th>Action</th>
         </tr>
       </thead>
       <tbody>
+        ${filtered.map(r => `
+          <tr>
+            <td><b>${safe(r.referenceId)}</b></td>
+            <td>${safe(r.name)}<br><span class="small">${safe(r.email)}</span></td>
+            <td>${safe(r.district)}${r.lac ? "<br><span class='small'>" + safe(r.lac) + "</span>" : ""}</td>
+            <td>${safe(r.mobile)}</td>
+            <td><span class="${statusBadgeClass(r.status)}">${safe(r.status)}</span></td>
+            <td><button class="secondary" style="margin:0;padding:6px 12px;" onclick="viewOfficialDetail('${safe(r.referenceId)}')">View</button></td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
   `;
-
-  filtered.forEach(r => {
-    html += `
-      <tr>
-        <td><b>${safe(r.referenceId)}</b></td>
-        <td>${safe(r.name)}</td>
-        <td>${safe(r.district)}</td>
-        <td>${safe(r.mobile)}</td>
-        <td>${safe(r.email)}</td>
-        <td><span class="badge">${safe(r.status)}</span></td>
-        <td><button class="secondary" style="margin:0;padding:6px 12px;" onclick="viewAdminDetail('${safe(r.referenceId)}')">View</button></td>
-      </tr>
-    `;
-  });
-
-  html += "</tbody></table>";
-  wrap.innerHTML = html;
 }
 
-async function viewAdminDetail(referenceId) {
+async function viewOfficialDetail(referenceId) {
   clearError();
-  const detailBox = document.getElementById("adminDetailBox");
+  const detailBox = document.getElementById("officialDetailBox");
   detailBox.classList.remove("hidden");
   detailBox.innerHTML = "<p>Loading applicant details...</p>";
 
   try {
-    const d = await callApi("getAdminApplicationDetail", { referenceId });
+    const d = await callApi("getOfficialApplicationDetail", { referenceId });
     detailBox.innerHTML = `
       <div class="info-box">
-        <h3>Applicant Details — ${safe(d.referenceId)}</h3>
+        <h3>Applicant Profile — ${safe(d.referenceId)}</h3>
         <p><b>Submitted:</b> ${safe(d.timestamp)}</p>
-        <p><b>Full Name:</b> ${safe(d.fullName)} (${safe(d.ageGroup)})</p>
+        <p><b>Full Name:</b> ${safe(d.fullName)} (${safe(d.gender || "-")} &bull; DOB: ${safe(d.dob || "-")} &bull; Age: ${safe(d.ageGroup)})</p>
+        <p><b>Father's / Guardian's Name:</b> ${safe(d.fatherName || "-")}</p>
         <p><b>Email:</b> ${safe(d.email)}</p>
-        <p><b>District / Town:</b> ${safe(d.district)} — ${safe(d.town)}</p>
         <p><b>Mobile / WhatsApp:</b> ${safe(d.mobile)} / ${safe(d.whatsapp || "-")}</p>
-        <p><b>Education:</b> ${safe(d.education)}</p>
-        <p><b>Profession:</b> ${safe(d.profession)}</p>
-        <p><b>Participation Areas:</b> ${safe(d.areas)}</p>
-        <p><b>Leadership Interest:</b> ${safe(d.leadership)}</p>
+        <p><b>District / LAC / Block:</b> ${safe(d.district)} / ${safe(d.lac || "-")} / ${safe(d.block || "-")}</p>
+        <p><b>Address:</b> ${safe(d.fullAddress || "-")}, ${safe(d.town)}, PO: ${safe(d.postOffice || "-")}, PS: ${safe(d.policeStation || "-")}, PIN: ${safe(d.pinCode || "-")}</p>
+        <p><b>Voter ID:</b> ${safe(d.voterId || "-")} &bull; <b>Referred By:</b> ${safe(d.referredBy || "-")}</p>
+        <p><b>Education / Profession:</b> ${safe(d.education)} / ${safe(d.profession)}</p>
+        <p><b>Areas:</b> ${safe(d.areas)} &bull; <b>Leadership:</b> ${safe(d.leadership)}</p>
         <p><b>Experience:</b> ${safe(d.experience || "-")}</p>
         <p><b>Reason:</b> ${safe(d.reason)}</p>
-        <p><b>Weekly Availability:</b> ${safe(d.availability)} (${safe(d.workMode)})</p>
+        <p><b>Availability:</b> ${safe(d.availability)} (${safe(d.workMode)})</p>
         <p><b>Priorities:</b> ${safe(d.priorities)}</p>
 
         <hr style="border:0;border-top:1px solid #dce2ec;margin:14px 0;">
@@ -991,17 +1217,17 @@ async function viewAdminDetail(referenceId) {
             <option ${d.status === "Rejected" ? "selected" : ""}>Rejected</option>
             <option ${d.status === "Withdrawn" ? "selected" : ""}>Withdrawn</option>
           </select>
-          <button class="btn-navy" onclick="saveAdminStatus('${safe(d.referenceId)}')">Save Status</button>
+          <button class="btn-navy" onclick="saveOfficialStatus('${safe(d.referenceId)}')">Save Status</button>
+          ${currentProfile.isSuperAdmin ? `<button onclick="deleteMember('${safe(d.referenceId)}')">Remove Member</button>` : ""}
         </div>
 
         <hr style="border:0;border-top:1px solid #dce2ec;margin:14px 0;">
         <b>Authorised Documents:</b><br>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-          <button class="secondary" onclick="fetchAdminDoc('${safe(d.photoFileId)}', 'photoPreview')">View Photo</button>
-          <button class="secondary" onclick="fetchAdminDoc('${safe(d.signatureFileId)}', 'sigPreview')">View Signature</button>
-          <button class="secondary" onclick="downloadAdminPdf('${safe(d.pdfFileId)}')">Download PDF</button>
+          <button class="secondary" onclick="fetchOfficialDoc('${safe(d.photoFileId)}', 'photoPreview')">View Photo</button>
+          <button class="secondary" onclick="fetchOfficialDoc('${safe(d.signatureFileId)}', 'sigPreview')">View Signature</button>
+          <button class="secondary" onclick="downloadOfficialPdf('${safe(d.pdfFileId)}')">Download PDF</button>
         </div>
-
         <div id="photoPreview"></div>
         <div id="sigPreview"></div>
       </div>
@@ -1012,26 +1238,41 @@ async function viewAdminDetail(referenceId) {
   }
 }
 
-async function saveAdminStatus(referenceId) {
+async function saveOfficialStatus(referenceId) {
   clearError();
   const status = document.getElementById("detailStatusSelect").value;
   try {
     await callApi("updateApplicationStatus", { referenceId, status });
-    const row = adminRecords.find(r => r.referenceId === referenceId);
+    const row = officialRecords.find(r => r.referenceId === referenceId);
     if (row) row.status = status;
-    renderAdminDashboard();
+    renderOfficialPanel("apps");
     alert("Status updated to: " + status);
   } catch (err) {
     showError(err);
   }
 }
 
-async function fetchAdminDoc(fileId, targetId) {
+async function deleteMember(referenceId) {
+  if (!confirm("Are you sure you want to permanently remove member " + referenceId + " and trash their documents?")) {
+    return;
+  }
+  clearError();
+  try {
+    await callApi("removeMember", { referenceId });
+    officialRecords = officialRecords.filter(r => r.referenceId !== referenceId);
+    renderOfficialPanel("apps");
+    alert("Member " + referenceId + " removed.");
+  } catch (err) {
+    showError(err);
+  }
+}
+
+async function fetchOfficialDoc(fileId, targetId) {
   clearError();
   const target = document.getElementById(targetId);
   target.innerHTML = "<p class='small'>Loading image...</p>";
   try {
-    const doc = await callApi("getAdminDocument", { fileId });
+    const doc = await callApi("getOfficialDocument", { fileId });
     target.innerHTML = `<img class="doc-preview" src="data:${safe(doc.mimeType)};base64,${doc.base64}" alt="${safe(doc.fileName)}">`;
   } catch (err) {
     target.innerHTML = "";
@@ -1039,11 +1280,81 @@ async function fetchAdminDoc(fileId, targetId) {
   }
 }
 
-async function downloadAdminPdf(fileId) {
+async function downloadOfficialPdf(fileId) {
   clearError();
   try {
-    const doc = await callApi("getAdminDocument", { fileId });
+    const doc = await callApi("getOfficialDocument", { fileId });
     downloadBase64File(doc.base64, doc.fileName, "application/pdf");
+  } catch (err) {
+    showError(err);
+  }
+}
+
+/************************************************************
+ SUPER ADMIN — OFFICIALS CRUD
+************************************************************/
+function renderOfficialsList() {
+  const wrap = document.getElementById("officialsListWrap");
+  if (!officialsList.length) {
+    wrap.innerHTML = "<p class='small' style='padding:14px;'>No committee officials added yet.</p>";
+    return;
+  }
+  wrap.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Gmail</th>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Assigned Area</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${officialsList.map(o => `
+          <tr>
+            <td>${safe(o.email)}</td>
+            <td>${safe(o.name || "-")}</td>
+            <td><b>${safe(o.role)}</b></td>
+            <td>${safe(o.district || "All Assam")}${o.block ? " / " + safe(o.block) : ""}</td>
+            <td><span class="${o.status === 'Active' ? 'badge approved' : 'badge rejected'}">${safe(o.status)}</span></td>
+            <td><button class="secondary" style="margin:0;padding:5px 10px;" onclick="deleteOfficial('${safe(o.email)}')">Remove</button></td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+async function addOrUpdateOfficial() {
+  clearError();
+  const official = {
+    email: document.getElementById("offEmail").value,
+    name: document.getElementById("offName").value,
+    role: document.getElementById("offRole").value,
+    district: document.getElementById("offDistrict").value,
+    block: document.getElementById("offBlock").value,
+    status: "Active"
+  };
+
+  try {
+    await callApi("saveOfficial", { official });
+    officialsList = await callApi("getOfficials");
+    renderOfficialPanel("officials");
+    alert("Official saved!");
+  } catch (err) {
+    showError(err);
+  }
+}
+
+async function deleteOfficial(email) {
+  if (!confirm("Remove official access for " + email + "?")) return;
+  clearError();
+  try {
+    await callApi("removeOfficial", { email });
+    officialsList = officialsList.filter(o => o.email.toLowerCase() !== email.toLowerCase());
+    renderOfficialsList();
   } catch (err) {
     showError(err);
   }
@@ -1080,16 +1391,14 @@ document.getElementById("appForm").addEventListener("submit", async event => {
       <div class="success">
         <h2 style="margin-top:0;color:#15803D;">Thank You — Application Received</h2>
         <p>Your application has been successfully recorded.</p>
-        <div class="ref-card">
-          <div>
-            <div class="small">YOUR REFERENCE NUMBER</div>
-            <div class="ref">${safe(result.referenceId)}</div>
-          </div>
+        <div class="member-card" style="padding:16px;">
+          <div class="small">YOUR REFERENCE NUMBER</div>
+          <div class="ref">${safe(result.referenceId)}</div>
           <span class="badge">Submitted</span>
         </div>
-        <p>Your personalised self-declaration PDF is ready to download.</p>
+        <p>Your personalised AJD self-declaration PDF is ready to download.</p>
         <button class="btn-navy" id="downloadNow">Download Self-Declaration PDF</button>
-        <p class="small" style="margin-top:12px;">You can access your application and document again anytime through My Dashboard.</p>
+        <button class="secondary" onclick="loadDashboard()">Open My Dashboard</button>
       </div>
     `;
 
@@ -1113,18 +1422,9 @@ document.getElementById("appForm").addEventListener("submit", async event => {
 ************************************************************/
 function readUpload(file) {
   return new Promise((resolve, reject) => {
-    if (!file) {
-      reject(new Error("Photo and signature are required."));
-      return;
-    }
-    if (file.size > 10 * 1024 * 1024) {
-      reject(new Error("Each image must be 10 MB or smaller."));
-      return;
-    }
-    if (!file.type || !file.type.startsWith("image/")) {
-      reject(new Error("Please select a valid image file."));
-      return;
-    }
+    if (!file) { reject(new Error("Photo and signature are required.")); return; }
+    if (file.size > 10 * 1024 * 1024) { reject(new Error("Each image must be 10 MB or smaller.")); return; }
+    if (!file.type || !file.type.startsWith("image/")) { reject(new Error("Please select a valid image file.")); return; }
 
     const img = new Image();
     const objectUrl = URL.createObjectURL(file);
@@ -1135,7 +1435,6 @@ function readUpload(file) {
         const maxDim = 1000;
         let width = img.width;
         let height = img.height;
-
         if (width > maxDim || height > maxDim) {
           if (width >= height) {
             height = Math.round((height * maxDim) / width);
@@ -1145,7 +1444,6 @@ function readUpload(file) {
             height = maxDim;
           }
         }
-
         const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
@@ -1153,12 +1451,8 @@ function readUpload(file) {
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
-
         const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
-        resolve({
-          mimeType: "image/jpeg",
-          data: dataUrl.split(",")[1]
-        });
+        resolve({ mimeType: "image/jpeg", data: dataUrl.split(",")[1] });
       } catch (e) {
         reject(new Error("Could not process image file."));
       }
@@ -1166,7 +1460,7 @@ function readUpload(file) {
 
     img.onerror = () => {
       URL.revokeObjectURL(objectUrl);
-      reject(new Error("This image format could not be read by your browser. Please try another image."));
+      reject(new Error("This image format could not be read by your browser."));
     };
 
     img.src = objectUrl;
@@ -1186,15 +1480,14 @@ function downloadBase64File(base64, filename, mimeType) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/************************************************************
- SIGN OUT & UI HELPERS
-************************************************************/
 function signOut() {
   idToken = "";
-  adminRecords = [];
+  currentProfile = null;
+  officialRecords = [];
+  officialsList = [];
   document.getElementById("loginBox").classList.remove("hidden");
   document.getElementById("userBox").classList.add("hidden");
-  document.getElementById("adminNavBtn").classList.add("hidden");
+  document.getElementById("officialNavBtn").classList.add("hidden");
   clearError();
   hidePanels();
   if (window.google && google.accounts && google.accounts.id) {
@@ -1203,7 +1496,7 @@ function signOut() {
 }
 
 function hidePanels() {
-  ["application", "result", "dashboard", "adminDashboard"].forEach(id => {
+  ["application", "result", "dashboard", "officialPanel"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
 }
@@ -1219,11 +1512,7 @@ function clearError() {
 
 function safe(value) {
   return String(value || "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
 }
 </script>
