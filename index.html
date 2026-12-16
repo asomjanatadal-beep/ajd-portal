@@ -103,7 +103,6 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Skeleton Shimmer */
     .skeleton {
       background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
       background-size: 200% 100%;
@@ -112,7 +111,6 @@
     }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    /* Floating Toast Notification */
     .toast-container {
       position: fixed;
       bottom: 22px;
@@ -142,7 +140,6 @@
     .toast.err { border-left-color: var(--red); background: #7F1D1D; }
     @keyframes slideIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Scroll To Top Button */
     .scroll-top-btn {
       position: fixed;
       bottom: 22px;
@@ -166,13 +163,11 @@
     .scroll-top-btn.show { display: flex; }
     .scroll-top-btn:hover { background: var(--red); transform: translateY(-2px); }
 
-    /* Tricolor Top Strip */
     .tricolor-bar {
       height: 5px;
       background: linear-gradient(90deg, var(--red) 0%, var(--red) 33.3%, var(--white) 33.3%, var(--white) 66.6%, var(--navy) 66.6%, var(--navy) 100%);
     }
 
-    /* Top Announcement Bar */
     .top-ticker {
       background: var(--navy-dark);
       color: #E5E7EB;
@@ -204,7 +199,6 @@
     .ticker-links a { color: #93C5FD; font-weight: 600; font-size: 12px; }
     .ticker-links a:hover { color: var(--white); text-decoration: underline; }
 
-    /* Sticky Navbar */
     .navbar {
       position: sticky;
       top: 0;
@@ -223,13 +217,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
     .brand-logo {
       width: 44px;
       height: 44px;
@@ -242,21 +230,8 @@
       flex-shrink: 0;
       box-shadow: 0 2px 8px rgba(217,43,43,0.18);
     }
-    .brand-text h1 {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.15;
-      letter-spacing: -0.2px;
-      white-space: nowrap;
-    }
-    .brand-text span {
-      font-size: 11.5px;
-      color: var(--red);
-      font-weight: 700;
-      display: block;
-      white-space: nowrap;
-    }
+    .brand-text h1 { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.15; white-space: nowrap; }
+    .brand-text span { font-size: 11.5px; color: var(--red); font-weight: 700; display: block; white-space: nowrap; }
     .nav-links { display: flex; align-items: center; gap: 2px; }
     .nav-link {
       padding: 7px 10px;
@@ -318,7 +293,6 @@
     }
     .mobile-menu.open { display: flex; }
 
-    /* Container & Sections */
     .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
     .section { padding: 56px 0; }
     .section-alt { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -335,16 +309,9 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    .section-header h2 {
-      font-size: 30px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
+    .section-header h2 { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.2; margin-bottom: 10px; }
     .section-header p { color: var(--muted); font-size: 15px; }
 
-    /* Hero Section */
     .hero {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 62%, #1E3F8A 100%);
       color: var(--white);
@@ -363,14 +330,7 @@
       background: radial-gradient(circle, rgba(217,43,43,0.22) 0%, transparent 70%);
       pointer-events: none;
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 36px;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 36px; align-items: center; position: relative; z-index: 2; }
     .hero-pill {
       display: inline-flex;
       align-items: center;
@@ -384,13 +344,7 @@
       margin-bottom: 16px;
     }
     .hero-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
-    .hero h2 {
-      font-size: 40px;
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 14px;
-      letter-spacing: -0.5px;
-    }
+    .hero h2 { font-size: 40px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.5px; }
     .hero h2 span { color: #FCA5A5; }
     .hero-lead { font-size: 16px; color: #DBEAFE; margin-bottom: 24px; max-width: 580px; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
@@ -404,7 +358,6 @@
     .stat-box strong { display: block; font-size: 22px; font-weight: 800; color: var(--white); }
     .stat-box span { font-size: 12px; color: #BFDBFE; }
 
-    /* Portal Access Card */
     .portal-card {
       background: var(--white);
       color: var(--text);
@@ -414,25 +367,13 @@
       border-top: 5px solid var(--red);
       transition: box-shadow 0.25s, transform 0.25s;
     }
-    .portal-card.pulse-highlight {
-      box-shadow: 0 0 0 4px rgba(217,43,43,0.45), var(--shadow-lg);
-      transform: scale(1.015);
-    }
-    .portal-card h3 { font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .portal-card.pulse-highlight { box-shadow: 0 0 0 4px rgba(217,43,43,0.45), var(--shadow-lg); transform: scale(1.015); }
+    .portal-card h3 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; word-break: break-all; }
     .portal-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .role-list { display: grid; gap: 8px; margin-top: 14px; }
-    .role-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 9px 11px;
-      background: var(--bg);
-      border-radius: 10px;
-      font-size: 12.5px;
-    }
+    .role-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; background: var(--bg); border-radius: 10px; font-size: 12.5px; }
     .role-item strong { color: var(--navy); display: block; font-size: 13px; }
 
-    /* Cards & Grids */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .card {
@@ -460,23 +401,14 @@
     .card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
     .card p { font-size: 13.8px; color: var(--muted); }
 
-    /* Smooth Reveal */
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* District Explorer */
-    .explorer-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
+    .explorer-box { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm); }
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .chip { background: var(--navy-soft); color: var(--navy); padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
     .chip.red { background: var(--red-soft); color: var(--red); }
 
-    /* Events Section */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -516,7 +448,6 @@
     .badge-green { background: var(--green-soft); color: var(--green); }
     .badge-amber { background: var(--amber-soft); color: var(--amber); }
 
-    /* FAQ Accordion */
     .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
     .faq-q {
       width: 100%;
@@ -535,7 +466,6 @@
     .faq-a { display: none; padding: 0 20px 16px; font-size: 14px; color: var(--muted); }
     .faq-item.open .faq-a { display: block; }
 
-    /* Workspace Panel */
     #workspaceArea {
       display: none;
       padding: 36px 0 60px;
@@ -582,7 +512,6 @@
     .tab-btn.red-active.active { background: var(--red); border-color: var(--red); }
     .workspace-body { padding: 24px; }
 
-    /* Forms */
     .form-section-title {
       font-size: 15px;
       font-weight: 800;
@@ -604,15 +533,7 @@
       background: var(--white);
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--navy); }
-    .img-preview {
-      margin-top: 8px;
-      max-width: 140px;
-      max-height: 140px;
-      border-radius: 10px;
-      border: 2px solid var(--navy);
-      object-fit: cover;
-      display: none;
-    }
+    .img-preview { margin-top: 8px; max-width: 140px; max-height: 140px; border-radius: 10px; border: 2px solid var(--navy); object-fit: cover; display: none; }
     .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
     .check-pill {
       display: flex;
@@ -625,17 +546,8 @@
       background: #F9FAFB;
       cursor: pointer;
     }
-    .legal-box {
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 13px;
-      color: #78350F;
-      margin-top: 12px;
-    }
+    .legal-box { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 16px; font-size: 13px; color: #78350F; margin-top: 12px; }
 
-    /* Digital EOI Card */
     .eoi-card {
       background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
       border: 2px solid var(--navy);
@@ -657,14 +569,12 @@
     .eoi-field span { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
     .eoi-field strong { color: var(--navy); font-size: 14px; }
 
-    /* Tables */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th { background: var(--navy-soft); color: var(--navy); text-align: left; padding: 11px 12px; font-weight: 700; }
     td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: middle; }
     tr:hover td { background: #F9FAFB; }
 
-    /* Alerts & Modal */
     .alert { padding: 11px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 12px; display: none; }
     .alert.show { display: block; }
     .alert-ok { background: var(--green-soft); color: var(--green); border: 1px solid #86EFAC; }
@@ -683,37 +593,14 @@
       justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--white);
-      border-radius: 16px;
-      max-width: 780px;
-      width: 100%;
-      padding: 24px;
-      margin: 24px auto;
-      box-shadow: var(--shadow-lg);
-    }
+    .modal-box { background: var(--white); border-radius: 16px; max-width: 780px; width: 100%; padding: 24px; margin: 24px auto; box-shadow: var(--shadow-lg); }
 
-    /* Footer */
-    footer {
-      background: var(--navy-dark);
-      color: #D1D5DB;
-      padding: 48px 0 24px;
-      border-top: 5px solid var(--red);
-    }
+    footer { background: var(--navy-dark); color: #D1D5DB; padding: 48px 0 24px; border-top: 5px solid var(--red); }
     .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 28px; margin-bottom: 32px; }
     footer h4 { color: var(--white); font-size: 15px; font-weight: 700; margin-bottom: 12px; }
     footer ul { list-style: none; display: grid; gap: 8px; font-size: 13.5px; }
     footer a:hover { color: var(--white); text-decoration: underline; }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.12);
-      padding-top: 18px;
-      font-size: 12.5px;
-      color: #9CA3AF;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 18px; font-size: 12.5px; color: #9CA3AF; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
     .hidden { display: none !important; }
 
@@ -733,7 +620,6 @@
   </style>
 </head>
 <body>
-  <!-- Top Progress Bar & Global Loader -->
   <div class="top-progress" id="topProgress"></div>
   <div class="global-loader" id="globalLoader">
     <div class="loader-card">
@@ -747,7 +633,6 @@
 
   <div class="tricolor-bar"></div>
 
-  <!-- Top Announcement Ticker -->
   <div class="top-ticker">
     <div class="top-ticker-inner">
       <div>
@@ -762,7 +647,6 @@
     </div>
   </div>
 
-  <!-- Sticky Navbar -->
   <header class="navbar">
     <div class="nav-inner">
       <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
@@ -789,6 +673,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="btn btn-navy btn-sm hidden" id="navOfficialBtn" onclick="openWorkspaceTab('official')">Official Panel</button>
         <button class="btn btn-outline btn-sm" id="navLoginBtn" onclick="scrollToPortal()">Member / Official Login</button>
         <button class="btn btn-red btn-sm" id="navJoinBtn" onclick="openJoinFlow()">Join AJD</button>
       </div>
@@ -802,12 +687,12 @@
       <a class="nav-link" href="#structure" onclick="toggleMobileMenu()">Districts &amp; Structure</a>
       <a class="nav-link" href="#events" onclick="toggleMobileMenu()">Events &amp; Rallies</a>
       <a class="nav-link" href="#faq" onclick="toggleMobileMenu()">FAQ</a>
+      <button class="btn btn-navy btn-sm hidden" id="mobOfficialBtn" onclick="toggleMobileMenu();openWorkspaceTab('official')">Official Panel</button>
       <button class="btn btn-outline btn-sm" onclick="toggleMobileMenu();scrollToPortal()">Member / Official Login</button>
       <button class="btn btn-red btn-sm" onclick="toggleMobileMenu();openJoinFlow()">Join AJD</button>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero" id="home">
     <div class="container hero-grid">
       <div>
@@ -832,7 +717,6 @@
         </div>
       </div>
 
-      <!-- Portal Login / Quick Access Card -->
       <div class="portal-card" id="portalCard">
         <div id="loggedOutBox">
           <h3>AJD Digital Portal Login</h3>
@@ -871,7 +755,7 @@
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
             <button class="btn btn-navy btn-sm" onclick="openWorkspaceTab('dashboard')">My Dashboard</button>
             <button class="btn btn-red btn-sm" onclick="openWorkspaceTab('apply')">New Application</button>
-            <button class="btn btn-outline btn-sm hidden" id="heroOfficialBtn" onclick="openWorkspaceTab('official')">Official Panel</button>
+            <button class="btn btn-navy btn-sm hidden" id="heroOfficialBtn" style="background:#0F172A;" onclick="openWorkspaceTab('official')">Official / Admin Panel</button>
             <a class="btn btn-outline btn-sm" href="#events">View Events</a>
           </div>
         </div>
@@ -897,7 +781,7 @@
         <div class="workspace-tabs">
           <button class="tab-btn active" id="tabBtn-dashboard" onclick="openWorkspaceTab('dashboard')">My Dashboard &amp; EOI Card</button>
           <button class="tab-btn" id="tabBtn-apply" onclick="openWorkspaceTab('apply')">Application / EOI Form</button>
-          <button class="tab-btn red-active hidden" id="tabBtn-official" onclick="openWorkspaceTab('official')">Official Login Panel</button>
+          <button class="tab-btn red-active hidden" id="tabBtn-official" onclick="openWorkspaceTab('official')">Official / Super Admin Panel</button>
         </div>
 
         <div class="workspace-body">
@@ -1128,7 +1012,7 @@
           <div id="tab-official" class="hidden">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
               <div>
-                <h3 style="color:var(--navy); font-size:20px; font-weight:800;">Official Committee Panel</h3>
+                <h3 style="color:var(--navy); font-size:20px; font-weight:800;">Official &amp; Super Admin Panel</h3>
                 <p style="color:var(--muted); font-size:13px;" id="officialScopeText">Loading scope...</p>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1138,7 +1022,6 @@
               </div>
             </div>
 
-            <!-- Sub-tab: Applications -->
             <div id="offSub-apps">
               <div class="filter-bar">
                 <input type="text" id="offSearch" placeholder="Search Name, Ref ID, Mobile, District..." oninput="renderOfficialApps()" />
@@ -1154,14 +1037,7 @@
               <div class="table-wrap">
                 <table>
                   <thead>
-                    <tr>
-                      <th>Ref ID</th>
-                      <th>Name</th>
-                      <th>District / LAC</th>
-                      <th>Mobile</th>
-                      <th>Status</th>
-                      <th>Action</th>
-                    </tr>
+                    <tr><th>Ref ID</th><th>Name</th><th>District / LAC</th><th>Mobile</th><th>Status</th><th>Action</th></tr>
                   </thead>
                   <tbody id="offAppsTbody">
                     <tr><td colspan="6" style="text-align:center;">Loading...</td></tr>
@@ -1170,7 +1046,6 @@
               </div>
             </div>
 
-            <!-- Sub-tab: Manage Officials -->
             <div id="offSub-officials" class="hidden">
               <div class="card" style="margin-bottom:20px;">
                 <h3>Add or Update Committee Official</h3>
@@ -1232,7 +1107,6 @@
               </div>
             </div>
 
-            <!-- Sub-tab: Post & Manage Events -->
             <div id="offSub-events" class="hidden">
               <div class="card" style="margin-bottom:20px;">
                 <h3>Post New Event / Meeting / Rally</h3>
@@ -1275,7 +1149,6 @@
     </div>
   </section>
 
-  <!-- About & 3-Tier Structure -->
   <section class="section section-alt" id="about">
     <div class="container">
       <div class="section-header">
@@ -1303,7 +1176,6 @@
     </div>
   </section>
 
-  <!-- Manifesto & Vision -->
   <section class="section" id="vision">
     <div class="container">
       <div class="section-header">
@@ -1312,41 +1184,16 @@
         <p>Practical, people-first priorities designed around Assam's real economic, social, and cultural needs.</p>
       </div>
       <div class="grid-3">
-        <div class="card reveal">
-          <div class="card-icon">💼</div>
-          <h3>1. Youth Jobs &amp; Skill Assam</h3>
-          <p>Transparent recruitment, local entrepreneurship support, MSME credit access, and modern skill hubs in every district.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon red">🌾</div>
-          <h3>2. Farmers &amp; Flood Resilience</h3>
-          <p>Scientific flood &amp; erosion mitigation, fair MSP procurement, cold-storage networks, and agri-processing cooperatives.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon">🏥</div>
-          <h3>3. Quality Schools &amp; Healthcare</h3>
-          <p>Upgraded government schools, mother-tongue &amp; digital education, and equipped primary health centres in remote blocks.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon red">⚖️</div>
-          <h3>4. Clean Digital Governance</h3>
-          <p>Zero-tolerance toward corruption, citizen-auditable public works, and fast digital grievance redressal.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon">🛡️</div>
-          <h3>5. Land, Identity &amp; Culture</h3>
-          <p>Protecting indigenous land rights, preserving Assam's diverse linguistic &amp; cultural heritage, and ensuring social harmony.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon red">👩‍💼</div>
-          <h3>6. Women &amp; SHG Empowerment</h3>
-          <p>Direct market linkages for Women Self-Help Groups, handloom weavers, and safe public spaces across towns and villages.</p>
-        </div>
+        <div class="card reveal"><div class="card-icon">💼</div><h3>1. Youth Jobs &amp; Skill Assam</h3><p>Transparent recruitment, local entrepreneurship support, MSME credit access, and modern skill hubs in every district.</p></div>
+        <div class="card reveal"><div class="card-icon red">🌾</div><h3>2. Farmers &amp; Flood Resilience</h3><p>Scientific flood &amp; erosion mitigation, fair MSP procurement, cold-storage networks, and agri-processing cooperatives.</p></div>
+        <div class="card reveal"><div class="card-icon">🏥</div><h3>3. Quality Schools &amp; Healthcare</h3><p>Upgraded government schools, mother-tongue &amp; digital education, and equipped primary health centres in remote blocks.</p></div>
+        <div class="card reveal"><div class="card-icon red">⚖️</div><h3>4. Clean Digital Governance</h3><p>Zero-tolerance toward corruption, citizen-auditable public works, and fast digital grievance redressal.</p></div>
+        <div class="card reveal"><div class="card-icon">🛡️</div><h3>5. Land, Identity &amp; Culture</h3><p>Protecting indigenous land rights, preserving Assam's diverse linguistic &amp; cultural heritage, and ensuring social harmony.</p></div>
+        <div class="card reveal"><div class="card-icon red">👩‍💼</div><h3>6. Women &amp; SHG Empowerment</h3><p>Direct market linkages for Women Self-Help Groups, handloom weavers, and safe public spaces across towns and villages.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive 35 Districts Explorer -->
   <section class="section section-alt" id="structure">
     <div class="container">
       <div class="section-header">
@@ -1373,7 +1220,6 @@
     </div>
   </section>
 
-  <!-- Live Events & Meetings Section -->
   <section class="section" id="events">
     <div class="container">
       <div class="section-header">
@@ -1399,7 +1245,6 @@
         <input type="text" id="evSearchFilter" placeholder="Search event or venue..." oninput="renderPublicEvents()" />
       </div>
       <div class="grid-3" id="publicEventsGrid">
-        <!-- Skeleton Loading Cards -->
         <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div>
         <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div>
         <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div>
@@ -1407,7 +1252,6 @@
     </div>
   </section>
 
-  <!-- How to Join -->
   <section class="section section-alt" id="join-guide">
     <div class="container">
       <div class="section-header">
@@ -1416,26 +1260,13 @@
         <p>Completely free, paperless, and transparent digital onboarding.</p>
       </div>
       <div class="grid-3">
-        <div class="card reveal">
-          <div class="card-icon red">1</div>
-          <h3>Sign In &amp; Fill EOI Form</h3>
-          <p>Sign in using your Google Account, enter your personal &amp; address details, choose your District/LAC/Block, and upload your Photo &amp; Signature.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon">2</div>
-          <h3>Committee Verification</h3>
-          <p>Your local Block, District, or Central Committee reviews your application transparently inside the Official Panel.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon red">3</div>
-          <h3>Get Digital Card &amp; PDF</h3>
-          <p>Access your unique Reference ID (e.g. AS000100), download your AJD Tricolor Self-Declaration PDF, and invite others via your referral link.</p>
-        </div>
+        <div class="card reveal"><div class="card-icon red">1</div><h3>Sign In &amp; Fill EOI Form</h3><p>Sign in using your Google Account, enter your personal &amp; address details, choose your District/LAC/Block, and upload your Photo &amp; Signature.</p></div>
+        <div class="card reveal"><div class="card-icon">2</div><h3>Committee Verification</h3><p>Your local Block, District, or Central Committee reviews your application transparently inside the Official Panel.</p></div>
+        <div class="card reveal"><div class="card-icon red">3</div><h3>Get Digital Card &amp; PDF</h3><p>Access your unique Reference ID (e.g. AS000100), download your AJD Tricolor Self-Declaration PDF, and invite others via your referral link.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ Section -->
   <section class="section" id="faq">
     <div class="container" style="max-width:860px;">
       <div class="section-header">
@@ -1461,7 +1292,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-grid">
@@ -1504,7 +1334,6 @@
     </div>
   </footer>
 
-  <!-- Official Application Detail Modal -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -1566,9 +1395,6 @@
       events: []
     };
 
-    // =========================================================================
-    // LOADING & TOAST HELPERS
-    // =========================================================================
     let activeRequests = 0;
     function startTopProgress() {
       activeRequests++;
@@ -1600,9 +1426,16 @@
       setTimeout(() => { if (el.parentElement) el.remove(); }, 5000);
     }
 
-    // =========================================================================
-    // INIT & SCROLL UX
-    // =========================================================================
+    function parseJwtEmail(token) {
+      try {
+        const payload = token.split('.')[1];
+        const json = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+        return json.email || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
       startTopProgress();
       populateAllDistrictDropdowns();
@@ -1745,42 +1578,78 @@
         signOut(true);
         return;
       }
-      state.profile = prof;
+
+      // Normalize profile fields across any backend shape
+      const p = prof.profile || prof.user || prof.data || prof;
+      const email = p.email || prof.email || p.userEmail || prof.userEmail || parseJwtEmail(state.idToken) || 'Member';
+      const roleStr = String(p.role || prof.role || p.roleLabel || prof.roleLabel || p.accessLevel || '').toLowerCase();
+
+      let isSuperAdmin = Boolean(p.isSuperAdmin || prof.isSuperAdmin || p.isAdmin || prof.isAdmin || roleStr.includes('super admin') || roleStr === 'admin');
+      let official = p.official || prof.official || null;
+      let isOfficial = Boolean(isSuperAdmin || p.isOfficial || prof.isOfficial || official || roleStr.includes('committee') || roleStr.includes('official'));
+
+      // Server-side verification fallback if flags were nested/different
+      let prefetchedApps = null;
+      if (!isOfficial) {
+        const probeApps = await apiCall('getOfficialApplications');
+        if (probeApps.ok) {
+          isOfficial = true;
+          prefetchedApps = probeApps.applications || [];
+        }
+      }
+      let canManageOfficials = isSuperAdmin || official?.role === 'Central Committee';
+      if (isOfficial && !canManageOfficials) {
+        const probeOff = await apiCall('getOfficials');
+        if (probeOff.ok) {
+          canManageOfficials = true;
+          isSuperAdmin = true;
+          state.officials = probeOff.officials || [];
+        }
+      }
+
+      state.profile = { email, isSuperAdmin, isOfficial, official, canManageOfficials };
 
       document.getElementById('loggedOutBox').classList.add('hidden');
       document.getElementById('loggedInSummaryBox').classList.remove('hidden');
       document.getElementById('workspaceArea').style.display = 'block';
 
-      document.getElementById('heroUserEmail').textContent = prof.email;
-      document.getElementById('wsUserHeading').textContent = prof.email;
+      document.getElementById('heroUserEmail').textContent = email;
+      document.getElementById('wsUserHeading').textContent = email;
 
-      const isOff = prof.isSuperAdmin || prof.isOfficial;
-      const roleText = prof.isSuperAdmin
+      const roleText = isSuperAdmin
         ? 'Super Admin'
-        : prof.isOfficial
-          ? `${prof.official?.role || 'Official'}${prof.official?.position ? ' • ' + prof.official.position : ''}`
+        : isOfficial
+          ? `${official?.role || p.role || prof.role || 'Official'}${official?.position ? ' • ' + official.position : ''}`
           : 'Applicant / Member';
 
       document.getElementById('heroRoleBadge').textContent = roleText;
       document.getElementById('wsRoleTag').textContent = roleText;
 
-      if (isOff) {
+      if (isOfficial) {
         document.getElementById('heroOfficialBtn').classList.remove('hidden');
+        document.getElementById('navOfficialBtn').classList.remove('hidden');
+        document.getElementById('mobOfficialBtn').classList.remove('hidden');
         document.getElementById('tabBtn-official').classList.remove('hidden');
-        const scopeDesc = prof.isSuperAdmin
+
+        const scopeDesc = isSuperAdmin
           ? 'Super Admin — Full Statewide Access (Applications, Officials & Events)'
-          : `${prof.official?.role} (${prof.official?.position || 'Member'}) — Region: ${prof.official?.district || 'All Assam'} ${prof.official?.block ? '/ ' + prof.official.block : ''}`;
+          : `${official?.role || 'Committee Official'} (${official?.position || 'Member'}) — Region: ${official?.district || 'All Assam'} ${official?.block ? '/ ' + official.block : ''}`;
         document.getElementById('officialScopeText').textContent = scopeDesc;
 
-        if (prof.isSuperAdmin || prof.official?.role === 'Central Committee') {
+        if (canManageOfficials) {
           document.getElementById('subBtnOfficials').classList.remove('hidden');
         }
       }
 
       document.getElementById('navLoginBtn').textContent = 'My Portal';
       await loadMyDashboard();
-      if (isOff) {
-        loadOfficialApplications();
+      if (isOfficial) {
+        if (prefetchedApps) {
+          state.officialApps = prefetchedApps;
+          renderOfficialApps();
+        } else {
+          loadOfficialApplications();
+        }
       }
     }
 
@@ -1792,7 +1661,10 @@
       document.getElementById('loggedInSummaryBox').classList.add('hidden');
       document.getElementById('workspaceArea').style.display = 'none';
       document.getElementById('heroOfficialBtn').classList.add('hidden');
+      document.getElementById('navOfficialBtn').classList.add('hidden');
+      document.getElementById('mobOfficialBtn').classList.add('hidden');
       document.getElementById('tabBtn-official').classList.add('hidden');
+      document.getElementById('subBtnOfficials').classList.add('hidden');
       document.getElementById('navLoginBtn').textContent = 'Member / Official Login';
       if (!silent) {
         showToast('Signed out.', 'ok');
@@ -1913,7 +1785,6 @@
       }
     }
 
-    // Form UX Helpers
     function syncWhatsappIfChecked() {
       if (document.getElementById('sameAsMobile').checked) {
         document.getElementById('f_whatsapp').value = document.getElementById('f_mobile').value;
