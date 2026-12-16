@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axom Jonota Dol — Applicant Registration</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5f8;
+      margin: 0;
+      color: #20242a;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 { font-size: 22px; margin: 0 0 4px; color: #182d4f; }
+    h2 { font-size: 18px; margin-top: 0; color: #182d4f; }
+    h3 { font-size: 15px; margin: 16px 0 8px; color: #182d4f; }
+
+    p { line-height: 1.5; color: #4b5563; margin: 6px 0; }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      margin: 13px 0 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccd2da;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    textarea { min-height: 85px; }
+
+    button {
+      background: #182d4f;
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 12px;
+      margin-right: 6px;
+    }
+
+    button.secondary {
+      background: #eef2f7;
+      color: #182d4f;
+      border: 1px solid #cbd5e1;
+    }
+
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .hidden { display: none; }
+    .small { font-size: 12px; color: #5f6773; }
+
+    .success {
+      background: #edf8ef;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #b7e1c0;
+    }
+
+    .error {
+      color: #a32222;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #dce3ec;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 12.5px;
+      color: #374151;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .check {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-weight: normal;
+      margin: 12px 0;
+    }
+
+    .check input {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    .ref {
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #183b65;
+      margin: 6px 0 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e5edf8;
+      color: #183b65;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid #e5e7eb;
+      margin: 20px 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #182d4f;
+      font-weight: 600;
+    }
+
+    .doc-preview {
+      margin-top: 10px;
+      max-width: 240px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .row { grid-template-columns: 1fr; }
+      .wrap { margin: 8px auto; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="card">
+    <h1>AXOM JONOTA DOL (অসম জনতা দল)</h1>
+    <p>Proposed Regional Political Organisation — Assam</p>
+    <p class="small">Applicant Registration &amp; Expression of Interest Portal</p>
+
+    <div id="loginBox">
+      <div id="googleButton" style="margin-top: 12px;"></div>
+      <p class="small" id="loginStatus">Loading Google Sign-In...</p>
+    </div>
+
+    <div id="userBox" class="hidden">
+      <p id="signedInAs"></p>
+      <button onclick="showApplication()">New Application</button>
+      <button onclick="loadDashboard()">My Dashboard</button>
+      <button id="adminNavBtn" class="hidden" onclick="loadAdminDashboard()">Admin Dashboard</button>
+      <button class="secondary" onclick="signOut()">Sign Out</button>
+    </div>
+
+    <div id="message" class="error"></div>
+  </div>
+
+  <!-- APPLICATION FORM -->
+  <div id="application" class="card hidden">
+    <h2>Applicant Registration Form</h2>
+    <p class="small">
+      Please provide accurate information. All required fields must be completed.
+      Photo and signature must be JPG or PNG, maximum 2 MB each.
+    </p>
+
+    <form id="appForm">
+      <label>Full Name *</label>
+      <input name="fullName" required maxlength="100">
+
+      <div class="row">
+        <div>
+          <label>Age Group *</label>
+          <select name="ageGroup" required>
+            <option value="">Select</option>
+            <option>18–25</option>
+            <option>26–35</option>
+            <option>36–45</option>
+            <option>46–60</option>
+            <option>Above 60</option>
+          </select>
+        </div>
+        <div>
+          <label>District *</label>
+          <input name="district" required maxlength="100">
+        </div>
+      </div>
+
+      <label>Town / Village *</label>
+      <input name="town" required maxlength="150">
+
+      <div class="row">
+        <div>
+          <label>Mobile Number *</label>
+          <input name="mobile" required maxlength="20">
+        </div>
+        <div>
+          <label>WhatsApp Number</label>
+          <input name="whatsapp" maxlength="20">
+        </div>
+      </div>
+
+      <label>Highest Educational Qualification *</label>
+      <input name="education" required>
+
+      <label>Current Profession *</label>
+      <input name="profession" required>
+
+      <label>Areas Where You May Contribute *</label>
+      <textarea
+        name="areas"
+        required
+        placeholder="Youth leadership, local organisation, policy research, community engagement, digital media, social work, etc."
+      ></textarea>
+
+      <label>Are you interested in taking future organisational responsibilities? *</label>
+      <select name="leadership" required>
+        <option value="">Select</option>
+        <option>Yes</option>
+        <option>Maybe</option>
+        <option>Volunteer only</option>
+      </select>
+
+      <label>Previous Social / Organisational Experience</label>
+      <textarea name="experience"></textarea>
+
+      <label>Why Are You Interested in This Initiative? *</label>
+      <textarea name="reason" required></textarea>
+
+      <label>Time You Can Contribute Weekly *</label>
+      <select name="availability" required>
+        <option value="">Select</option>
+        <option>1–3 hours</option>
+        <option>4–7 hours</option>
+        <option>8–15 hours</option>
+        <option>15+ hours</option>
+      </select>
+
+      <label>Preferred Participation Mode *</label>
+      <select name="workMode" required>
+        <option value="">Select</option>
+        <option>Online</option>
+        <option>Offline</option>
+        <option>Both</option>
+      </select>
+
+      <label>What Should Be the Priorities of a New Regional Political Organisation in Assam? *</label>
+      <textarea name="priorities" required></textarea>
+
+      <hr class="divider">
+
+      <label>Passport-Size Photograph (JPG / PNG, max 2 MB) *</label>
+      <input type="file" id="photo" accept="image/jpeg,image/png" required>
+
+      <label>Your Signature Image (JPG / PNG, max 2 MB) *</label>
+      <input type="file" id="signature" accept="image/jpeg,image/png" required>
+
+      <hr class="divider">
+
+      <div class="info-box">
+        <b>Privacy &amp; Data Protection Notice:</b>
+        Your personal details, photograph, and signature are stored privately in restricted Google Drive folders and an internal register accessible only to authorised organisers. Your photo and signature will never be published or used for promotion without separate, explicit consent. Participation is voluntary, and you may request withdrawal or deletion of your application record at any time by contacting the organisers.
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="declaration" required>
+        <span>
+          I confirm that I have read and voluntarily agree to the self-declaration shown in the generated PDF.
+          I understand this is an expression of interest, not automatic party membership, a leadership post, an election ticket, or any financial entitlement.
+        </span>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="privacy" required>
+        <span>
+          I consent to the collection and use of my submitted information, photograph, and signature for processing this application, maintaining the applicant record, and providing access to my application documents.
+        </span>
+      </label>
+
+      <button type="submit" id="submitBtn">Submit Application</button>
+    </form>
+  </div>
+
+  <!-- THANK YOU SCREEN -->
+  <div id="result" class="card hidden"></div>
+
+  <!-- APPLICANT DASHBOARD -->
+  <div id="dashboard" class="card hidden"></div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="adminDashboard" class="card hidden"></div>
+
+</div>
+
+<script>
+/************************************************************
+ CONFIGURATION — APPS SCRIPT WEB APP URL
+************************************************************/
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzYy02k024EicVru6IXEevCZzinl4mD9_5TTeMJUdVPxMIZD_esaa_yuzSfEiGLGMc0cw/exec";
+
+let idToken = "";
+let googleClientId = "";
+let adminRecords = [];
+
+/************************************************************
+ BACKEND API HELPER (POST with text/plain to avoid CORS preflight)
+************************************************************/
+async function callApi(action, payload = {}) {
+  const res = await fetch(WEB_APP_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action, idToken, ...payload })
+  });
+
+  if (!res.ok) {
+    throw new Error("Server returned HTTP " + res.status);
+  }
+
+  const json = await res.json();
+  if (!json.ok) {
+    throw new Error(json.error || "Request failed.");
+  }
+  return json.data;
+}
+
+/************************************************************
+ INITIALIZE GOOGLE SIGN-IN
+************************************************************/
+window.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const config = await callApi("getConfig");
+    googleClientId = config.clientId;
+
+    if (!googleClientId) {
+      showError("Google Client ID is not configured by administrator.");
+      return;
+    }
+
+    const wait = setInterval(() => {
+      if (window.google && google.accounts && google.accounts.id) {
+        clearInterval(wait);
+        google.accounts.id.initialize({
+          client_id: googleClientId,
+          callback: onGoogleLogin
+        });
+        google.accounts.id.renderButton(
+          document.getElementById("googleButton"),
+          { theme: "outline", size: "large", shape: "rectangular", text: "continue_with" }
+        );
+        document.getElementById("loginStatus").textContent =
+          "Sign in with your Google Account to apply or access your dashboard.";
+      }
+    }, 250);
+  } catch (err) {
+    showError(err);
+  }
+});
+
+/************************************************************
+ GOOGLE LOGIN CALLBACK
+************************************************************/
+async function onGoogleLogin(response) {
+  clearError();
+  idToken = response.credential;
+
+  try {
+    const profile = await callApi("getLoginProfile");
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("userBox").classList.remove("hidden");
+    document.getElementById("signedInAs").textContent = "Signed in: " + profile.email;
+
+    if (profile.isAdmin) {
+      document.getElementById("adminNavBtn").classList.remove("hidden");
+    } else {
+      document.getElementById("adminNavBtn").classList.add("hidden");
+    }
+
+    loadDashboard();
+  } catch (err) {
+    showError(err);
+  }
+}
+
+/************************************************************
+ SHOW APPLICATION FORM
+************************************************************/
+function showApplication() {
+  clearError();
+  hidePanels();
+  document.getElementById("application").classList.remove("hidden");
+}
+
+/************************************************************
+ LOAD APPLICANT DASHBOARD
+************************************************************/
+async function loadDashboard() {
+  clearError();
+  hidePanels();
+  const box = document.getElementById("dashboard");
+  box.classList.remove("hidden");
+  box.innerHTML = "<p>Loading your dashboard...</p>";
+
+  try {
+    const data = await callApi("getMyDashboard");
+    showDashboard(data);
+  } catch (err) {
+    box.classList.add("hidden");
+    showError(err);
+  }
+}
+
+function showDashboard(data) {
+  const box = document.getElementById("dashboard");
+  box.classList.remove("hidden");
+
+  if (!data.found) {
+    box.innerHTML = `
+      <h2>My Dashboard</h2>
+      <p>No application found for this Google account yet.</p>
+      <button onclick="showApplication()">Start Application</button>
+    `;
+    return;
+  }
+
+  box.innerHTML = `
+    <h2>My Dashboard</h2>
+    <p>Applicant: <b>${safe(data.name)}</b></p>
+    <p>Reference ID</p>
+    <div class="ref">${safe(data.referenceId)}</div>
+    <p>Status: <span class="badge">${safe(data.status)}</span></p>
+    <p>District: ${safe(data.district)} (${safe(data.town)})</p>
+    <p>Mobile: ${safe(data.mobile)}</p>
+    <p>Registered Email: ${safe(data.email)}</p>
+    <button id="dashboardDownload">Download Self-Declaration PDF</button>
+  `;
+
+  document.getElementById("dashboardDownload").onclick = () => {
+    downloadBase64File(data.pdfBase64, data.pdfName, "application/pdf");
+  };
+}
+
+/************************************************************
+ ADMIN DASHBOARD
+************************************************************/
+async function loadAdminDashboard() {
+  clearError();
+  hidePanels();
+  const box = document.getElementById("adminDashboard");
+  box.classList.remove("hidden");
+  box.innerHTML = "<p>Loading applications...</p>";
+
+  try {
+    adminRecords = await callApi("getAdminApplications");
+    renderAdminDashboard();
+  } catch (err) {
+    box.classList.add("hidden");
+    showError(err);
+  }
+}
+
+function renderAdminDashboard() {
+  const box = document.getElementById("adminDashboard");
+  box.innerHTML = `
+    <h2>Admin Dashboard</h2>
+    <p class="small">Total Applications: <b>${adminRecords.length}</b></p>
+
+    <div class="row">
+      <div>
+        <label>Search (Reference ID, Name, Email, District, Mobile)</label>
+        <input id="adminSearch" placeholder="Type to search..." oninput="filterAdminTable()">
+      </div>
+      <div>
+        <label>Filter by Status</label>
+        <select id="adminStatusFilter" onchange="filterAdminTable()">
+          <option value="">All Statuses</option>
+          <option>Submitted</option>
+          <option>Under Review</option>
+          <option>Approved</option>
+          <option>Rejected</option>
+          <option>Withdrawn</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap" id="adminTableWrap"></div>
+    <div id="adminDetailBox" class="hidden" style="margin-top: 18px;"></div>
+  `;
+
+  filterAdminTable();
+}
+
+function filterAdminTable() {
+  const q = (document.getElementById("adminSearch").value || "").trim().toLowerCase();
+  const st = document.getElementById("adminStatusFilter").value;
+
+  const filtered = adminRecords.filter(r => {
+    if (st && r.status !== st) return false;
+    if (!q) return true;
+    const hay = [r.referenceId, r.name, r.email, r.district, r.mobile].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  const wrap = document.getElementById("adminTableWrap");
+  if (!filtered.length) {
+    wrap.innerHTML = "<p class='small'>No matching applications found.</p>";
+    return;
+  }
+
+  let html = `
+    <table>
+      <thead>
+        <tr>
+          <th>Reference ID</th>
+          <th>Name</th>
+          <th>District</th>
+          <th>Mobile</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  filtered.forEach(r => {
+    html += `
+      <tr>
+        <td><b>${safe(r.referenceId)}</b></td>
+        <td>${safe(r.name)}</td>
+        <td>${safe(r.district)}</td>
+        <td>${safe(r.mobile)}</td>
+        <td>${safe(r.email)}</td>
+        <td><span class="badge">${safe(r.status)}</span></td>
+        <td><button class="secondary" style="margin:0;padding:6px 10px;" onclick="viewAdminDetail('${safe(r.referenceId)}')">View</button></td>
+      </tr>
+    `;
+  });
+
+  html += "</tbody></table>";
+  wrap.innerHTML = html;
+}
+
+async function viewAdminDetail(referenceId) {
+  clearError();
+  const detailBox = document.getElementById("adminDetailBox");
+  detailBox.classList.remove("hidden");
+  detailBox.innerHTML = "<p>Loading applicant details...</p>";
+
+  try {
+    const d = await callApi("getAdminApplicationDetail", { referenceId });
+    detailBox.innerHTML = `
+      <div class="info-box">
+        <h3>Applicant Details — ${safe(d.referenceId)}</h3>
+        <p><b>Submitted:</b> ${safe(d.timestamp)}</p>
+        <p><b>Full Name:</b> ${safe(d.fullName)} (${safe(d.ageGroup)})</p>
+        <p><b>Email:</b> ${safe(d.email)}</p>
+        <p><b>District / Town:</b> ${safe(d.district)} — ${safe(d.town)}</p>
+        <p><b>Mobile / WhatsApp:</b> ${safe(d.mobile)} / ${safe(d.whatsapp || "-")}</p>
+        <p><b>Education:</b> ${safe(d.education)}</p>
+        <p><b>Profession:</b> ${safe(d.profession)}</p>
+        <p><b>Participation Areas:</b> ${safe(d.areas)}</p>
+        <p><b>Leadership Interest:</b> ${safe(d.leadership)}</p>
+        <p><b>Experience:</b> ${safe(d.experience || "-")}</p>
+        <p><b>Reason:</b> ${safe(d.reason)}</p>
+        <p><b>Weekly Availability:</b> ${safe(d.availability)} (${safe(d.workMode)})</p>
+        <p><b>Priorities:</b> ${safe(d.priorities)}</p>
+
+        <hr class="divider">
+        <label>Update Status</label>
+        <select id="detailStatusSelect" style="max-width: 240px;">
+          <option ${d.status === "Submitted" ? "selected" : ""}>Submitted</option>
+          <option ${d.status === "Under Review" ? "selected" : ""}>Under Review</option>
+          <option ${d.status === "Approved" ? "selected" : ""}>Approved</option>
+          <option ${d.status === "Rejected" ? "selected" : ""}>Rejected</option>
+          <option ${d.status === "Withdrawn" ? "selected" : ""}>Withdrawn</option>
+        </select>
+        <button onclick="saveAdminStatus('${safe(d.referenceId)}')">Save Status</button>
+
+        <hr class="divider">
+        <b>Authorised Documents:</b><br>
+        <button class="secondary" onclick="fetchAdminDoc('${safe(d.photoFileId)}', 'photoPreview')">View Photo</button>
+        <button class="secondary" onclick="fetchAdminDoc('${safe(d.signatureFileId)}', 'sigPreview')">View Signature</button>
+        <button class="secondary" onclick="downloadAdminPdf('${safe(d.pdfFileId)}')">Download PDF</button>
+
+        <div id="photoPreview"></div>
+        <div id="sigPreview"></div>
+      </div>
+    `;
+  } catch (err) {
+    detailBox.classList.add("hidden");
+    showError(err);
+  }
+}
+
+async function saveAdminStatus(referenceId) {
+  clearError();
+  const status = document.getElementById("detailStatusSelect").value;
+  try {
+    await callApi("updateApplicationStatus", { referenceId, status });
+    const row = adminRecords.find(r => r.referenceId === referenceId);
+    if (row) row.status = status;
+    filterAdminTable();
+    alert("Status updated to: " + status);
+  } catch (err) {
+    showError(err);
+  }
+}
+
+async function fetchAdminDoc(fileId, targetId) {
+  clearError();
+  const target = document.getElementById(targetId);
+  target.innerHTML = "<p class='small'>Loading image...</p>";
+  try {
+    const doc = await callApi("getAdminDocument", { fileId });
+    target.innerHTML = `<img class="doc-preview" src="data:${safe(doc.mimeType)};base64,${doc.base64}" alt="${safe(doc.fileName)}">`;
+  } catch (err) {
+    target.innerHTML = "";
+    showError(err);
+  }
+}
+
+async function downloadAdminPdf(fileId) {
+  clearError();
+  try {
+    const doc = await callApi("getAdminDocument", { fileId });
+    downloadBase64File(doc.base64, doc.fileName, "application/pdf");
+  } catch (err) {
+    showError(err);
+  }
+}
+
+/************************************************************
+ APPLICATION SUBMISSION
+************************************************************/
+document.getElementById("appForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearError();
+
+  const button = document.getElementById("submitBtn");
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    const formEl = document.getElementById("appForm");
+    const photo = await readUpload(document.getElementById("photo").files[0]);
+    const signature = await readUpload(document.getElementById("signature").files[0]);
+
+    const data = Object.fromEntries(new FormData(formEl).entries());
+    data.photo = photo;
+    data.signature = signature;
+    data.declarationAccepted = document.getElementById("declaration").checked;
+    data.privacyAccepted = document.getElementById("privacy").checked;
+
+    const result = await callApi("submitApplication", { form: data });
+
+    hidePanels();
+    const box = document.getElementById("result");
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <div class="success">
+        <h2>Thank You — Application Received</h2>
+        <p>Your application has been successfully recorded.</p>
+        <p>Your Reference ID:</p>
+        <div class="ref">${safe(result.referenceId)}</div>
+        <p>Your personalised self-declaration PDF is ready.</p>
+        <button id="downloadNow">Download Self-Declaration PDF</button>
+        <p class="small">You can access your application and document again through My Dashboard after signing in.</p>
+      </div>
+    `;
+
+    document.getElementById("downloadNow").onclick = () => {
+      downloadBase64File(result.pdfBase64, result.pdfName, "application/pdf");
+    };
+
+    formEl.reset();
+  } catch (err) {
+    showError(err);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Application";
+  }
+});
+
+/************************************************************
+ FILE READ & DOWNLOAD HELPERS
+************************************************************/
+function readUpload(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) {
+      reject(new Error("Photo and signature are required."));
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      reject(new Error("Each image must be 2 MB or smaller."));
+      return;
+    }
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+      reject(new Error("Only JPG and PNG files are allowed."));
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      resolve({
+        mimeType: file.type,
+        data: String(reader.result).split(",")[1]
+      });
+    };
+    reader.onerror = () => reject(new Error("Could not read uploaded image."));
+    reader.readAsDataURL(file);
+  });
+}
+
+function downloadBase64File(base64, filename, mimeType) {
+  const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+  const blob = new Blob([bytes], { type: mimeType || "application/pdf" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/************************************************************
+ SIGN OUT & UI HELPERS
+************************************************************/
+function signOut() {
+  idToken = "";
+  adminRecords = [];
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("userBox").classList.add("hidden");
+  document.getElementById("adminNavBtn").classList.add("hidden");
+  clearError();
+  hidePanels();
+  if (window.google && google.accounts && google.accounts.id) {
+    google.accounts.id.disableAutoSelect();
+  }
+}
+
+function hidePanels() {
+  ["application", "result", "dashboard", "adminDashboard"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+function showError(error) {
+  const box = document.getElementById("message");
+  box.textContent = error && error.message ? error.message : String(error);
+}
+
+function clearError() {
+  document.getElementById("message").textContent = "";
+}
+
+function safe(value) {
+  return String(value || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+</script>
+</body>
+</html>
