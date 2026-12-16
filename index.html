@@ -309,9 +309,7 @@
       border-top: 4px solid var(--red);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .portal-card.pulse {
-      animation: cardPulse 0.9s ease;
-    }
+    .portal-card.pulse { animation: cardPulse 0.9s ease; }
     @keyframes cardPulse {
       0%, 100% { transform: scale(1); }
       40% { transform: scale(1.025); box-shadow: 0 0 0 5px rgba(217,43,43,0.35), 0 20px 45px rgba(0,0,0,0.28); }
@@ -475,6 +473,15 @@
       cursor: pointer;
     }
     .checkbox-row input { width: auto; margin-top: 4px; }
+
+    .age-calc-badge {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 2px;
+      color: var(--navy);
+      display: none;
+    }
+    .age-calc-badge.warn { color: var(--danger); }
 
     /* Workspace Section */
     #workspaceSection {
@@ -873,7 +880,8 @@
               </div>
               <div class="form-group">
                 <label>Date of Birth <span class="req">*</span></label>
-                <input type="date" id="f_dob" required />
+                <input type="date" id="f_dob" required onchange="updateAgeDisplay()" />
+                <div id="ageCalcDisplay" class="age-calc-badge"></div>
               </div>
               <div class="form-group">
                 <label>Gender <span class="req">*</span></label>
@@ -1646,6 +1654,44 @@ let userEmail = "";
 let userProfile = {};
 let uploadedImages = { photo: "", signature: "" };
 
+function calculateAgeFromDOB(dobStr) {
+  if (!dobStr) return { age: null, ageGroup: "" };
+  const dob = new Date(dobStr);
+  if (isNaN(dob.getTime())) return { age: null, ageGroup: "" };
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+    age--;
+  }
+  let ageGroup = "";
+  if (age < 18) ageGroup = "Below 18";
+  else if (age <= 25) ageGroup = "18-25";
+  else if (age <= 35) ageGroup = "26-35";
+  else if (age <= 45) ageGroup = "36-45";
+  else if (age <= 60) ageGroup = "46-60";
+  else ageGroup = "60+";
+  return { age, ageGroup };
+}
+
+function updateAgeDisplay() {
+  const dobVal = document.getElementById("f_dob").value;
+  const el = document.getElementById("ageCalcDisplay");
+  const { age, ageGroup } = calculateAgeFromDOB(dobVal);
+  if (age === null) {
+    el.style.display = "none";
+    return;
+  }
+  el.style.display = "block";
+  if (age < 18) {
+    el.className = "age-calc-badge warn";
+    el.textContent = `Calculated Age: ${age} Years (Minimum 18 years required to apply)`;
+  } else {
+    el.className = "age-calc-badge";
+    el.textContent = `Calculated Age: ${age} Years (Age Group: ${ageGroup})`;
+  }
+}
+
 function toggleLanguage() {
   currentLang = currentLang === "en" ? "as" : "en";
   document.getElementById("langToggleBtn").textContent = currentLang === "en" ? "অসমীয়া" : "English";
@@ -1958,6 +2004,12 @@ async function loadMyDashboard() {
 
 async function submitEOI(e) {
   e.preventDefault();
+  const dobVal = document.getElementById("f_dob").value;
+  const { age, ageGroup } = calculateAgeFromDOB(dobVal);
+  if (age === null || age < 18) {
+    showToast("Minimum age of 18 years is required to submit an EOI.", "error");
+    return;
+  }
   if (!uploadedImages.photo || !uploadedImages.signature) {
     showToast("Please upload both Photo and Signature images.", "error");
     return;
@@ -1966,7 +2018,9 @@ async function submitEOI(e) {
     idToken,
     fullName: document.getElementById("f_fullName").value.trim(),
     fatherName: document.getElementById("f_fatherName").value.trim(),
-    dob: document.getElementById("f_dob").value,
+    dob: dobVal,
+    age: age,
+    ageGroup: ageGroup,
     gender: document.getElementById("f_gender").value,
     category: document.getElementById("f_category").value,
     bloodGroup: document.getElementById("f_bloodGroup").value,
@@ -1995,6 +2049,7 @@ async function submitEOI(e) {
     const refNo = res.refNo || (res.data && res.data.refNo) || "";
     showToast("Application submitted! Ref No: " + refNo, "success");
     document.getElementById("eoiForm").reset();
+    document.getElementById("ageCalcDisplay").style.display = "none";
     document.getElementById("f_email").value = userProfile.email;
     document.getElementById("photoPreview").style.display = "none";
     document.getElementById("sigPreview").style.display = "none";
