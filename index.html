@@ -45,118 +45,53 @@
     button, input, select, textarea { font-family: inherit; }
 
     .top-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3.5px;
-      width: 0%;
-      z-index: 9999;
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%; z-index: 9999;
       background: linear-gradient(90deg, var(--red), #F59E0B, var(--navy));
-      transition: width 0.3s ease, opacity 0.3s ease;
-      opacity: 0;
+      transition: width 0.3s ease, opacity 0.3s ease; opacity: 0;
     }
     .top-progress.active { opacity: 1; }
 
     .global-loader {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 26, 60, 0.45);
-      backdrop-filter: blur(3px);
-      z-index: 9500;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(11, 26, 60, 0.45); backdrop-filter: blur(3px);
+      z-index: 9500; display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .global-loader.open { display: flex; }
     .loader-card {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 24px 30px;
-      text-align: center;
-      box-shadow: var(--shadow-lg);
-      border-top: 4px solid var(--red);
-      max-width: 340px;
-      width: 100%;
+      background: var(--white); border-radius: 16px; padding: 24px 30px; text-align: center;
+      box-shadow: var(--shadow-lg); border-top: 4px solid var(--red); max-width: 340px; width: 100%;
     }
     .spinner {
-      width: 42px;
-      height: 42px;
-      border: 4px solid var(--navy-soft);
-      border-top-color: var(--red);
-      border-right-color: var(--navy);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 12px;
+      width: 42px; height: 42px; border: 4px solid var(--navy-soft); border-top-color: var(--red);
+      border-right-color: var(--navy); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px;
     }
     .spinner-sm {
-      display: inline-block;
-      width: 16px;
-      height: 16px;
-      border: 2.5px solid var(--navy-soft);
-      border-top-color: var(--red);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      vertical-align: middle;
+      display: inline-block; width: 16px; height: 16px; border: 2.5px solid var(--navy-soft);
+      border-top-color: var(--red); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .skeleton {
       background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.3s infinite;
-      border-radius: 8px;
+      background-size: 200% 100%; animation: shimmer 1.3s infinite; border-radius: 8px;
     }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
     .toast-container {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 9600;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 360px;
+      position: fixed; bottom: 22px; right: 22px; z-index: 9600; display: flex; flex-direction: column; gap: 10px; max-width: 360px;
     }
     .toast {
-      background: var(--navy-dark);
-      color: var(--white);
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      border-left: 5px solid var(--red);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      animation: slideIn 0.25s ease;
+      background: var(--navy-dark); color: var(--white); padding: 13px 16px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-lg); border-left: 5px solid var(--red);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; animation: slideIn 0.25s ease;
     }
     .toast.ok { border-left-color: #22C55E; }
     .toast.err { border-left-color: var(--red); background: #7F1D1D; }
     @keyframes slideIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
     .scroll-top-btn {
-      position: fixed;
-      bottom: 22px;
-      left: 22px;
-      z-index: 900;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: var(--white);
-      border: 2px solid var(--white);
-      box-shadow: var(--shadow-md);
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s, background 0.2s;
+      position: fixed; bottom: 22px; left: 22px; z-index: 900; width: 44px; height: 44px; border-radius: 50%;
+      background: var(--navy); color: var(--white); border: 2px solid var(--white); box-shadow: var(--shadow-md);
+      font-size: 18px; font-weight: 800; cursor: pointer; display: none; align-items: center; justify-content: center;
     }
     .scroll-top-btn.show { display: flex; }
     .scroll-top-btn:hover { background: var(--red); transform: translateY(-2px); }
@@ -166,97 +101,37 @@
       background: linear-gradient(90deg, var(--red) 0%, var(--red) 33.3%, var(--white) 33.3%, var(--white) 66.6%, var(--navy) 66.6%, var(--navy) 100%);
     }
 
-    .top-ticker {
-      background: var(--navy-dark);
-      color: #E5E7EB;
-      font-size: 12.5px;
-      padding: 7px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .top-ticker-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .ticker-badge {
-      background: var(--red);
-      color: var(--white);
-      font-weight: 700;
-      font-size: 10.5px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      margin-right: 8px;
-    }
-    .ticker-links { display: flex; gap: 16px; align-items: center; }
+    .top-ticker { background: var(--navy-dark); color: #E5E7EB; font-size: 12.5px; padding: 7px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .top-ticker-inner { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ticker-badge { background: var(--red); color: var(--white); font-weight: 700; font-size: 10.5px; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; margin-right: 8px; }
+    .ticker-links { display: flex; gap: 14px; align-items: center; }
     .ticker-links a { color: #93C5FD; font-weight: 600; font-size: 12px; }
-    .ticker-links a:hover { color: var(--white); text-decoration: underline; }
+    .lang-btn {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+      padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--red); border-color: var(--red); }
 
     .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm);
     }
-    .nav-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .nav-inner { max-width: 1240px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--red);
-      background: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(217,43,43,0.18);
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--red); background: var(--white);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(217,43,43,0.18);
     }
     .brand-text h1 { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.15; white-space: nowrap; }
     .brand-text span { font-size: 11.5px; color: var(--red); font-weight: 700; display: block; white-space: nowrap; }
     .nav-links { display: flex; align-items: center; gap: 2px; }
-    .nav-link {
-      padding: 7px 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      border-radius: 8px;
-      transition: all 0.15s;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+    .nav-link { padding: 7px 9px; font-size: 13px; font-weight: 600; color: var(--muted); border-radius: 8px; cursor: pointer; white-space: nowrap; }
     .nav-link:hover, .nav-link.active { color: var(--navy); background: var(--navy-soft); }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: all 0.18s;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px;
+      border-radius: 10px; font-size: 13.5px; font-weight: 700; border: none; cursor: pointer; transition: all 0.18s; white-space: nowrap;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-red { background: var(--red); color: var(--white); box-shadow: 0 4px 14px rgba(217,43,43,0.28); }
@@ -269,101 +144,47 @@
     .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.22); }
     .btn-sm { padding: 7px 13px; font-size: 12.5px; border-radius: 8px; }
     .btn-danger { background: #DC2626; color: var(--white); }
-    .btn-danger:hover:not(:disabled) { background: #991B1B; }
 
-    .hamburger {
-      display: none;
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 20px;
-      cursor: pointer;
-      color: var(--navy);
-    }
-    .mobile-menu {
-      display: none;
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px 18px;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .hamburger { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 20px; cursor: pointer; color: var(--navy); }
+    .mobile-menu { display: none; background: var(--white); border-bottom: 1px solid var(--border); padding: 12px 16px 18px; flex-direction: column; gap: 6px; }
     .mobile-menu.open { display: flex; }
 
     .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
-    .section { padding: 56px 0; }
+    .section { padding: 54px 0; }
     .section-alt { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-header { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+    .section-header { text-align: center; max-width: 740px; margin: 0 auto 34px; }
     .section-tag {
-      display: inline-block;
-      background: var(--red-soft);
-      color: var(--red);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      display: inline-block; background: var(--red-soft); color: var(--red); font-size: 12px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
     }
     .section-header h2 { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.2; margin-bottom: 10px; }
     .section-header p { color: var(--muted); font-size: 15px; }
 
     .hero {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 62%, #1E3F8A 100%);
-      color: var(--white);
-      padding: 52px 0 60px;
-      position: relative;
-      overflow: hidden;
+      color: var(--white); padding: 48px 0 56px; position: relative; overflow: hidden;
     }
     .hero::after {
-      content: '';
-      position: absolute;
-      right: -120px;
-      top: -120px;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(217,43,43,0.22) 0%, transparent 70%);
-      pointer-events: none;
+      content: ''; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(217,43,43,0.22) 0%, transparent 70%); pointer-events: none;
     }
     .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 36px; align-items: center; position: relative; z-index: 2; }
     .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 16px;
     }
     .hero-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
-    .hero h2 { font-size: 40px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.5px; }
+    .hero h2 { font-size: 38px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.5px; }
     .hero h2 span { color: #FCA5A5; }
-    .hero-lead { font-size: 16px; color: #DBEAFE; margin-bottom: 24px; max-width: 580px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255,255,255,0.16);
-    }
+    .hero-lead { font-size: 15.5px; color: #DBEAFE; margin-bottom: 24px; max-width: 580px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.16); }
     .stat-box strong { display: block; font-size: 22px; font-weight: 800; color: var(--white); }
     .stat-box span { font-size: 12px; color: #BFDBFE; }
 
     .portal-card {
-      background: var(--white);
-      color: var(--text);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
-      border-top: 5px solid var(--red);
-      transition: box-shadow 0.25s, transform 0.25s;
+      background: var(--white); color: var(--text); border-radius: 18px; padding: 24px;
+      box-shadow: var(--shadow-lg); border-top: 5px solid var(--red); transition: box-shadow 0.25s, transform 0.25s;
     }
     .portal-card.pulse-highlight { box-shadow: 0 0 0 4px rgba(217,43,43,0.45), var(--shadow-lg); transform: scale(1.015); }
     .portal-card h3 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; word-break: break-all; }
@@ -375,25 +196,13 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.18s, box-shadow 0.18s;
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+      box-shadow: var(--shadow-sm); transition: transform 0.18s, box-shadow 0.18s;
     }
     .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: var(--navy-soft);
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 21px;
-      margin-bottom: 14px;
+      width: 44px; height: 44px; border-radius: 11px; background: var(--navy-soft); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; font-size: 21px; margin-bottom: 14px;
     }
     .card-icon.red { background: var(--red-soft); color: var(--red); }
     .card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
@@ -407,39 +216,15 @@
     .chip { background: var(--navy-soft); color: var(--navy); padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
     .chip.red { background: var(--red-soft); color: var(--red); }
 
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--white);
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-    .filter-bar select, .filter-bar input {
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13.5px;
-      background: var(--bg);
-      flex: 1;
-      min-width: 150px;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; background: var(--white); padding: 14px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; }
+    .filter-bar select, .filter-bar input { padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13.5px; background: var(--bg); flex: 1; min-width: 150px; }
     .event-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--navy);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--white); border: 1px solid var(--border); border-left: 5px solid var(--navy); border-radius: 12px;
+      padding: 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
     .event-card.central { border-left-color: var(--red); }
     .event-card.block { border-left-color: #0284C7; }
+    .event-card.candidate { border-left-color: #7C3AED; }
     .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
     .badge-navy { background: var(--navy-soft); color: var(--navy); }
     .badge-red { background: var(--red-soft); color: var(--red); }
@@ -447,122 +232,33 @@
     .badge-amber { background: var(--amber-soft); color: var(--amber); }
 
     .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
-    .faq-q {
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: none;
-      padding: 16px 20px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
+    .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 16px 20px; font-size: 15px; font-weight: 700; color: var(--navy); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .faq-a { display: none; padding: 0 20px 16px; font-size: 14px; color: var(--muted); }
     .faq-item.open .faq-a { display: block; }
 
-    #workspaceArea {
-      display: none;
-      padding: 36px 0 60px;
-      background: #EEF2F8;
-      border-top: 3px solid var(--navy);
-      border-bottom: 3px solid var(--red);
-    }
-    .workspace-shell {
-      background: var(--white);
-      border-radius: 18px;
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .workspace-topbar {
-      background: linear-gradient(90deg, var(--navy-dark), var(--navy));
-      color: var(--white);
-      padding: 18px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .workspace-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 14px 24px;
-      background: #F8FAFC;
-      border-bottom: 1px solid var(--border);
-    }
-    .tab-btn {
-      padding: 9px 16px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--white);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
+    #workspaceArea { display: none; padding: 36px 0 60px; background: #EEF2F8; border-top: 3px solid var(--navy); border-bottom: 3px solid var(--red); }
+    .workspace-shell { background: var(--white); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid var(--border); }
+    .workspace-topbar { background: linear-gradient(90deg, var(--navy-dark), var(--navy)); color: var(--white); padding: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .workspace-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: #F8FAFC; border-bottom: 1px solid var(--border); }
+    .tab-btn { padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border); background: var(--white); font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
     .tab-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
     .tab-btn.red-active.active { background: var(--red); border-color: var(--red); }
     .workspace-body { padding: 24px; }
 
-    .form-section-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--navy);
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--red);
-      margin: 22px 0 14px;
-      display: inline-block;
-    }
+    .form-section-title { font-size: 15px; font-weight: 800; color: var(--navy); padding-bottom: 6px; border-bottom: 2px solid var(--red); margin: 22px 0 14px; display: inline-block; }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label { font-size: 13px; font-weight: 700; color: #374151; }
-    .form-group input, .form-group select, .form-group textarea {
-      padding: 10px 12px;
-      border: 1.5px solid #D1D5DB;
-      border-radius: 9px;
-      font-size: 14px;
-      background: var(--white);
-    }
+    .form-group input, .form-group select, .form-group textarea { padding: 10px 12px; border: 1.5px solid #D1D5DB; border-radius: 9px; font-size: 14px; background: var(--white); }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--navy); }
     .img-preview { margin-top: 8px; max-width: 140px; max-height: 140px; border-radius: 10px; border: 2px solid var(--navy); object-fit: cover; display: none; }
     .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
-    .check-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      background: #F9FAFB;
-      cursor: pointer;
-    }
+    .check-pill { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #F9FAFB; cursor: pointer; }
     .legal-box { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 16px; font-size: 13px; color: #78350F; margin-top: 12px; }
 
-    .eoi-card {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
-      border: 2px solid var(--navy);
-      border-radius: 16px;
-      overflow: hidden;
-      max-width: 660px;
-      box-shadow: var(--shadow-md);
-    }
-    .eoi-head {
-      background: linear-gradient(90deg, var(--navy-dark), var(--navy));
-      color: var(--white);
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 4px solid var(--red);
-    }
+    .eoi-card { background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%); border: 2px solid var(--navy); border-radius: 16px; overflow: hidden; max-width: 660px; box-shadow: var(--shadow-md); }
+    .eoi-head { background: linear-gradient(90deg, var(--navy-dark), var(--navy)); color: var(--white); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--red); }
     .eoi-body { padding: 18px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13.5px; }
     .eoi-field span { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
     .eoi-field strong { color: var(--navy); font-size: 14px; }
@@ -579,17 +275,7 @@
     .alert-err { background: var(--red-soft); color: var(--red); border: 1px solid #FCA5A5; }
     .alert-info { background: var(--navy-soft); color: var(--navy); border: 1px solid #BFDBFE; }
 
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 26, 60, 0.65);
-      z-index: 2000;
-      padding: 20px;
-      overflow-y: auto;
-      align-items: flex-start;
-      justify-content: center;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(11, 26, 60, 0.65); z-index: 2000; padding: 20px; overflow-y: auto; align-items: flex-start; justify-content: center; }
     .modal-backdrop.open { display: flex; }
     .modal-box { background: var(--white); border-radius: 16px; max-width: 780px; width: 100%; padding: 24px; margin: 24px auto; box-shadow: var(--shadow-lg); }
 
@@ -602,7 +288,7 @@
 
     .hidden { display: none !important; }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1120px) {
       .nav-links, .nav-actions { display: none; }
       .hamburger { display: block; }
     }
@@ -638,9 +324,10 @@
         <span>Axom Jonota Dol (<span class="assamese">অসম জনতা দল</span>) • Proposed Regional Political Organisation, Assam</span>
       </div>
       <div class="ticker-links">
-        <a href="#events">Upcoming Events</a>
+        <a href="#events">Events</a>
+        <a href="#grievance">Janata's Voice</a>
         <a href="#structure">35 Districts</a>
-        <a href="#faq">Help &amp; FAQ</a>
+        <button class="lang-btn assamese" id="langToggleBtn" onclick="toggleLanguage()">অসমীয়া / EN</button>
       </div>
     </div>
   </div>
@@ -662,17 +349,18 @@
       </div>
 
       <nav class="nav-links" id="desktopNav">
-        <a class="nav-link" href="#about">About AJD</a>
-        <a class="nav-link" href="#vision">Vision</a>
-        <a class="nav-link" href="#structure">Districts</a>
-        <a class="nav-link" href="#events">Events</a>
-        <a class="nav-link" href="#join-guide">How to Join</a>
+        <a class="nav-link" href="#about" data-i18n="nav_about">About AJD</a>
+        <a class="nav-link" href="#vision" data-i18n="nav_vision">Vision</a>
+        <a class="nav-link" href="#structure" data-i18n="nav_districts">Districts</a>
+        <a class="nav-link" href="#events" data-i18n="nav_events">Events</a>
+        <a class="nav-link" href="#grievance" data-i18n="nav_voice">Janata's Voice</a>
         <a class="nav-link" href="#faq">FAQ</a>
       </nav>
 
       <div class="nav-actions">
+        <button class="btn btn-navy btn-sm hidden" id="navCandidateBtn" onclick="openWorkspaceTab('candidate')">Candidate War-Room</button>
         <button class="btn btn-navy btn-sm hidden" id="navOfficialBtn" onclick="openWorkspaceTab('official')">Official Panel</button>
-        <button class="btn btn-outline btn-sm" id="navLoginBtn" onclick="scrollToPortal()">Member / Official Login</button>
+        <button class="btn btn-outline btn-sm" id="navLoginBtn" onclick="scrollToPortal()">Login / Portal</button>
         <button class="btn btn-red btn-sm" id="navJoinBtn" onclick="openJoinFlow()">Join AJD</button>
       </div>
 
@@ -682,11 +370,12 @@
     <div class="mobile-menu" id="mobileMenu">
       <a class="nav-link" href="#about" onclick="toggleMobileMenu()">About AJD</a>
       <a class="nav-link" href="#vision" onclick="toggleMobileMenu()">Vision</a>
-      <a class="nav-link" href="#structure" onclick="toggleMobileMenu()">Districts &amp; Structure</a>
+      <a class="nav-link" href="#structure" onclick="toggleMobileMenu()">Districts &amp; Blocks</a>
       <a class="nav-link" href="#events" onclick="toggleMobileMenu()">Events &amp; Rallies</a>
-      <a class="nav-link" href="#faq" onclick="toggleMobileMenu()">FAQ</a>
+      <a class="nav-link" href="#grievance" onclick="toggleMobileMenu()">Janata's Voice</a>
+      <button class="btn btn-navy btn-sm hidden" id="mobCandidateBtn" onclick="toggleMobileMenu();openWorkspaceTab('candidate')">Candidate War-Room</button>
       <button class="btn btn-navy btn-sm hidden" id="mobOfficialBtn" onclick="toggleMobileMenu();openWorkspaceTab('official')">Official Panel</button>
-      <button class="btn btn-outline btn-sm" onclick="toggleMobileMenu();scrollToPortal()">Member / Official Login</button>
+      <button class="btn btn-outline btn-sm" onclick="toggleMobileMenu();scrollToPortal()">Login / Portal</button>
       <button class="btn btn-red btn-sm" onclick="toggleMobileMenu();openJoinFlow()">Join AJD</button>
     </div>
   </header>
@@ -698,27 +387,27 @@
           <span class="dot"></span>
           <span class="assamese">অসমৰ বাবে, জনতাৰ বাবে</span> • For Assam, For the People
         </div>
-        <h2>Building a Self-Reliant, Transparent &amp; <span>Progressive Assam</span></h2>
-        <p class="hero-lead">
+        <h2 data-i18n="hero_title">Building a Self-Reliant, Transparent &amp; <span>Progressive Assam</span></h2>
+        <p class="hero-lead" data-i18n="hero_lead">
           Axom Jonota Dol (AJD) is a grassroots, people-driven regional movement uniting youth, farmers, professionals, and community leaders across all 35 districts of Assam. Join our digital Expression of Interest (EOI) portal to participate, organize, and lead.
         </p>
         <div class="hero-ctas">
-          <button class="btn btn-red" onclick="openJoinFlow()">Register / Submit EOI</button>
-          <a class="btn btn-ghost" href="#vision">Read Our Vision</a>
-          <a class="btn btn-ghost" href="#events">Upcoming Events</a>
+          <button class="btn btn-red" onclick="openJoinFlow()" data-i18n="btn_join">Register / Submit EOI</button>
+          <a class="btn btn-ghost" href="#grievance" data-i18n="btn_voice">Raise Public Issue</a>
+          <a class="btn btn-ghost" href="#events" data-i18n="btn_events">Upcoming Events</a>
         </div>
         <div class="hero-stats">
-          <div class="stat-box"><strong>35</strong><span>Assam Districts Covered</span></div>
-          <div class="stat-box"><strong>3-Tier</strong><span>Central, District &amp; Block</span></div>
-          <div class="stat-box"><strong>100%</strong><span>Free Digital Registration</span></div>
-          <div class="stat-box"><strong>Verified</strong><span>Official EOI &amp; PDF Record</span></div>
+          <div class="stat-box"><strong>35</strong><span>Assam Districts</span></div>
+          <div class="stat-box"><strong id="liveMemberStat">...</strong><span>Registered Members</span></div>
+          <div class="stat-box"><strong id="liveEventStat">...</strong><span>Events &amp; Rallies</span></div>
+          <div class="stat-box"><strong>100%</strong><span>Free &amp; Transparent</span></div>
         </div>
       </div>
 
       <div class="portal-card" id="portalCard">
         <div id="loggedOutBox">
           <h3>AJD Digital Portal Login</h3>
-          <p class="sub">Sign in securely with your Google Account to apply, check status, or access Official Committee tools.</p>
+          <p class="sub">Sign in with your Google Account for Member Dashboard, Candidate War-Room, or Official Committee Panel.</p>
           <div id="joinHintBanner" class="alert alert-info">Step 1: Sign in with your Google Account below to open the EOI Application Form.</div>
           <div id="googleBtnWrap" style="min-height:48px; display:flex; align-items:center; gap:10px;">
             <span class="spinner-sm"></span>
@@ -726,18 +415,9 @@
           </div>
           <div id="referralBanner" class="alert alert-info" style="margin-top:12px;"></div>
           <div class="role-list">
-            <div class="role-item">
-              <span>🙋‍♂️</span>
-              <div><strong>Public &amp; Applicants</strong>Submit Expression of Interest, download Official PDF &amp; invite others.</div>
-            </div>
-            <div class="role-item">
-              <span>🪪</span>
-              <div><strong>Approved Members</strong>View Digital EOI Card, District/Block updates &amp; party events.</div>
-            </div>
-            <div class="role-item">
-              <span>🏛️</span>
-              <div><strong>Committee Officials &amp; Admin</strong>Central, District &amp; Block panels to verify members &amp; post events.</div>
-            </div>
+            <div class="role-item"><span>🙋‍♂️</span><div><strong>Public &amp; Members</strong>Submit EOI, get Digital Card, PDF &amp; Referral Link.</div></div>
+            <div class="role-item"><span>🎯</span><div><strong>LAC Candidates</strong>Access Constituency War-Room, Team &amp; Issues.</div></div>
+            <div class="role-item"><span>🏛️</span><div><strong>Committee Officials &amp; Admin</strong>Central, District &amp; Block verification &amp; events.</div></div>
           </div>
         </div>
 
@@ -753,14 +433,15 @@
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
             <button class="btn btn-navy btn-sm" onclick="openWorkspaceTab('dashboard')">My Dashboard</button>
             <button class="btn btn-red btn-sm" onclick="openWorkspaceTab('apply')">New Application</button>
+            <button class="btn btn-navy btn-sm hidden" id="heroCandidateBtn" style="background:#5B21B6;" onclick="openWorkspaceTab('candidate')">Candidate War-Room</button>
             <button class="btn btn-navy btn-sm hidden" id="heroOfficialBtn" style="background:#0F172A;" onclick="openWorkspaceTab('official')">Official / Admin Panel</button>
-            <a class="btn btn-outline btn-sm" href="#events">View Events</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- AUTHENTICATED WORKSPACE -->
   <section id="workspaceArea">
     <div class="container">
       <div class="workspace-shell">
@@ -778,6 +459,7 @@
         <div class="workspace-tabs">
           <button class="tab-btn active" id="tabBtn-dashboard" onclick="openWorkspaceTab('dashboard')">My Dashboard &amp; EOI Card</button>
           <button class="tab-btn" id="tabBtn-apply" onclick="openWorkspaceTab('apply')">Application / EOI Form</button>
+          <button class="tab-btn hidden" id="tabBtn-candidate" onclick="openWorkspaceTab('candidate')">Candidate War-Room</button>
           <button class="tab-btn red-active hidden" id="tabBtn-official" onclick="openWorkspaceTab('official')">Official / Super Admin Panel</button>
         </div>
 
@@ -812,7 +494,7 @@
                     <div class="eoi-field"><span>Full Name</span><strong id="dashName">—</strong></div>
                     <div class="eoi-field"><span>District</span><strong id="dashDistrict">—</strong></div>
                     <div class="eoi-field"><span>Assembly Constituency (LAC)</span><strong id="dashLac">—</strong></div>
-                    <div class="eoi-field"><span>Block / GP</span><strong id="dashBlock">—</strong></div>
+                    <div class="eoi-field"><span>Block</span><strong id="dashBlock">—</strong></div>
                     <div class="eoi-field"><span>Mobile Number</span><strong id="dashMobile">—</strong></div>
                     <div class="eoi-field"><span>Submitted On</span><strong id="dashDate">—</strong></div>
                     <div class="eoi-field"><span>Registered Email</span><strong id="dashEmail">—</strong></div>
@@ -835,10 +517,10 @@
                   </div>
                   <div class="card">
                     <h3>Quick Member Links</h3>
-                    <p style="margin-bottom:12px;">Party ke aane wale meetings, rallies aur district updates dekhein.</p>
+                    <p style="margin-bottom:12px;">Party ke aane wale meetings, rallies aur public issues dekhein.</p>
                     <div style="display:flex; flex-wrap:wrap; gap:10px;">
                       <a class="btn btn-outline btn-sm" href="#events">Browse All Events</a>
-                      <a class="btn btn-outline btn-sm" href="#structure">Explore 35 Districts</a>
+                      <a class="btn btn-outline btn-sm" href="#grievance">Raise Public Issue</a>
                     </div>
                   </div>
                 </div>
@@ -861,21 +543,12 @@
                   <label>Age Group *</label>
                   <select id="f_ageGroup" required>
                     <option value="">Select Age Group</option>
-                    <option>18 - 25 Years</option>
-                    <option>26 - 35 Years</option>
-                    <option>36 - 50 Years</option>
-                    <option>51 - 65 Years</option>
-                    <option>Above 65 Years</option>
+                    <option>18 - 25 Years</option><option>26 - 35 Years</option><option>36 - 50 Years</option><option>51 - 65 Years</option><option>Above 65 Years</option>
                   </select>
                 </div>
                 <div class="form-group">
                   <label>Gender *</label>
-                  <select id="f_gender" required>
-                    <option value="">Select Gender</option>
-                    <option>Male</option>
-                    <option>Female</option>
-                    <option>Other</option>
-                  </select>
+                  <select id="f_gender" required><option value="">Select Gender</option><option>Male</option><option>Female</option><option>Other</option></select>
                 </div>
                 <div class="form-group"><label>Voter ID (EPIC) Number (Optional)</label><input type="text" id="f_voterId" placeholder="e.g. ABC1234567" /></div>
               </div>
@@ -886,30 +559,13 @@
                 <div class="form-group">
                   <label style="display:flex; justify-content:space-between; align-items:center;">
                     <span>WhatsApp Number *</span>
-                    <span style="font-weight:500; font-size:12px; color:var(--navy); cursor:pointer;">
-                      <input type="checkbox" id="sameAsMobile" onchange="syncWhatsappIfChecked()" /> Same as Mobile
-                    </span>
+                    <span style="font-weight:500; font-size:12px; color:var(--navy); cursor:pointer;"><input type="checkbox" id="sameAsMobile" onchange="syncWhatsappIfChecked()" /> Same as Mobile</span>
                   </label>
                   <input type="tel" id="f_whatsapp" required pattern="[0-9]{10}" placeholder="10-digit WhatsApp number" />
                 </div>
-                <div class="form-group">
-                  <label>District *</label>
-                  <select id="f_district" required onchange="onFormDistrictChange()">
-                    <option value="">Select District (35 Assam Districts)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>Assembly Constituency (LAC) *</label>
-                  <select id="f_lac" required>
-                    <option value="">Select District First</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>Development Block *</label>
-                  <select id="f_block" required>
-                    <option value="">Select District First</option>
-                  </select>
-                </div>
+                <div class="form-group"><label>District *</label><select id="f_district" required onchange="onFormDistrictChange()"><option value="">Select District</option></select></div>
+                <div class="form-group"><label>Assembly Constituency (LAC) *</label><select id="f_lac" required><option value="">Select District First</option></select></div>
+                <div class="form-group"><label>Development Block *</label><select id="f_block" required><option value="">Select District First</option></select></div>
                 <div class="form-group"><label>Town / Village *</label><input type="text" id="f_town" required /></div>
                 <div class="form-group"><label>Post Office (PO) *</label><input type="text" id="f_postOffice" required /></div>
                 <div class="form-group"><label>Police Station (PS) *</label><input type="text" id="f_policeStation" required /></div>
@@ -924,40 +580,21 @@
                   <label>Highest Education *</label>
                   <select id="f_education" required>
                     <option value="">Select Education</option>
-                    <option>Below 10th</option>
-                    <option>10th Pass (HSLC)</option>
-                    <option>12th Pass (HS)</option>
-                    <option>Graduate</option>
-                    <option>Post Graduate / Professional</option>
-                    <option>Doctorate / PhD</option>
+                    <option>Below 10th</option><option>10th Pass (HSLC)</option><option>12th Pass (HS)</option><option>Graduate</option><option>Post Graduate / Professional</option><option>Doctorate / PhD</option>
                   </select>
                 </div>
-                <div class="form-group"><label>Profession / Occupation *</label><input type="text" id="f_profession" required placeholder="e.g. Farmer, Student, Teacher, Business..." /></div>
+                <div class="form-group"><label>Profession / Occupation *</label><input type="text" id="f_profession" required placeholder="e.g. Farmer, Student, Teacher..." /></div>
                 <div class="form-group">
                   <label>Interested in Committee Leadership? *</label>
-                  <select id="f_leadership" required>
-                    <option value="Yes">Yes, willing to take responsibility</option>
-                    <option value="Maybe">Open to discuss</option>
-                    <option value="No">No, active supporter/volunteer only</option>
-                  </select>
+                  <select id="f_leadership" required><option value="Yes">Yes, willing to take responsibility</option><option value="Maybe">Open to discuss</option><option value="No">No, volunteer only</option></select>
                 </div>
                 <div class="form-group">
                   <label>Weekly Availability *</label>
-                  <select id="f_availability" required>
-                    <option>2 - 4 Hours / Week</option>
-                    <option>5 - 10 Hours / Week</option>
-                    <option>Full-Time / Active Organizer</option>
-                    <option>Weekends Only</option>
-                  </select>
+                  <select id="f_availability" required><option>2 - 4 Hours / Week</option><option>5 - 10 Hours / Week</option><option>Full-Time / Active Organizer</option><option>Weekends Only</option></select>
                 </div>
                 <div class="form-group">
                   <label>Preferred Work Mode *</label>
-                  <select id="f_workMode" required>
-                    <option>Field &amp; Ground Outreach</option>
-                    <option>Digital &amp; Social Media</option>
-                    <option>Both Field &amp; Digital</option>
-                    <option>Policy, Research &amp; Coordination</option>
-                  </select>
+                  <select id="f_workMode" required><option>Field &amp; Ground Outreach</option><option>Digital &amp; Social Media</option><option>Both Field &amp; Digital</option><option>Policy &amp; Coordination</option></select>
                 </div>
                 <div class="form-group"><label>Prior Social / Public Experience</label><input type="text" id="f_experience" placeholder="Optional" /></div>
                 <div class="form-group full">
@@ -1005,7 +642,71 @@
             </form>
           </div>
 
-          <!-- TAB 3: OFFICIAL PANEL -->
+          <!-- TAB 3: CANDIDATE WAR-ROOM -->
+          <div id="tab-candidate" class="hidden">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
+              <div>
+                <h3 style="color:var(--navy); font-size:20px; font-weight:800;">Candidate Constituency War-Room</h3>
+                <p style="color:var(--muted); font-size:13.5px;" id="candScopeText">Loading candidate profile...</p>
+              </div>
+              <button class="btn btn-navy btn-sm" onclick="loadCandidateDashboard()">Refresh War-Room</button>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:20px;">
+              <div class="card"><span class="badge badge-navy">Constituency</span><h3 style="margin-top:8px;" id="candLacTitle">—</h3><p id="candDistTitle">—</p></div>
+              <div class="card"><span class="badge badge-green">LAC Members</span><h3 style="margin-top:8px;" id="candTotalMembers">0</h3><p>Registered supporters in your LAC</p></div>
+              <div class="card"><span class="badge badge-red">Active Blocks</span><h3 style="margin-top:8px;" id="candBlockCount">0</h3><p>Blocks with team presence</p></div>
+            </div>
+
+            <div class="card" style="margin-bottom:20px;">
+              <h3>Block-Wise Team Coverage</h3>
+              <div class="chip-wrap" id="candBlockChips"></div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:20px;">
+              <div class="card">
+                <h3>Post LAC Campaign / Rally Event</h3>
+                <form onsubmit="createCandidateEvent(event)" class="form-grid" style="margin-top:10px;">
+                  <div class="form-group full"><label>Campaign Title *</label><input type="text" id="ce_title" required placeholder="e.g. Nukkad Sabha / Door-to-Door" /></div>
+                  <div class="form-group"><label>Block / Place *</label><input type="text" id="ce_block" required /></div>
+                  <div class="form-group"><label>Date *</label><input type="date" id="ce_date" required /></div>
+                  <div class="form-group"><label>Time *</label><input type="text" id="ce_time" required placeholder="e.g. 10:30 AM" /></div>
+                  <div class="form-group"><label>Venue *</label><input type="text" id="ce_venue" required /></div>
+                  <div class="form-group full"><label>Details *</label><textarea id="ce_desc" rows="2" required></textarea></div>
+                  <div class="form-group full"><button type="submit" class="btn btn-red btn-sm">Publish Campaign Event</button></div>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3>Send Ground Report to Central Committee</h3>
+                <form onsubmit="submitCandReportForm(event)" class="form-grid" style="margin-top:10px;">
+                  <div class="form-group full"><label>Report Subject *</label><input type="text" id="cr_subject" required placeholder="e.g. Weekly Booth Report / Resource Need" /></div>
+                  <div class="form-group full"><label>Report Details *</label><textarea id="cr_details" rows="5" required placeholder="Share ground feedback, booth progress, or requirements..."></textarea></div>
+                  <div class="form-group full"><button type="submit" class="btn btn-navy btn-sm">Submit Report to Central</button></div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:20px;">
+              <h3>Constituency Members &amp; Volunteers</h3>
+              <div class="filter-bar" style="margin-top:10px;">
+                <input type="text" id="candSearch" placeholder="Search member by name, block, or area..." oninput="renderCandidateMembers()" />
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Ref ID</th><th>Name &amp; Mobile</th><th>Block / Village</th><th>Participation Areas</th><th>Status</th></tr></thead>
+                  <tbody id="candMembersTbody"><tr><td colspan="5" style="text-align:center;">Loading...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Top Local Issues Raised by LAC Voters/Members</h3>
+              <div id="candIssuesList" style="display:grid; gap:10px; margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: OFFICIAL / SUPER ADMIN PANEL -->
           <div id="tab-official" class="hidden">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
               <div>
@@ -1015,7 +716,9 @@
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="btn btn-navy btn-sm" onclick="switchOfficialSub('apps')">Applications</button>
                 <button class="btn btn-outline btn-sm hidden" id="subBtnOfficials" onclick="switchOfficialSub('officials')">Manage Officials</button>
-                <button class="btn btn-red btn-sm" onclick="switchOfficialSub('events')">Post &amp; Manage Events</button>
+                <button class="btn btn-outline btn-sm hidden" id="subBtnCandidates" onclick="switchOfficialSub('candidates')">Manage Candidates</button>
+                <button class="btn btn-red btn-sm" onclick="switchOfficialSub('events')">Events</button>
+                <button class="btn btn-outline btn-sm" onclick="switchOfficialSub('grievances')">Public Grievances</button>
               </div>
             </div>
 
@@ -1023,22 +726,14 @@
               <div class="filter-bar">
                 <input type="text" id="offSearch" placeholder="Search Name, Ref ID, Mobile, District..." oninput="renderOfficialApps()" />
                 <select id="offStatusFilter" onchange="renderOfficialApps()">
-                  <option value="">All Statuses</option>
-                  <option>Pending</option>
-                  <option>Under Review</option>
-                  <option>Approved</option>
-                  <option>Rejected</option>
+                  <option value="">All Statuses</option><option>Pending</option><option>Under Review</option><option>Approved</option><option>Rejected</option>
                 </select>
                 <button class="btn btn-navy btn-sm" onclick="loadOfficialApplications()">Refresh</button>
               </div>
               <div class="table-wrap">
                 <table>
-                  <thead>
-                    <tr><th>Ref ID</th><th>Name</th><th>District / LAC</th><th>Mobile</th><th>Status</th><th>Action</th></tr>
-                  </thead>
-                  <tbody id="offAppsTbody">
-                    <tr><td colspan="6" style="text-align:center;">Loading...</td></tr>
-                  </tbody>
+                  <thead><tr><th>Ref ID</th><th>Name</th><th>District / LAC</th><th>Mobile</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="offAppsTbody"><tr><td colspan="6" style="text-align:center;">Loading...</td></tr></tbody>
                 </table>
               </div>
             </div>
@@ -1046,10 +741,9 @@
             <div id="offSub-officials" class="hidden">
               <div class="card" style="margin-bottom:20px;">
                 <h3>Add or Update Committee Official</h3>
-                <p style="margin-bottom:14px;">Committee Level select karne par District aur Block options automatically update honge.</p>
-                <form onsubmit="saveOfficialForm(event)" class="form-grid">
+                <form onsubmit="saveOfficialForm(event)" class="form-grid" style="margin-top:12px;">
                   <div class="form-group"><label>Official Gmail Address *</label><input type="email" id="o_email" required placeholder="example@gmail.com" /></div>
-                  <div class="form-group"><label>Official Full Name *</label><input type="text" id="o_name" required placeholder="Full Name" /></div>
+                  <div class="form-group"><label>Official Full Name *</label><input type="text" id="o_name" required /></div>
                   <div class="form-group">
                     <label>Committee Level *</label>
                     <select id="o_role" required onchange="onOfficialRoleChange()">
@@ -1061,82 +755,81 @@
                   <div class="form-group">
                     <label>Official Position *</label>
                     <select id="o_position" required>
-                      <option>President</option>
-                      <option>Working President</option>
-                      <option>Vice President</option>
-                      <option>General Secretary</option>
-                      <option>Secretary</option>
-                      <option>Treasurer</option>
-                      <option>Spokesperson</option>
-                      <option>Youth Wing Coordinator</option>
-                      <option>Women Wing Coordinator</option>
-                      <option>Social Media &amp; IT Coordinator</option>
-                      <option>Executive Member</option>
+                      <option>President</option><option>Working President</option><option>Vice President</option>
+                      <option>General Secretary</option><option>Secretary</option><option>Treasurer</option>
+                      <option>Spokesperson</option><option>Youth Wing Coordinator</option><option>Women Wing Coordinator</option>
+                      <option>Social Media &amp; IT Coordinator</option><option>Executive Member</option>
                     </select>
                   </div>
-                  <div class="form-group hidden" id="o_districtWrap">
-                    <label>Assigned District *</label>
-                    <select id="o_district" onchange="onOfficialDistrictChange()">
-                      <option value="">Select District</option>
-                    </select>
-                  </div>
-                  <div class="form-group hidden" id="o_blockWrap">
-                    <label>Assigned Block *</label>
-                    <select id="o_block">
-                      <option value="">Select District First</option>
-                    </select>
-                  </div>
-                  <div class="form-group full">
-                    <button type="submit" class="btn btn-navy" id="saveOfficialBtn">Save Committee Official</button>
-                  </div>
+                  <div class="form-group hidden" id="o_districtWrap"><label>Assigned District *</label><select id="o_district" onchange="onOfficialDistrictChange()"><option value="">Select District</option></select></div>
+                  <div class="form-group hidden" id="o_blockWrap"><label>Assigned Block *</label><select id="o_block"><option value="">Select District First</option></select></div>
+                  <div class="form-group full"><button type="submit" class="btn btn-navy">Save Committee Official</button></div>
                 </form>
               </div>
-
               <div class="table-wrap">
                 <table>
-                  <thead>
-                    <tr><th>Name &amp; Email</th><th>Level &amp; Position</th><th>Assigned Region</th><th>Action</th></tr>
-                  </thead>
-                  <tbody id="officialsTbody">
-                    <tr><td colspan="4" style="text-align:center;">Loading...</td></tr>
-                  </tbody>
+                  <thead><tr><th>Name &amp; Email</th><th>Level &amp; Position</th><th>Assigned Region</th><th>Action</th></tr></thead>
+                  <tbody id="officialsTbody"><tr><td colspan="4" style="text-align:center;">Loading...</td></tr></tbody>
                 </table>
+              </div>
+            </div>
+
+            <div id="offSub-candidates" class="hidden">
+              <div class="card" style="margin-bottom:20px;">
+                <h3>Create / Update Candidate Login ID</h3>
+                <p style="margin-bottom:12px;">Assigned Candidate apne Gmail se login karke apna LAC War-Room access kar payega.</p>
+                <form onsubmit="saveCandidateForm(event)" class="form-grid">
+                  <div class="form-group"><label>Candidate Gmail Address *</label><input type="email" id="c_email" required placeholder="candidate@gmail.com" /></div>
+                  <div class="form-group"><label>Candidate Full Name *</label><input type="text" id="c_name" required /></div>
+                  <div class="form-group"><label>District *</label><select id="c_district" required onchange="onCandFormDistChange()"><option value="">Select District</option></select></div>
+                  <div class="form-group"><label>Assigned LAC *</label><select id="c_lac" required><option value="">Select District First</option></select></div>
+                  <div class="form-group">
+                    <label>Election Type *</label>
+                    <select id="c_type" required><option>Assembly Election (MLA)</option><option>Parliamentary Election (MP)</option><option>Autonomous Council / BTC</option><option>Panchayat / Municipal</option></select>
+                  </div>
+                  <div class="form-group" style="justify-content:end;"><button type="submit" class="btn btn-navy">Save Candidate ID</button></div>
+                </form>
+              </div>
+              <div class="table-wrap" style="margin-bottom:20px;">
+                <table>
+                  <thead><tr><th>Candidate &amp; Email</th><th>District / LAC</th><th>Election Type</th><th>Action</th></tr></thead>
+                  <tbody id="candidatesTbody"><tr><td colspan="4" style="text-align:center;">Loading...</td></tr></tbody>
+                </table>
+              </div>
+              <div class="card">
+                <h3>Candidate Ground Reports</h3>
+                <div id="centralReportsList" style="display:grid; gap:10px; margin-top:10px;">Loading...</div>
               </div>
             </div>
 
             <div id="offSub-events" class="hidden">
               <div class="card" style="margin-bottom:20px;">
                 <h3>Post New Event / Meeting / Rally</h3>
-                <p style="margin-bottom:14px;">Posted events turant homepage ke Events &amp; Meetings section me sabhi members aur public ko dikhenge.</p>
-                <form onsubmit="createEventForm(event)" class="form-grid">
-                  <div class="form-group full"><label>Event / Meeting Title *</label><input type="text" id="e_title" required placeholder="e.g. District Executive Meeting or Public Awareness Rally" /></div>
-                  <div class="form-group">
-                    <label>Event Level *</label>
-                    <select id="e_level" required>
-                      <option value="Central">Central Level</option>
-                      <option value="District">District Level</option>
-                      <option value="Block">Block Level</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label>District (Optional for Central)</label>
-                    <select id="e_district">
-                      <option value="All Assam">All Assam</option>
-                    </select>
-                  </div>
-                  <div class="form-group"><label>Block / Place *</label><input type="text" id="e_block" required placeholder="e.g. Guwahati / Kokrajhar" /></div>
+                <form onsubmit="createEventForm(event)" class="form-grid" style="margin-top:12px;">
+                  <div class="form-group full"><label>Event Title *</label><input type="text" id="e_title" required /></div>
+                  <div class="form-group"><label>Event Level *</label><select id="e_level" required><option value="Central">Central Level</option><option value="District">District Level</option><option value="Block">Block Level</option></select></div>
+                  <div class="form-group"><label>District</label><select id="e_district"><option value="All Assam">All Assam</option></select></div>
+                  <div class="form-group"><label>Block / Place *</label><input type="text" id="e_block" required /></div>
                   <div class="form-group"><label>Date *</label><input type="date" id="e_date" required /></div>
-                  <div class="form-group"><label>Time *</label><input type="text" id="e_time" required placeholder="e.g. 11:00 AM" /></div>
-                  <div class="form-group"><label>Venue / Location *</label><input type="text" id="e_venue" required placeholder="Hall / Field / Address" /></div>
-                  <div class="form-group full"><label>Event Details / Agenda *</label><textarea id="e_desc" rows="2" required></textarea></div>
-                  <div class="form-group full"><button type="submit" class="btn btn-red" id="createEventBtn">Publish Event</button></div>
+                  <div class="form-group"><label>Time *</label><input type="text" id="e_time" required placeholder="11:00 AM" /></div>
+                  <div class="form-group"><label>Venue *</label><input type="text" id="e_venue" required /></div>
+                  <div class="form-group full"><label>Details *</label><textarea id="e_desc" rows="2" required></textarea></div>
+                  <div class="form-group full"><button type="submit" class="btn btn-red">Publish Event</button></div>
                 </form>
               </div>
-
               <div class="table-wrap">
                 <table>
                   <thead><tr><th>Title</th><th>Level &amp; Region</th><th>Date &amp; Venue</th><th>Action</th></tr></thead>
                   <tbody id="offEventsTbody"><tr><td colspan="4" style="text-align:center;">Loading...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="offSub-grievances" class="hidden">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ID &amp; Citizen</th><th>District / LAC</th><th>Category &amp; Issue</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="grievancesTbody"><tr><td colspan="5" style="text-align:center;">Loading...</td></tr></tbody>
                 </table>
               </div>
             </div>
@@ -1149,26 +842,14 @@
   <section class="section section-alt" id="about">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Who We Are</span>
-        <h2>Rooted in Assam, Driven by the People</h2>
-        <p>Axom Jonota Dol (<span class="assamese">অসম জনতা দল</span>) stands for accountable regional leadership, dignified livelihoods, and democratic participation from every village and ward.</p>
+        <span class="section-tag" data-i18n="about_tag">Who We Are</span>
+        <h2 data-i18n="about_title">Rooted in Assam, Driven by the People</h2>
+        <p data-i18n="about_desc">Axom Jonota Dol (অসম জনতা দল) stands for accountable regional leadership, dignified livelihoods, and democratic participation from every village and ward.</p>
       </div>
       <div class="grid-3">
-        <div class="card reveal">
-          <div class="card-icon red">🏛️</div>
-          <h3>Central Committee</h3>
-          <p>State-level leadership shaping policy, vision, constitutional transparency, and statewide coordination across Assam.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon">🗺️</div>
-          <h3>35 District Committees</h3>
-          <p>Dedicated district teams verifying local applications, addressing regional grievances, and organizing district conventions.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon red">🤝</div>
-          <h3>Block &amp; LAC Committees</h3>
-          <p>Grassroots organizers at the Block, GP, and Ward level connecting directly with families, youth, and farmers.</p>
-        </div>
+        <div class="card reveal"><div class="card-icon red">🏛️</div><h3>Central Committee</h3><p>State-level leadership shaping policy, vision, constitutional transparency, and statewide coordination across Assam.</p></div>
+        <div class="card reveal"><div class="card-icon">🗺️</div><h3>35 District Committees</h3><p>Dedicated district teams verifying local applications, addressing regional grievances, and organizing district conventions.</p></div>
+        <div class="card reveal"><div class="card-icon red">🤝</div><h3>Block &amp; LAC Committees</h3><p>Grassroots organizers at the Block, GP, and Ward level connecting directly with families, youth, and farmers.</p></div>
       </div>
     </div>
   </section>
@@ -1176,8 +857,8 @@
   <section class="section" id="vision">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Our Commitment</span>
-        <h2>6-Pillar Vision for a Stronger Assam</h2>
+        <span class="section-tag" data-i18n="vision_tag">Our Commitment</span>
+        <h2 data-i18n="vision_title">6-Pillar Vision for a Stronger Assam</h2>
         <p>Practical, people-first priorities designed around Assam's real economic, social, and cultural needs.</p>
       </div>
       <div class="grid-3">
@@ -1195,13 +876,18 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Statewide Presence</span>
-        <h2>Explore All 35 Districts, LACs &amp; Official Blocks</h2>
-        <p>Select any district of Assam below to view its mapped Assembly Constituencies (LACs) and Official Development Blocks.</p>
+        <h2 data-i18n="dist_title">Explore All 35 Districts, LACs &amp; Official Blocks</h2>
+        <p>Select any district of Assam below to view its mapped Assembly Constituencies (LACs), Official Blocks, and live registered strength.</p>
       </div>
       <div class="explorer-box reveal">
-        <div class="form-group" style="max-width:420px; margin:0 auto;">
-          <label for="publicDistSelect">Choose Assam District</label>
-          <select id="publicDistSelect" onchange="renderPublicDistrictExplorer()"></select>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:end; justify-content:center;">
+          <div class="form-group" style="min-width:280px; flex:1; max-width:420px;">
+            <label for="publicDistSelect">Choose Assam District</label>
+            <select id="publicDistSelect" onchange="renderPublicDistrictExplorer()"></select>
+          </div>
+          <div style="background:var(--navy-soft); padding:10px 18px; border-radius:10px; font-weight:700; color:var(--navy);">
+            Registered Members in District: <span id="distMemberCount" style="color:var(--red); font-size:18px;">0</span>
+          </div>
         </div>
         <div class="grid-2" style="margin-top:22px;">
           <div>
@@ -1221,45 +907,55 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Public &amp; Member Updates</span>
-        <h2>Upcoming Events, Meetings &amp; Rallies</h2>
-        <p>Live schedule of Central, District, and Block level programs across Assam.</p>
+        <h2 data-i18n="events_title">Upcoming Events, Meetings &amp; Rallies</h2>
+        <p>Live schedule of Central, District, Block, and Candidate campaign programs across Assam.</p>
       </div>
       <div class="filter-bar">
         <select id="evTimeFilter" onchange="renderPublicEvents()">
-          <option value="all">All Events</option>
-          <option value="upcoming">Upcoming Only</option>
-          <option value="completed">Completed</option>
+          <option value="all">All Events</option><option value="upcoming">Upcoming Only</option><option value="completed">Completed</option>
         </select>
         <select id="evLevelFilter" onchange="renderPublicEvents()">
-          <option value="">All Levels</option>
-          <option value="Central">Central Level</option>
-          <option value="District">District Level</option>
-          <option value="Block">Block Level</option>
+          <option value="">All Levels</option><option value="Central">Central Level</option><option value="District">District Level</option><option value="Block">Block Level</option><option value="Candidate">Candidate Campaign</option>
         </select>
-        <select id="evDistFilter" onchange="renderPublicEvents()">
-          <option value="">All Districts</option>
-        </select>
+        <select id="evDistFilter" onchange="renderPublicEvents()"><option value="">All Districts</option></select>
         <input type="text" id="evSearchFilter" placeholder="Search event or venue..." oninput="renderPublicEvents()" />
       </div>
       <div class="grid-3" id="publicEventsGrid">
-        <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div>
-        <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div>
-        <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div>
+        <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div></div>
+        <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div></div>
+        <div class="card"><div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:8px;"></div></div>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="join-guide">
-    <div class="container">
+  <!-- JANATA'S VOICE (PUBLIC GRIEVANCE) -->
+  <section class="section section-alt" id="grievance">
+    <div class="container" style="max-width:860px;">
       <div class="section-header">
-        <span class="section-tag">Simple 3-Step Process</span>
-        <h2>How to Join Axom Jonota Dol</h2>
-        <p>Completely free, paperless, and transparent digital onboarding.</p>
+        <span class="section-tag">Janata's Voice • Public Grievance</span>
+        <h2 data-i18n="voice_title">Share Your Area's Issue or Suggestion</h2>
+        <p>No login required. Submit roads, flood, school, employment, or local governance concerns directly to AJD District &amp; Central Committees.</p>
       </div>
-      <div class="grid-3">
-        <div class="card reveal"><div class="card-icon red">1</div><h3>Sign In &amp; Fill EOI Form</h3><p>Sign in using your Google Account, enter your personal &amp; address details, choose your District/LAC/Block, and upload your Photo &amp; Signature.</p></div>
-        <div class="card reveal"><div class="card-icon">2</div><h3>Committee Verification</h3><p>Your local Block, District, or Central Committee reviews your application transparently inside the Official Panel.</p></div>
-        <div class="card reveal"><div class="card-icon red">3</div><h3>Get Digital Card &amp; PDF</h3><p>Access your unique Reference ID (e.g. AS000100), download your AJD Tricolor Self-Declaration PDF, and invite others via your referral link.</p></div>
+      <div class="card reveal">
+        <form id="grievanceForm" onsubmit="submitPublicGrievance(event)" class="form-grid">
+          <div class="form-group"><label>Your Name *</label><input type="text" id="g_name" required /></div>
+          <div class="form-group"><label>Mobile Number *</label><input type="tel" id="g_mobile" required pattern="[0-9]{10}" placeholder="10-digit mobile" /></div>
+          <div class="form-group"><label>District *</label><select id="g_district" required onchange="onGrievanceDistChange()"><option value="">Select District</option></select></div>
+          <div class="form-group"><label>Assembly Constituency (LAC) *</label><select id="g_lac" required><option value="">Select District First</option></select></div>
+          <div class="form-group full">
+            <label>Issue Category *</label>
+            <select id="g_category" required>
+              <option>Roads, Flood &amp; Infrastructure</option>
+              <option>Youth Employment &amp; Education</option>
+              <option>Healthcare &amp; Drinking Water</option>
+              <option>Agriculture &amp; Farmers</option>
+              <option>Corruption / Public Service Delay</option>
+              <option>Suggestion / Party Feedback</option>
+            </select>
+          </div>
+          <div class="form-group full"><label>Describe Your Issue or Suggestion *</label><textarea id="g_details" rows="3" required placeholder="Write clearly with village/ward name..."></textarea></div>
+          <div class="form-group full"><button type="submit" class="btn btn-red">Submit to AJD Committee</button></div>
+        </form>
       </div>
     </div>
   </section>
@@ -1275,16 +971,12 @@
         <div class="faq-a">No. Registration and Expression of Interest (EOI) submission on the official Axom Jonota Dol portal is 100% free.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">2. Is my personal data, photo, and signature safe? <span>+</span></button>
-        <div class="faq-a">Yes. All uploaded photos, signatures, and Self-Declaration PDFs are stored in private, access-controlled records and are only visible to you and authorized AJD Committee Officials.</div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">2. How do Officials and LAC Candidates log in? <span>+</span></button>
+        <div class="faq-a">Authorized Committee Officials and LAC Candidates sign in with their registered Gmail ID right from the top login card. The system automatically opens their Official Panel or Candidate War-Room.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">3. How do Central, District, and Block Officials log in? <span>+</span></button>
-        <div class="faq-a">Authorized officials sign in with their registered Gmail ID right from the top login card. The system automatically unlocks the Official Login Panel based on their assigned Committee Level and Region.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">4. How can I invite friends or family from my area? <span>+</span></button>
-        <div class="faq-a">Once you submit your application, open <strong>My Dashboard</strong> to copy your personal Referral Link or share it directly on WhatsApp.</div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">3. Is my personal data, photo, and signature safe? <span>+</span></button>
+        <div class="faq-a">Yes. All uploaded photos, signatures, and Self-Declaration PDFs are stored in private records accessible only to you and authorized AJD Officials.</div>
       </div>
     </div>
   </section>
@@ -1312,9 +1004,9 @@
           <h4>Portal Access</h4>
           <ul>
             <li><a href="javascript:void(0)" onclick="openJoinFlow()">New Member EOI</a></li>
-            <li><a href="javascript:void(0)" onclick="scrollToPortal()">Member Dashboard</a></li>
+            <li><a href="javascript:void(0)" onclick="scrollToPortal()">Member / Candidate Login</a></li>
             <li><a href="javascript:void(0)" onclick="scrollToPortal()">Official Committee Login</a></li>
-            <li><a href="#faq">Help &amp; FAQ</a></li>
+            <li><a href="#grievance">Janata's Voice</a></li>
           </ul>
         </div>
         <div>
@@ -1344,7 +1036,6 @@
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzYy02k024EicVru6IXEevCZzinl4mD9_5TTeMJUdVPxMIZD_esaa_yuzSfEiGLGMc0cw/exec';
 
-    // Exact Official 35 Districts of Assam & Official Development Blocks
     const ASSAM_DATA = {
       "Bajali": { lacs: ["Bajali", "Bhawanipur-Sorbhog"], blocks: ["Bajali", "Bhabanipur"] },
       "Baksa": { lacs: ["Tamulpur", "Barama", "Chapaguri", "Manas"], blocks: ["Barama", "Baska", "Dhamdhama", "Jalah"] },
@@ -1383,6 +1074,46 @@
       "West Karbi Anglong": { lacs: ["Rongkhang"], blocks: ["Amri", "Chinthong", "Rongkhang", "Socheng"] }
     };
 
+    const I18N = {
+      en: {
+        nav_about: "About AJD", nav_vision: "Vision", nav_districts: "Districts", nav_events: "Events", nav_voice: "Janata's Voice",
+        hero_title: 'Building a Self-Reliant, Transparent &amp; <span>Progressive Assam</span>',
+        hero_lead: "Axom Jonota Dol (AJD) is a grassroots, people-driven regional movement uniting youth, farmers, professionals, and community leaders across all 35 districts of Assam.",
+        btn_join: "Register / Submit EOI", btn_voice: "Raise Public Issue", btn_events: "Upcoming Events",
+        about_tag: "Who We Are", about_title: "Rooted in Assam, Driven by the People",
+        vision_tag: "Our Commitment", vision_title: "6-Pillar Vision for a Stronger Assam",
+        dist_title: "Explore All 35 Districts, LACs &amp; Official Blocks",
+        events_title: "Upcoming Events, Meetings &amp; Rallies",
+        voice_title: "Share Your Area's Issue or Suggestion"
+      },
+      as: {
+        nav_about: "আমাৰ বিষয়ে", nav_vision: "দৃষ্টিভংগী", nav_districts: "জিলাসমূহ", nav_events: "কাৰ্যসূচী", nav_voice: "জনতাৰ কণ্ঠ",
+        hero_title: 'স্বনিৰ্ভৰশীল, স্বচ্ছ আৰু <span>প্ৰগতিশীল অসম গঢ়াৰ সংকল্প</span>',
+        hero_lead: "অসম জনতা দল (AJD) হৈছে অসমৰ ৩৫ খন জিলাৰ যুৱক, কৃষক, পেছাদাৰী আৰু জনসাধাৰণক একত্ৰিত কৰা এক তৃণমূল পৰ্যায়ৰ আঞ্চলিক আন্দোলন।",
+        btn_join: "পঞ্জীয়ন / EOI দাখিল কৰক", btn_voice: "ৰাজহুৱা সমস্যা জনাওক", btn_events: "আগন্তুক কাৰ্যসূচী",
+        about_tag: "আমাৰ পৰিচয়", about_title: "অসমৰ মাটিত শিপা থকা, জনতাৰ দ্বাৰা পৰিচালিত দল",
+        vision_tag: "আমাৰ প্ৰতিশ্ৰুতি", vision_title: "শক্তিশালী অসমৰ বাবে ৬টা মূল লক্ষ্য",
+        dist_title: "অসমৰ ৩৫ খন জিলা, সমষ্টি আৰু উন্নয়ন খণ্ড চাওক",
+        events_title: "আগন্তুক সভা, সমাৱেশ আৰু কাৰ্যসূচী",
+        voice_title: "আপোনাৰ অঞ্চলৰ সমস্যা বা পৰামৰ্শ পঠিয়াওক"
+      }
+    };
+
+    let currentLang = localStorage.getItem('ajd_lang') || 'en';
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'as' : 'en';
+      localStorage.setItem('ajd_lang', currentLang);
+      applyLanguage();
+    }
+    function applyLanguage() {
+      const dict = I18N[currentLang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      document.getElementById('langToggleBtn').textContent = currentLang === 'en' ? 'অসমীয়া / EN' : 'EN / অসমীয়া';
+    }
+
     let state = {
       clientId: '',
       idToken: localStorage.getItem('ajd_id_token') || '',
@@ -1390,31 +1121,17 @@
       myApp: null,
       officialApps: [],
       officials: [],
-      events: []
+      candidates: [],
+      candMembers: [],
+      events: [],
+      stats: { totalMembers: 0, districtCounts: {}, totalEvents: 0 }
     };
 
     let activeRequests = 0;
-    function startTopProgress() {
-      activeRequests++;
-      const bar = document.getElementById('topProgress');
-      bar.classList.add('active');
-      bar.style.width = '72%';
-    }
-    function stopTopProgress() {
-      activeRequests = Math.max(0, activeRequests - 1);
-      if (activeRequests === 0) {
-        const bar = document.getElementById('topProgress');
-        bar.style.width = '100%';
-        setTimeout(() => { bar.classList.remove('active'); bar.style.width = '0%'; }, 250);
-      }
-    }
-    function showGlobalLoader(text = 'Loading, please wait...') {
-      document.getElementById('globalLoaderText').textContent = text;
-      document.getElementById('globalLoader').classList.add('open');
-    }
-    function hideGlobalLoader() {
-      document.getElementById('globalLoader').classList.remove('open');
-    }
+    function startTopProgress() { activeRequests++; const bar = document.getElementById('topProgress'); bar.classList.add('active'); bar.style.width = '72%'; }
+    function stopTopProgress() { activeRequests = Math.max(0, activeRequests - 1); if (activeRequests === 0) { const bar = document.getElementById('topProgress'); bar.style.width = '100%'; setTimeout(() => { bar.classList.remove('active'); bar.style.width = '0%'; }, 250); } }
+    function showGlobalLoader(text = 'Loading, please wait...') { document.getElementById('globalLoaderText').textContent = text; document.getElementById('globalLoader').classList.add('open'); }
+    function hideGlobalLoader() { document.getElementById('globalLoader').classList.remove('open'); }
     function showToast(msg, type = 'ok') {
       const box = document.getElementById('toastContainer');
       const el = document.createElement('div');
@@ -1425,36 +1142,22 @@
     }
 
     function parseJwtEmail(token) {
-      try {
-        const payload = token.split('.')[1];
-        const json = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
-        return json.email || '';
-      } catch (e) {
-        return '';
-      }
+      try { return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || ''; } catch (e) { return ''; }
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
       startTopProgress();
+      applyLanguage();
       populateAllDistrictDropdowns();
-      renderPublicDistrictExplorer();
       checkReferralParam();
       initScrollAnimations();
-      await Promise.all([loadPublicEvents(), initConfigAndAuth()]);
+      await Promise.all([loadPublicStats(), loadPublicEvents(), initConfigAndAuth()]);
+      renderPublicDistrictExplorer();
       stopTopProgress();
     });
 
     window.addEventListener('scroll', () => {
       document.getElementById('scrollTopBtn').classList.toggle('show', window.scrollY > 360);
-      const sections = ['about', 'vision', 'structure', 'events', 'join-guide', 'faq'];
-      let current = '';
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el && window.scrollY >= el.offsetTop - 130) current = id;
-      }
-      document.querySelectorAll('#desktopNav .nav-link').forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-      });
     });
 
     function initScrollAnimations() {
@@ -1477,17 +1180,28 @@
 
     function populateAllDistrictDropdowns() {
       const dists = Object.keys(ASSAM_DATA).sort();
-      ['f_district', 'o_district', 'e_district', 'evDistFilter', 'publicDistSelect'].forEach(id => {
+      ['f_district', 'o_district', 'c_district', 'e_district', 'g_district', 'evDistFilter', 'publicDistSelect'].forEach(id => {
         const sel = document.getElementById(id);
         if (!sel) return;
         dists.forEach(d => {
           const opt = document.createElement('option');
-          opt.value = d;
-          opt.textContent = d;
+          opt.value = d; opt.textContent = d;
           sel.appendChild(opt);
         });
       });
       document.getElementById('publicDistSelect').value = 'Kamrup Metro';
+    }
+
+    async function loadPublicStats() {
+      try {
+        const res = await apiCall('getPublicStats');
+        if (res.ok) {
+          state.stats = res;
+          document.getElementById('liveMemberStat').textContent = res.totalMembers || 0;
+          document.getElementById('liveEventStat').textContent = res.totalEvents || 0;
+          renderPublicDistrictExplorer();
+        }
+      } catch (e) {}
     }
 
     function renderPublicDistrictExplorer() {
@@ -1495,6 +1209,7 @@
       const data = ASSAM_DATA[d] || { lacs: [], blocks: [] };
       document.getElementById('pubLacChips').innerHTML = data.lacs.map(x => `<span class="chip">${x}</span>`).join('');
       document.getElementById('pubBlockChips').innerHTML = data.blocks.map(x => `<span class="chip red">${x}</span>`).join('');
+      document.getElementById('distMemberCount').textContent = (state.stats.districtCounts && state.stats.districtCounts[d]) || 0;
     }
 
     async function apiCall(action, payload = {}) {
@@ -1506,9 +1221,7 @@
           body: JSON.stringify({ action, idToken: state.idToken, ...payload })
         });
         const data = await res.json();
-        if (!data.ok && data.error && /token|expired|sign in/i.test(data.error) && state.idToken) {
-          signOut(true);
-        }
+        if (!data.ok && data.error && /token|expired|sign in/i.test(data.error) && state.idToken) signOut(true);
         return data;
       } finally {
         stopTopProgress();
@@ -1521,10 +1234,7 @@
       if (direct) return direct;
       for (const val of Object.values(obj)) {
         if (typeof val === 'string' && val.includes('.apps.googleusercontent.com')) return val;
-        if (val && typeof val === 'object') {
-          const nested = extractClientId(val);
-          if (nested) return nested;
-        }
+        if (val && typeof val === 'object') { const n = extractClientId(val); if (n) return n; }
       }
       return '';
     }
@@ -1533,26 +1243,16 @@
       try {
         const cfg = await apiCall('getConfig');
         const cid = extractClientId(cfg);
-        if (cid) {
-          state.clientId = cid;
-          initGoogleButton();
-        } else {
-          document.getElementById('googleBtnWrap').innerHTML = `<span style="color:#B91C1C;font-size:13px;">${cfg.error || 'Google Client ID unavailable. Please refresh.'}</span>`;
-        }
+        if (cid) { state.clientId = cid; initGoogleButton(); }
+        else document.getElementById('googleBtnWrap').innerHTML = `<span style="color:#B91C1C;font-size:13px;">${cfg.error || 'Client ID unavailable.'}</span>`;
       } catch (e) {
-        document.getElementById('googleBtnWrap').innerHTML = '<span style="color:#B91C1C;font-size:13px;">Could not reach AJD server. Please refresh.</span>';
+        document.getElementById('googleBtnWrap').innerHTML = '<span style="color:#B91C1C;font-size:13px;">Could not reach AJD server.</span>';
       }
-
-      if (state.idToken) {
-        await handlePostSignIn();
-      }
+      if (state.idToken) await handlePostSignIn();
     }
 
     function initGoogleButton() {
-      if (!window.google || !google.accounts || !state.clientId) {
-        setTimeout(initGoogleButton, 300);
-        return;
-      }
+      if (!window.google || !google.accounts || !state.clientId) { setTimeout(initGoogleButton, 300); return; }
       google.accounts.id.initialize({
         client_id: state.clientId,
         callback: async (resp) => {
@@ -1564,114 +1264,78 @@
           showToast('Signed in successfully!', 'ok');
         }
       });
-      google.accounts.id.renderButton(
-        document.getElementById('googleBtnWrap'),
-        { theme: 'filled_blue', size: 'large', shape: 'pill', width: 280 }
-      );
+      google.accounts.id.renderButton(document.getElementById('googleBtnWrap'), { theme: 'filled_blue', size: 'large', shape: 'pill', width: 280 });
     }
 
     async function handlePostSignIn() {
       const prof = await apiCall('getLoginProfile');
-      if (!prof.ok) {
-        signOut(true);
-        return;
-      }
+      if (!prof.ok) { signOut(true); return; }
 
-      const p = prof.profile || prof.user || prof.data || prof;
-      const email = p.email || prof.email || p.userEmail || prof.userEmail || parseJwtEmail(state.idToken) || 'Member';
-      const roleStr = String(p.role || prof.role || p.roleLabel || prof.roleLabel || p.accessLevel || '').toLowerCase();
+      const email = prof.email || parseJwtEmail(state.idToken) || 'Member';
+      const isSuperAdmin = Boolean(prof.isSuperAdmin);
+      const isOfficial = Boolean(prof.isOfficial || isSuperAdmin);
+      const isCandidate = Boolean(prof.isCandidate);
+      const official = prof.official || null;
+      const candidate = prof.candidate || null;
+      const canManageCentral = isSuperAdmin || official?.role === 'Central Committee';
 
-      let isSuperAdmin = Boolean(p.isSuperAdmin || prof.isSuperAdmin || p.isAdmin || prof.isAdmin || roleStr.includes('super admin') || roleStr === 'admin');
-      let official = p.official || prof.official || null;
-      let isOfficial = Boolean(isSuperAdmin || p.isOfficial || prof.isOfficial || official || roleStr.includes('committee') || roleStr.includes('official'));
-
-      let prefetchedApps = null;
-      if (!isOfficial) {
-        const probeApps = await apiCall('getOfficialApplications');
-        if (probeApps.ok) {
-          isOfficial = true;
-          prefetchedApps = probeApps.applications || [];
-        }
-      }
-      let canManageOfficials = isSuperAdmin || official?.role === 'Central Committee';
-      if (isOfficial && !canManageOfficials) {
-        const probeOff = await apiCall('getOfficials');
-        if (probeOff.ok) {
-          canManageOfficials = true;
-          isSuperAdmin = true;
-          state.officials = probeOff.officials || [];
-        }
-      }
-
-      state.profile = { email, isSuperAdmin, isOfficial, official, canManageOfficials };
+      state.profile = { email, isSuperAdmin, isOfficial, official, isCandidate, candidate, canManageCentral };
 
       document.getElementById('loggedOutBox').classList.add('hidden');
       document.getElementById('loggedInSummaryBox').classList.remove('hidden');
       document.getElementById('workspaceArea').style.display = 'block';
-
       document.getElementById('heroUserEmail').textContent = email;
       document.getElementById('wsUserHeading').textContent = email;
 
-      const roleText = isSuperAdmin
-        ? 'Super Admin'
-        : isOfficial
-          ? `${official?.role || p.role || prof.role || 'Official'}${official?.position ? ' • ' + official.position : ''}`
-          : 'Applicant / Member';
+      let roleText = 'Applicant / Member';
+      if (isSuperAdmin) roleText = 'Super Admin';
+      else if (isOfficial && isCandidate) roleText = `${official?.role} & Candidate`;
+      else if (isOfficial) roleText = `${official?.role || 'Official'}${official?.position ? ' • ' + official.position : ''}`;
+      else if (isCandidate) roleText = `Candidate • ${candidate?.lac || ''}`;
 
       document.getElementById('heroRoleBadge').textContent = roleText;
       document.getElementById('wsRoleTag').textContent = roleText;
 
+      if (isCandidate || isSuperAdmin) {
+        document.getElementById('heroCandidateBtn').classList.remove('hidden');
+        document.getElementById('navCandidateBtn').classList.remove('hidden');
+        document.getElementById('mobCandidateBtn').classList.remove('hidden');
+        document.getElementById('tabBtn-candidate').classList.remove('hidden');
+      }
       if (isOfficial) {
         document.getElementById('heroOfficialBtn').classList.remove('hidden');
         document.getElementById('navOfficialBtn').classList.remove('hidden');
         document.getElementById('mobOfficialBtn').classList.remove('hidden');
         document.getElementById('tabBtn-official').classList.remove('hidden');
-
-        const scopeDesc = isSuperAdmin
-          ? 'Super Admin — Full Statewide Access (Applications, Officials & Events)'
-          : `${official?.role || 'Committee Official'} (${official?.position || 'Member'}) — Region: ${official?.district || 'All Assam'} ${official?.block ? '/ ' + official.block : ''}`;
-        document.getElementById('officialScopeText').textContent = scopeDesc;
-
-        if (canManageOfficials) {
+        document.getElementById('officialScopeText').textContent = isSuperAdmin
+          ? 'Super Admin — Full Statewide Access'
+          : `${official?.role} (${official?.position || 'Member'}) — ${official?.district || 'All Assam'} ${official?.block ? '/ ' + official.block : ''}`;
+        if (canManageCentral) {
           document.getElementById('subBtnOfficials').classList.remove('hidden');
+          document.getElementById('subBtnCandidates').classList.remove('hidden');
         }
       }
 
       document.getElementById('navLoginBtn').textContent = 'My Portal';
       await loadMyDashboard();
-      if (isOfficial) {
-        if (prefetchedApps) {
-          state.officialApps = prefetchedApps;
-          renderOfficialApps();
-        } else {
-          loadOfficialApplications();
-        }
-      }
+      if (isOfficial) loadOfficialApplications();
+      if (isCandidate) loadCandidateDashboard();
     }
 
     function signOut(silent = false) {
-      state.idToken = '';
-      state.profile = null;
+      state.idToken = ''; state.profile = null;
       localStorage.removeItem('ajd_id_token');
       document.getElementById('loggedOutBox').classList.remove('hidden');
       document.getElementById('loggedInSummaryBox').classList.add('hidden');
       document.getElementById('workspaceArea').style.display = 'none';
-      document.getElementById('heroOfficialBtn').classList.add('hidden');
-      document.getElementById('navOfficialBtn').classList.add('hidden');
-      document.getElementById('mobOfficialBtn').classList.add('hidden');
-      document.getElementById('tabBtn-official').classList.add('hidden');
-      document.getElementById('subBtnOfficials').classList.add('hidden');
-      document.getElementById('navLoginBtn').textContent = 'Member / Official Login';
-      if (!silent) {
-        showToast('Signed out.', 'ok');
-        if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
-      }
+      ['heroOfficialBtn','navOfficialBtn','mobOfficialBtn','tabBtn-official','heroCandidateBtn','navCandidateBtn','mobCandidateBtn','tabBtn-candidate','subBtnOfficials','subBtnCandidates'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('navLoginBtn').textContent = 'Login / Portal';
+      if (!silent) { showToast('Signed out.', 'ok'); if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect(); }
     }
 
-    function toggleMobileMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    }
-
+    function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
     function highlightLoginCard(showJoinHint = false) {
       const card = document.getElementById('portalCard');
       if (showJoinHint) document.getElementById('joinHintBanner').classList.add('show');
@@ -1679,29 +1343,16 @@
       card.classList.add('pulse-highlight');
       setTimeout(() => card.classList.remove('pulse-highlight'), 1800);
     }
-
-    function scrollToPortal() {
-      if (state.profile) {
-        document.getElementById('workspaceArea').scrollIntoView({ behavior: 'smooth' });
-      } else {
-        highlightLoginCard(false);
-      }
-    }
-
-    function openJoinFlow() {
-      if (state.profile) {
-        openWorkspaceTab('apply');
-      } else {
-        highlightLoginCard(true);
-      }
-    }
+    function scrollToPortal() { state.profile ? document.getElementById('workspaceArea').scrollIntoView({ behavior: 'smooth' }) : highlightLoginCard(false); }
+    function openJoinFlow() { state.profile ? openWorkspaceTab('apply') : highlightLoginCard(true); }
 
     function openWorkspaceTab(tab) {
       if (!state.profile) { highlightLoginCard(true); return; }
-      ['dashboard', 'apply', 'official'].forEach(t => {
+      ['dashboard', 'apply', 'candidate', 'official'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`tabBtn-${t}`).classList.toggle('active', t === tab);
       });
+      if (tab === 'candidate') loadCandidateDashboard();
       document.getElementById('workspaceArea').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1713,19 +1364,15 @@
       setTimeout(() => el.classList.remove('show'), 7000);
     }
 
+    // DASHBOARD
     async function loadMyDashboard() {
       document.getElementById('dashLoading').style.display = 'flex';
       document.getElementById('dashEmpty').classList.add('hidden');
       document.getElementById('dashContent').classList.add('hidden');
-
       const res = await apiCall('getMyDashboard');
       document.getElementById('dashLoading').style.display = 'none';
-
       const app = res.application || (res.applications && res.applications[0]);
-      if (!res.ok || !app) {
-        document.getElementById('dashEmpty').classList.remove('hidden');
-        return;
-      }
+      if (!res.ok || !app) { document.getElementById('dashEmpty').classList.remove('hidden'); return; }
       state.myApp = app;
       document.getElementById('dashContent').classList.remove('hidden');
       document.getElementById('dashRefId').textContent = app.referenceId || '—';
@@ -1736,72 +1383,39 @@
       document.getElementById('dashMobile').textContent = app.mobile || '—';
       document.getElementById('dashEmail').textContent = app.googleEmail || state.profile.email;
       document.getElementById('dashDate').textContent = app.timestamp ? String(app.timestamp).slice(0, 10) : '—';
-
       const st = app.status || 'Pending';
       const badge = document.getElementById('dashStatusBadge');
       badge.textContent = st;
       badge.className = 'badge ' + (st === 'Approved' ? 'badge-green' : st === 'Rejected' ? 'badge-red' : 'badge-amber');
-
       const baseUrl = window.location.origin + window.location.pathname;
       document.getElementById('refLinkInput').value = `${baseUrl}?ref=${encodeURIComponent(app.referenceId || '')}`;
     }
 
-    function copyReferralLink() {
-      const inp = document.getElementById('refLinkInput');
-      inp.select();
-      navigator.clipboard.writeText(inp.value);
-      showAlert('Referral link copied! Share it with friends and supporters.', 'ok');
-    }
-
-    function shareWhatsApp() {
-      const url = document.getElementById('refLinkInput').value;
-      const text = `Join Axom Jonota Dol (অসম জনতা দল) — অসমৰ বাবে, জনতাৰ বাবে! Submit your Expression of Interest here: ${url}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-    }
+    function copyReferralLink() { const inp = document.getElementById('refLinkInput'); inp.select(); navigator.clipboard.writeText(inp.value); showAlert('Referral link copied!', 'ok'); }
+    function shareWhatsApp() { const url = document.getElementById('refLinkInput').value; window.open(`https://wa.me/?text=${encodeURIComponent('Join Axom Jonota Dol (অসম জনতা দল) — অসমৰ বাবে, জনতাৰ বাবে! ' + url)}`, '_blank'); }
 
     async function downloadMyPdf() {
-      if (!state.myApp?.pdfFileId) {
-        showAlert('PDF not found for this application.', 'err');
-        return;
-      }
+      if (!state.myApp?.pdfFileId) { showAlert('PDF not found.', 'err'); return; }
       showGlobalLoader('Generating your Official PDF...');
       try {
         const res = await apiCall('getOfficialDocument', { fileId: state.myApp.pdfFileId, referenceId: state.myApp.referenceId, docType: 'pdf' });
-        if (res.ok && res.dataUrl) {
-          const a = document.createElement('a');
-          a.href = res.dataUrl;
-          a.download = res.fileName || `${state.myApp.referenceId}_Self_Declaration.pdf`;
-          a.click();
-          showToast('PDF downloaded!', 'ok');
-        } else {
-          showAlert(res.error || 'Could not download PDF.', 'err');
-        }
-      } finally {
-        hideGlobalLoader();
-      }
+        if (res.ok && res.dataUrl) { const a = document.createElement('a'); a.href = res.dataUrl; a.download = res.fileName || `${state.myApp.referenceId}_Self_Declaration.pdf`; a.click(); showToast('PDF downloaded!', 'ok'); }
+        else showAlert(res.error || 'Could not download PDF.', 'err');
+      } finally { hideGlobalLoader(); }
     }
 
-    function syncWhatsappIfChecked() {
-      if (document.getElementById('sameAsMobile').checked) {
-        document.getElementById('f_whatsapp').value = document.getElementById('f_mobile').value;
-      }
-    }
+    // FORM HELPERS
+    function syncWhatsappIfChecked() { if (document.getElementById('sameAsMobile').checked) document.getElementById('f_whatsapp').value = document.getElementById('f_mobile').value; }
     function previewImage(input, imgId) {
-      const img = document.getElementById(imgId);
-      const file = input.files && input.files[0];
+      const img = document.getElementById(imgId); const file = input.files && input.files[0];
       if (!file) { img.style.display = 'none'; return; }
-      const reader = new FileReader();
-      reader.onload = (e) => { img.src = e.target.result; img.style.display = 'block'; };
-      reader.readAsDataURL(file);
+      const r = new FileReader(); r.onload = (e) => { img.src = e.target.result; img.style.display = 'block'; }; r.readAsDataURL(file);
     }
-
     function onFormDistrictChange() {
-      const d = document.getElementById('f_district').value;
-      const data = ASSAM_DATA[d] || { lacs: [], blocks: [] };
+      const d = document.getElementById('f_district').value; const data = ASSAM_DATA[d] || { lacs: [], blocks: [] };
       document.getElementById('f_lac').innerHTML = '<option value="">Select LAC</option>' + data.lacs.map(x => `<option>${x}</option>`).join('');
       document.getElementById('f_block').innerHTML = '<option value="">Select Block</option>' + data.blocks.map(x => `<option>${x}</option>`).join('');
     }
-
     function normalizeImageToJpeg(file, maxDim = 1000) {
       return new Promise((resolve, reject) => {
         if (!file) return reject(new Error('File missing'));
@@ -1811,43 +1425,26 @@
           const img = new Image();
           img.onload = () => {
             let w = img.width, h = img.height;
-            if (w > maxDim || h > maxDim) {
-              const ratio = Math.min(maxDim / w, maxDim / h);
-              w = Math.round(w * ratio);
-              h = Math.round(h * ratio);
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
-            resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg' });
+            if (w > maxDim || h > maxDim) { const ratio = Math.min(maxDim / w, maxDim / h); w = Math.round(w * ratio); h = Math.round(h * ratio); }
+            const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+            resolve({ base64: canvas.toDataURL('image/jpeg', 0.86).split(',')[1], mime: 'image/jpeg' });
           };
-          img.onerror = () => reject(new Error('Invalid image file selected.'));
-          img.src = ev.target.result;
+          img.onerror = () => reject(new Error('Invalid image file.')); img.src = ev.target.result;
         };
-        reader.onerror = () => reject(new Error('Failed to read image file.'));
         reader.readAsDataURL(file);
       });
     }
 
     async function submitApplicationForm(e) {
       e.preventDefault();
-      const btn = document.getElementById('submitAppBtn');
-      btn.disabled = true;
+      const btn = document.getElementById('submitAppBtn'); btn.disabled = true;
       showGlobalLoader('Submitting Application & Creating Official PDF...');
-
       try {
-        const photoFile = document.getElementById('f_photo').files[0];
-        const sigFile = document.getElementById('f_signature').files[0];
-        const photo = await normalizeImageToJpeg(photoFile, 900);
-        const sig = await normalizeImageToJpeg(sigFile, 700);
+        const photo = await normalizeImageToJpeg(document.getElementById('f_photo').files[0], 900);
+        const sig = await normalizeImageToJpeg(document.getElementById('f_signature').files[0], 700);
         const areas = Array.from(document.querySelectorAll('#participationChecks input:checked')).map(c => c.value);
-
-        const payload = {
+        const res = await apiCall('submitApplication', {
           fullName: document.getElementById('f_fullName').value.trim(),
           fatherName: document.getElementById('f_fatherName').value.trim(),
           dob: document.getElementById('f_dob').value,
@@ -1874,48 +1471,106 @@
           participationAreas: areas.join(', '),
           reason: document.getElementById('f_reason').value.trim(),
           priorities: document.getElementById('f_priorities').value.trim(),
-          photoBase64: photo.base64,
-          photoMime: photo.mime,
-          signatureBase64: sig.base64,
-          signatureMime: sig.mime
-        };
-
-        const res = await apiCall('submitApplication', payload);
+          photoBase64: photo.base64, photoMime: photo.mime, signatureBase64: sig.base64, signatureMime: sig.mime
+        });
         if (res.ok) {
           showAlert(`Application submitted! Reference ID: ${res.referenceId}`, 'ok');
           document.getElementById('appForm').reset();
-          document.getElementById('photoPreview').style.display = 'none';
-          document.getElementById('sigPreview').style.display = 'none';
-          await loadMyDashboard();
+          document.getElementById('photoPreview').style.display = 'none'; document.getElementById('sigPreview').style.display = 'none';
+          await Promise.all([loadMyDashboard(), loadPublicStats()]);
           openWorkspaceTab('dashboard');
-        } else {
-          showAlert(res.error || 'Submission failed.', 'err');
-        }
-      } catch (err) {
-        showAlert(err.message || 'Error submitting form.', 'err');
-      } finally {
-        hideGlobalLoader();
-        btn.disabled = false;
-      }
+        } else showAlert(res.error || 'Submission failed.', 'err');
+      } catch (err) { showAlert(err.message || 'Error submitting form.', 'err'); }
+      finally { hideGlobalLoader(); btn.disabled = false; }
     }
 
+    // CANDIDATE WAR-ROOM
+    async function loadCandidateDashboard() {
+      const res = await apiCall('getCandidateDashboard');
+      if (!res.ok) { showAlert(res.error || 'Could not load Candidate War-Room', 'err'); return; }
+      const c = res.candidate;
+      state.candMembers = res.members || [];
+      document.getElementById('candScopeText').textContent = `${c.fullName} • ${c.electionType || 'Candidate'}`;
+      document.getElementById('candLacTitle').textContent = c.lac || 'All LACs';
+      document.getElementById('candDistTitle').textContent = c.district || 'All Assam';
+      document.getElementById('candTotalMembers').textContent = state.candMembers.length;
+
+      const blocks = Object.entries(res.blockCounts || {});
+      document.getElementById('candBlockCount').textContent = blocks.length;
+      document.getElementById('candBlockChips').innerHTML = blocks.length
+        ? blocks.map(([b, cnt]) => `<span class="chip">${b}: <strong>${cnt}</strong></span>`).join('')
+        : '<span style="color:var(--muted);font-size:13px;">No block coverage yet.</span>';
+
+      renderCandidateMembers();
+      const issuesBox = document.getElementById('candIssuesList');
+      issuesBox.innerHTML = (res.issues || []).length
+        ? res.issues.map(it => `<div style="padding:10px 14px;background:var(--bg);border-radius:10px;border-left:4px solid var(--red);"><strong>${it.block}</strong> (${it.name}): ${it.text}</div>`).join('')
+        : '<p style="color:var(--muted);font-size:13px;">No local issues recorded yet.</p>';
+    }
+
+    function renderCandidateMembers() {
+      const q = (document.getElementById('candSearch').value || '').toLowerCase();
+      const list = state.candMembers.filter(m => !q || [m.fullName, m.blockGp, m.townVillage, m.participationAreas, m.mobile].some(v => String(v || '').toLowerCase().includes(q)));
+      const tbody = document.getElementById('candMembersTbody');
+      tbody.innerHTML = list.length ? list.map(m => `
+        <tr>
+          <td><strong>${m.referenceId}</strong></td>
+          <td>${m.fullName}<br><small>${m.mobile}</small></td>
+          <td>${m.blockGp}<br><small>${m.townVillage}</small></td>
+          <td><small>${m.participationAreas || '—'}</small></td>
+          <td><span class="badge ${m.status === 'Approved' ? 'badge-green' : 'badge-amber'}">${m.status}</span></td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center;">No members found in this LAC.</td></tr>';
+    }
+
+    async function createCandidateEvent(e) {
+      e.preventDefault();
+      showGlobalLoader('Publishing Campaign Event...');
+      const c = state.profile?.candidate || {};
+      const res = await apiCall('createEvent', {
+        title: document.getElementById('ce_title').value.trim(),
+        level: 'Candidate',
+        district: c.district || 'All Assam',
+        block: `${c.lac ? c.lac + ' - ' : ''}${document.getElementById('ce_block').value.trim()}`,
+        eventDate: document.getElementById('ce_date').value,
+        eventTime: document.getElementById('ce_time').value.trim(),
+        venue: document.getElementById('ce_venue').value.trim(),
+        description: document.getElementById('ce_desc').value.trim()
+      });
+      hideGlobalLoader();
+      if (res.ok) { showAlert('Campaign event published!', 'ok'); e.target.reset(); loadPublicEvents(); }
+      else showAlert(res.error || 'Failed to publish.', 'err');
+    }
+
+    async function submitCandReportForm(e) {
+      e.preventDefault();
+      showGlobalLoader('Sending report to Central Committee...');
+      const res = await apiCall('submitCandidateReport', {
+        subject: document.getElementById('cr_subject').value.trim(),
+        details: document.getElementById('cr_details').value.trim()
+      });
+      hideGlobalLoader();
+      if (res.ok) { showAlert('Report sent to Central Committee!', 'ok'); e.target.reset(); }
+      else showAlert(res.error || 'Could not send report.', 'err');
+    }
+
+    // OFFICIAL / SUPER ADMIN PANEL
     function switchOfficialSub(sub) {
-      ['apps', 'officials', 'events'].forEach(s => {
+      ['apps', 'officials', 'candidates', 'events', 'grievances'].forEach(s => {
         document.getElementById(`offSub-${s}`).classList.toggle('hidden', s !== sub);
       });
       if (sub === 'apps') loadOfficialApplications();
       if (sub === 'officials') loadOfficials();
+      if (sub === 'candidates') { loadCandidates(); loadCentralReports(); }
       if (sub === 'events') renderOfficialEventsTable();
+      if (sub === 'grievances') loadOfficialGrievances();
     }
 
     async function loadOfficialApplications() {
       const tbody = document.getElementById('offAppsTbody');
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;"><span class="spinner-sm"></span> Loading applications...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;"><span class="spinner-sm"></span> Loading...</td></tr>';
       const res = await apiCall('getOfficialApplications');
-      if (!res.ok) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#DC2626;">${res.error || 'Error loading'}</td></tr>`;
-        return;
-      }
+      if (!res.ok) { tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#DC2626;">${res.error}</td></tr>`; return; }
       state.officialApps = res.applications || [];
       renderOfficialApps();
     }
@@ -1923,51 +1578,34 @@
     function renderOfficialApps() {
       const q = (document.getElementById('offSearch').value || '').toLowerCase();
       const st = document.getElementById('offStatusFilter').value;
-      const list = state.officialApps.filter(a => {
-        const matchQ = !q || [a.referenceId, a.fullName, a.district, a.mobile, a.assemblyConstituency].some(v => String(v || '').toLowerCase().includes(q));
-        const matchS = !st || a.status === st;
-        return matchQ && matchS;
-      });
+      const list = state.officialApps.filter(a => (!q || [a.referenceId, a.fullName, a.district, a.mobile, a.assemblyConstituency].some(v => String(v || '').toLowerCase().includes(q))) && (!st || a.status === st));
       const tbody = document.getElementById('offAppsTbody');
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No matching applications found.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = list.map(a => `
+      tbody.innerHTML = list.length ? list.map(a => `
         <tr>
           <td><strong>${a.referenceId}</strong></td>
           <td>${a.fullName}</td>
-          <td>${a.district} ${a.assemblyConstituency ? '<br><small style="color:#6B7280;">' + a.assemblyConstituency + '</small>' : ''}</td>
+          <td>${a.district}<br><small style="color:#6B7280;">${a.assemblyConstituency || ''}</small></td>
           <td>${a.mobile}</td>
           <td><span class="badge ${a.status === 'Approved' ? 'badge-green' : a.status === 'Rejected' ? 'badge-red' : 'badge-amber'}">${a.status}</span></td>
           <td><button class="btn btn-navy btn-sm" onclick="openAppDetail('${a.referenceId}')">View / Manage</button></td>
         </tr>
-      `).join('');
+      `).join('') : '<tr><td colspan="6" style="text-align:center;">No applications found.</td></tr>';
     }
 
     async function openAppDetail(refId) {
       document.getElementById('detailModal').classList.add('open');
       document.getElementById('modalTitle').textContent = `Application: ${refId}`;
-      document.getElementById('modalBody').innerHTML = '<div style="text-align:center;padding:24px;"><span class="spinner-sm"></span> Loading applicant record...</div>';
-
+      document.getElementById('modalBody').innerHTML = '<div style="text-align:center;padding:24px;"><span class="spinner-sm"></span> Loading...</div>';
       const res = await apiCall('getOfficialApplicationDetail', { referenceId: refId });
-      if (!res.ok) {
-        document.getElementById('modalBody').innerHTML = `<p style="color:#DC2626;">${res.error}</p>`;
-        return;
-      }
-      const a = res.application;
-      const isSuper = state.profile?.isSuperAdmin;
+      if (!res.ok) { document.getElementById('modalBody').innerHTML = `<p style="color:#DC2626;">${res.error}</p>`; return; }
+      const a = res.application; const isSuper = state.profile?.isSuperAdmin;
       document.getElementById('modalBody').innerHTML = `
         <div class="grid-2" style="margin-bottom:14px;">
           <div>
-            <p><strong>Name:</strong> ${a.fullName}</p>
-            <p><strong>Father's Name:</strong> ${a.fatherName || '—'}</p>
-            <p><strong>DOB / Gender:</strong> ${a.dob || '—'} / ${a.gender || '—'}</p>
-            <p><strong>Mobile / WhatsApp:</strong> ${a.mobile} / ${a.whatsapp}</p>
+            <p><strong>Name:</strong> ${a.fullName}</p><p><strong>Father's Name:</strong> ${a.fatherName || '—'}</p>
+            <p><strong>DOB / Gender:</strong> ${a.dob || '—'} / ${a.gender || '—'}</p><p><strong>Mobile:</strong> ${a.mobile} / WA: ${a.whatsapp}</p>
             <p><strong>District / LAC / Block:</strong> ${a.district} / ${a.assemblyConstituency || '—'} / ${a.blockGp || '—'}</p>
-            <p><strong>Address:</strong> ${a.fullAddress || a.townVillage} (PO: ${a.postOffice || '—'}, PS: ${a.policeStation || '—'}, PIN: ${a.pinCode || '—'})</p>
-            <p><strong>Education &amp; Profession:</strong> ${a.education} — ${a.profession}</p>
-            <p><strong>Reason:</strong> ${a.reason}</p>
+            <p><strong>Address:</strong> ${a.fullAddress || a.townVillage}</p><p><strong>Reason:</strong> ${a.reason}</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
             ${res.photoDataUrl ? `<img src="${res.photoDataUrl}" style="width:130px;height:150px;object-fit:cover;border-radius:10px;border:2px solid var(--navy);" />` : ''}
@@ -1976,155 +1614,96 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; border-top:1px solid var(--border);">
           <button class="btn btn-navy btn-sm" onclick="changeAppStatus('${a.referenceId}','Approved')">Approve</button>
-          <button class="btn btn-outline btn-sm" onclick="changeAppStatus('${a.referenceId}','Under Review')">Mark Under Review</button>
+          <button class="btn btn-outline btn-sm" onclick="changeAppStatus('${a.referenceId}','Under Review')">Under Review</button>
           <button class="btn btn-danger btn-sm" onclick="changeAppStatus('${a.referenceId}','Rejected')">Reject</button>
-          ${isSuper ? `<button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="deleteMemberRecord('${a.referenceId}')">Remove Member Permanently</button>` : ''}
+          ${isSuper ? `<button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="deleteMemberRecord('${a.referenceId}')">Remove Member</button>` : ''}
         </div>
       `;
     }
-
-    function closeModal() {
-      document.getElementById('detailModal').classList.remove('open');
-    }
-
+    function closeModal() { document.getElementById('detailModal').classList.remove('open'); }
     async function changeAppStatus(refId, status) {
-      showGlobalLoader(`Updating ${refId} to ${status}...`);
-      const res = await apiCall('updateApplicationStatus', { referenceId: refId, status });
-      hideGlobalLoader();
-      if (res.ok) {
-        closeModal();
-        showAlert(`${refId} updated to ${status}.`, 'ok');
-        loadOfficialApplications();
-      } else {
-        showToast(res.error || 'Update failed', 'err');
-      }
+      showGlobalLoader(`Updating ${refId}...`); const res = await apiCall('updateApplicationStatus', { referenceId: refId, status }); hideGlobalLoader();
+      if (res.ok) { closeModal(); showAlert(`${refId} updated to ${status}.`, 'ok'); loadOfficialApplications(); } else showToast(res.error || 'Failed', 'err');
     }
-
     async function deleteMemberRecord(refId) {
-      if (!confirm(`Are you sure you want to permanently remove ${refId}? This will delete their record and files.`)) return;
-      showGlobalLoader(`Removing ${refId}...`);
-      const res = await apiCall('removeMember', { referenceId: refId });
-      hideGlobalLoader();
-      if (res.ok) {
-        closeModal();
-        showAlert(`Member ${refId} removed.`, 'ok');
-        loadOfficialApplications();
-      } else {
-        showToast(res.error || 'Could not remove member.', 'err');
-      }
+      if (!confirm(`Permanently remove ${refId}?`)) return;
+      showGlobalLoader(`Removing ${refId}...`); const res = await apiCall('removeMember', { referenceId: refId }); hideGlobalLoader();
+      if (res.ok) { closeModal(); showAlert(`Member ${refId} removed.`, 'ok'); loadOfficialApplications(); loadPublicStats(); } else showToast(res.error || 'Failed', 'err');
     }
 
+    // MANAGE OFFICIALS
     function onOfficialRoleChange() {
       const role = document.getElementById('o_role').value;
-      const dWrap = document.getElementById('o_districtWrap');
-      const bWrap = document.getElementById('o_blockWrap');
-      const dSel = document.getElementById('o_district');
-      const bSel = document.getElementById('o_block');
-
-      if (role === 'Central Committee') {
-        dWrap.classList.add('hidden');
-        bWrap.classList.add('hidden');
-        dSel.required = false;
-        bSel.required = false;
-        dSel.value = '';
-        bSel.value = '';
-      } else if (role === 'District Committee') {
-        dWrap.classList.remove('hidden');
-        bWrap.classList.add('hidden');
-        dSel.required = true;
-        bSel.required = false;
-        bSel.value = '';
-      } else {
-        dWrap.classList.remove('hidden');
-        bWrap.classList.remove('hidden');
-        dSel.required = true;
-        bSel.required = true;
-      }
+      const dWrap = document.getElementById('o_districtWrap'); const bWrap = document.getElementById('o_blockWrap');
+      const dSel = document.getElementById('o_district'); const bSel = document.getElementById('o_block');
+      if (role === 'Central Committee') { dWrap.classList.add('hidden'); bWrap.classList.add('hidden'); dSel.required = false; bSel.required = false; dSel.value = ''; bSel.value = ''; }
+      else if (role === 'District Committee') { dWrap.classList.remove('hidden'); bWrap.classList.add('hidden'); dSel.required = true; bSel.required = false; bSel.value = ''; }
+      else { dWrap.classList.remove('hidden'); bWrap.classList.remove('hidden'); dSel.required = true; bSel.required = true; }
     }
-
     function onOfficialDistrictChange() {
-      const d = document.getElementById('o_district').value;
-      const blocks = (ASSAM_DATA[d]?.blocks || []);
+      const blocks = ASSAM_DATA[document.getElementById('o_district').value]?.blocks || [];
       document.getElementById('o_block').innerHTML = '<option value="">Select Block</option>' + blocks.map(x => `<option>${x}</option>`).join('');
     }
-
     async function loadOfficials() {
-      const tbody = document.getElementById('officialsTbody');
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;"><span class="spinner-sm"></span> Loading officials...</td></tr>';
+      const tbody = document.getElementById('officialsTbody'); tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;"><span class="spinner-sm"></span> Loading...</td></tr>';
       const res = await apiCall('getOfficials');
-      if (!res.ok) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">${res.error}</td></tr>`;
-        return;
-      }
-      state.officials = res.officials || [];
-      if (!state.officials.length) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No committee officials added yet.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = state.officials.map(o => `
-        <tr>
-          <td><strong>${o.fullName || '—'}</strong><br><small>${o.email}</small></td>
-          <td>${o.role}<br><span class="badge badge-navy">${o.position || 'Member'}</span></td>
-          <td>${o.district || 'All Assam'} ${o.block ? '/ ' + o.block : ''}</td>
-          <td><button class="btn btn-danger btn-sm" onclick="deleteOfficial('${o.email}')">Remove</button></td>
-        </tr>
-      `).join('');
+      if (!res.ok) { tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">${res.error}</td></tr>`; return; }
+      const list = res.officials || [];
+      tbody.innerHTML = list.length ? list.map(o => `<tr><td><strong>${o.fullName}</strong><br><small>${o.email}</small></td><td>${o.role}<br><span class="badge badge-navy">${o.position}</span></td><td>${o.district || 'All Assam'} ${o.block ? '/ ' + o.block : ''}</td><td><button class="btn btn-danger btn-sm" onclick="deleteOfficial('${o.email}')">Remove</button></td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center;">No officials added yet.</td></tr>';
     }
-
     async function saveOfficialForm(e) {
-      e.preventDefault();
-      showGlobalLoader('Saving Committee Official...');
+      e.preventDefault(); showGlobalLoader('Saving Official...');
       const role = document.getElementById('o_role').value;
-      const res = await apiCall('saveOfficial', {
-        email: document.getElementById('o_email').value.trim(),
-        fullName: document.getElementById('o_name').value.trim(),
-        role,
-        position: document.getElementById('o_position').value,
-        district: role === 'Central Committee' ? '' : document.getElementById('o_district').value,
-        block: role === 'Block Committee' ? document.getElementById('o_block').value : '',
-        status: 'Active'
-      });
+      const res = await apiCall('saveOfficial', { email: document.getElementById('o_email').value.trim(), fullName: document.getElementById('o_name').value.trim(), role, position: document.getElementById('o_position').value, district: role === 'Central Committee' ? '' : document.getElementById('o_district').value, block: role === 'Block Committee' ? document.getElementById('o_block').value : '', status: 'Active' });
       hideGlobalLoader();
-      if (res.ok) {
-        showAlert('Committee Official saved successfully.', 'ok');
-        e.target.reset();
-        onOfficialRoleChange();
-        loadOfficials();
-      } else {
-        showAlert(res.error || 'Could not save official.', 'err');
-      }
+      if (res.ok) { showAlert('Official saved!', 'ok'); e.target.reset(); onOfficialRoleChange(); loadOfficials(); } else showAlert(res.error || 'Error', 'err');
     }
-
     async function deleteOfficial(email) {
-      if (!confirm(`Remove official ${email}?`)) return;
-      showGlobalLoader('Removing official...');
-      const res = await apiCall('removeOfficial', { email });
-      hideGlobalLoader();
-      if (res.ok) {
-        showAlert('Official removed.', 'ok');
-        loadOfficials();
-      } else {
-        showAlert(res.error || 'Error removing official.', 'err');
-      }
+      if (!confirm(`Remove ${email}?`)) return; showGlobalLoader('Removing...'); const res = await apiCall('removeOfficial', { email }); hideGlobalLoader();
+      if (res.ok) { showAlert('Removed.', 'ok'); loadOfficials(); }
     }
 
+    // MANAGE CANDIDATES & REPORTS
+    function onCandFormDistChange() {
+      const lacs = ASSAM_DATA[document.getElementById('c_district').value]?.lacs || [];
+      document.getElementById('c_lac').innerHTML = '<option value="">Select LAC</option>' + lacs.map(x => `<option>${x}</option>`).join('');
+    }
+    async function loadCandidates() {
+      const tbody = document.getElementById('candidatesTbody'); tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;"><span class="spinner-sm"></span> Loading...</td></tr>';
+      const res = await apiCall('getCandidates');
+      if (!res.ok) { tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">${res.error}</td></tr>`; return; }
+      const list = res.candidates || [];
+      tbody.innerHTML = list.length ? list.map(c => `<tr><td><strong>${c.fullName}</strong><br><small>${c.email}</small></td><td>${c.district}<br><span class="badge badge-navy">${c.lac}</span></td><td>${c.electionType}</td><td><button class="btn btn-danger btn-sm" onclick="deleteCandidate('${c.email}')">Remove</button></td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center;">No candidate IDs created yet.</td></tr>';
+    }
+    async function saveCandidateForm(e) {
+      e.preventDefault(); showGlobalLoader('Saving Candidate ID...');
+      const res = await apiCall('saveCandidate', { email: document.getElementById('c_email').value.trim(), fullName: document.getElementById('c_name').value.trim(), district: document.getElementById('c_district').value, lac: document.getElementById('c_lac').value, electionType: document.getElementById('c_type').value, status: 'Active' });
+      hideGlobalLoader();
+      if (res.ok) { showAlert('Candidate ID created!', 'ok'); e.target.reset(); loadCandidates(); } else showAlert(res.error || 'Error', 'err');
+    }
+    async function deleteCandidate(email) {
+      if (!confirm(`Remove candidate ${email}?`)) return; showGlobalLoader('Removing...'); const res = await apiCall('removeCandidate', { email }); hideGlobalLoader();
+      if (res.ok) { showAlert('Candidate removed.', 'ok'); loadCandidates(); }
+    }
+    async function loadCentralReports() {
+      const box = document.getElementById('centralReportsList');
+      const res = await apiCall('getCandidateReports');
+      if (!res.ok || !(res.reports || []).length) { box.innerHTML = '<p style="color:var(--muted);font-size:13px;">No candidate reports yet.</p>'; return; }
+      box.innerHTML = res.reports.map(r => `<div style="padding:10px 14px;background:var(--bg);border-radius:10px;border-left:4px solid var(--navy);"><strong>${r.subject}</strong> — <small>${r.name} (${r.district} / ${r.lac})</small><p style="margin-top:4px;font-size:13px;">${r.details}</p></div>`).join('');
+    }
+
+    // EVENTS
     async function loadPublicEvents() {
       const res = await apiCall('getEvents');
-      if (res.ok) {
-        state.events = res.events || [];
-      } else {
-        state.events = [];
-      }
+      state.events = res.ok ? (res.events || []) : [];
       renderPublicEvents();
     }
-
     function renderPublicEvents() {
       const timeF = document.getElementById('evTimeFilter').value;
       const levelF = document.getElementById('evLevelFilter').value;
       const distF = document.getElementById('evDistFilter').value;
       const q = (document.getElementById('evSearchFilter').value || '').toLowerCase();
       const today = new Date().toISOString().slice(0, 10);
-
       const list = state.events.filter(ev => {
         const isUp = (ev.eventDate || '') >= today;
         if (timeF === 'upcoming' && !isUp) return false;
@@ -2134,15 +1713,10 @@
         if (q && ![ev.title, ev.venue, ev.district, ev.block, ev.description].some(v => String(v || '').toLowerCase().includes(q))) return false;
         return true;
       });
-
       const grid = document.getElementById('publicEventsGrid');
-      if (!list.length) {
-        grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center;">No events match this filter yet. Officials can post new events from the Official Panel.</div>';
-        return;
-      }
-      grid.innerHTML = list.map(ev => {
+      grid.innerHTML = list.length ? list.map(ev => {
         const isUp = (ev.eventDate || '') >= today;
-        const cls = ev.level === 'Central' ? 'central' : ev.level === 'Block' ? 'block' : '';
+        const cls = ev.level === 'Central' ? 'central' : ev.level === 'Block' ? 'block' : ev.level === 'Candidate' ? 'candidate' : '';
         return `
           <div class="event-card ${cls}">
             <div>
@@ -2160,61 +1734,63 @@
             </div>
           </div>
         `;
-      }).join('');
+      }).join('') : '<div class="card" style="grid-column:1/-1; text-align:center;">No events match this filter yet.</div>';
     }
-
     function renderOfficialEventsTable() {
       const tbody = document.getElementById('offEventsTbody');
-      if (!state.events.length) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No events posted yet.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = state.events.map(ev => `
-        <tr>
-          <td><strong>${ev.title}</strong></td>
-          <td>${ev.level} — ${ev.district || 'All Assam'}</td>
-          <td>${ev.eventDate} (${ev.venue})</td>
-          <td><button class="btn btn-danger btn-sm" onclick="removeEvent('${ev.eventId}')">Delete</button></td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = state.events.length ? state.events.map(ev => `<tr><td><strong>${ev.title}</strong></td><td>${ev.level} — ${ev.district || 'All Assam'}</td><td>${ev.eventDate} (${ev.venue})</td><td><button class="btn btn-danger btn-sm" onclick="removeEvent('${ev.eventId}')">Delete</button></td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center;">No events posted yet.</td></tr>';
+    }
+    async function createEventForm(e) {
+      e.preventDefault(); showGlobalLoader('Publishing Event...');
+      const res = await apiCall('createEvent', { title: document.getElementById('e_title').value.trim(), level: document.getElementById('e_level').value, district: document.getElementById('e_district').value, block: document.getElementById('e_block').value.trim(), eventDate: document.getElementById('e_date').value, eventTime: document.getElementById('e_time').value.trim(), venue: document.getElementById('e_venue').value.trim(), description: document.getElementById('e_desc').value.trim() });
+      hideGlobalLoader();
+      if (res.ok) { showAlert('Event published!', 'ok'); e.target.reset(); await Promise.all([loadPublicEvents(), loadPublicStats()]); renderOfficialEventsTable(); } else showAlert(res.error || 'Failed', 'err');
+    }
+    async function removeEvent(eventId) {
+      if (!confirm('Delete this event?')) return; showGlobalLoader('Deleting...'); const res = await apiCall('deleteEvent', { eventId }); hideGlobalLoader();
+      if (res.ok) { showAlert('Event deleted.', 'ok'); await loadPublicEvents(); renderOfficialEventsTable(); }
     }
 
-    async function createEventForm(e) {
-      e.preventDefault();
-      showGlobalLoader('Publishing Event...');
-      const res = await apiCall('createEvent', {
-        title: document.getElementById('e_title').value.trim(),
-        level: document.getElementById('e_level').value,
-        district: document.getElementById('e_district').value,
-        block: document.getElementById('e_block').value.trim(),
-        eventDate: document.getElementById('e_date').value,
-        eventTime: document.getElementById('e_time').value.trim(),
-        venue: document.getElementById('e_venue').value.trim(),
-        description: document.getElementById('e_desc').value.trim()
+    // PUBLIC GRIEVANCES ("JANATA'S VOICE")
+    function onGrievanceDistChange() {
+      const lacs = ASSAM_DATA[document.getElementById('g_district').value]?.lacs || [];
+      document.getElementById('g_lac').innerHTML = '<option value="">Select LAC</option>' + lacs.map(x => `<option>${x}</option>`).join('');
+    }
+    async function submitPublicGrievance(e) {
+      e.preventDefault(); showGlobalLoader('Submitting your message to AJD...');
+      const res = await apiCall('submitGrievance', {
+        name: document.getElementById('g_name').value.trim(),
+        mobile: document.getElementById('g_mobile').value.trim(),
+        district: document.getElementById('g_district').value,
+        lac: document.getElementById('g_lac').value,
+        category: document.getElementById('g_category').value,
+        details: document.getElementById('g_details').value.trim()
       });
       hideGlobalLoader();
       if (res.ok) {
-        showAlert('Event published successfully!', 'ok');
+        showToast(`Submitted! Grievance ID: ${res.grievanceId}`, 'ok');
         e.target.reset();
-        await loadPublicEvents();
-        renderOfficialEventsTable();
-      } else {
-        showAlert(res.error || 'Failed to publish event.', 'err');
-      }
+      } else showToast(res.error || 'Submission failed.', 'err');
     }
-
-    async function removeEvent(eventId) {
-      if (!confirm('Delete this event?')) return;
-      showGlobalLoader('Deleting event...');
-      const res = await apiCall('deleteEvent', { eventId });
-      hideGlobalLoader();
-      if (res.ok) {
-        showAlert('Event deleted.', 'ok');
-        await loadPublicEvents();
-        renderOfficialEventsTable();
-      } else {
-        showAlert(res.error || 'Could not delete event.', 'err');
-      }
+    async function loadOfficialGrievances() {
+      const tbody = document.getElementById('grievancesTbody');
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;"><span class="spinner-sm"></span> Loading...</td></tr>';
+      const res = await apiCall('getGrievances');
+      if (!res.ok) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">${res.error}</td></tr>`; return; }
+      const list = res.grievances || [];
+      tbody.innerHTML = list.length ? list.map(g => `
+        <tr>
+          <td><strong>${g.grievanceId}</strong><br>${g.name} (${g.mobile})</td>
+          <td>${g.district}<br><small>${g.lac}</small></td>
+          <td><span class="badge badge-navy">${g.category}</span><br><small>${g.details}</small></td>
+          <td><span class="badge ${g.status === 'Resolved' ? 'badge-green' : 'badge-amber'}">${g.status}</span></td>
+          <td><button class="btn btn-navy btn-sm" onclick="resolveGrievance('${g.grievanceId}')">Mark Resolved</button></td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center;">No public grievances yet.</td></tr>';
+    }
+    async function resolveGrievance(gid) {
+      showGlobalLoader('Updating grievance...'); const res = await apiCall('updateGrievanceStatus', { grievanceId: gid, status: 'Resolved' }); hideGlobalLoader();
+      if (res.ok) { showAlert(`${gid} marked Resolved.`, 'ok'); loadOfficialGrievances(); }
     }
   </script>
 </body>
