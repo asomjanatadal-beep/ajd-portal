@@ -210,7 +210,7 @@
     <h2>Applicant Registration Form</h2>
     <p class="small">
       Please provide accurate information. All required fields must be completed.
-      Photo and signature must be JPG or PNG, maximum 2 MB each.
+      Photo and signature can be any standard image format, maximum 10 MB each.
     </p>
 
     <form id="appForm">
@@ -298,11 +298,11 @@
 
       <hr class="divider">
 
-      <label>Passport-Size Photograph (JPG / PNG, max 2 MB) *</label>
-      <input type="file" id="photo" accept="image/jpeg,image/png" required>
+      <label>Passport-Size Photograph (Any image format, max 10 MB) *</label>
+      <input type="file" id="photo" accept="image/*" required>
 
-      <label>Your Signature Image (JPG / PNG, max 2 MB) *</label>
-      <input type="file" id="signature" accept="image/jpeg,image/png" required>
+      <label>Your Signature Image (Any image format, max 10 MB) *</label>
+      <input type="file" id="signature" accept="image/*" required>
 
       <hr class="divider">
 
@@ -731,7 +731,8 @@ document.getElementById("appForm").addEventListener("submit", async event => {
 });
 
 /************************************************************
- FILE READ & DOWNLOAD HELPERS
+ UNIVERSAL IMAGE READER (Supports any image format up to 10 MB)
+ Converts & optimizes in browser to crisp JPEG for reliable PDF
 ************************************************************/
 function readUpload(file) {
   return new Promise((resolve, reject) => {
@@ -739,24 +740,59 @@ function readUpload(file) {
       reject(new Error("Photo and signature are required."));
       return;
     }
-    if (file.size > 2 * 1024 * 1024) {
-      reject(new Error("Each image must be 2 MB or smaller."));
+    if (file.size > 10 * 1024 * 1024) {
+      reject(new Error("Each image must be 10 MB or smaller."));
       return;
     }
-    if (!["image/jpeg", "image/png"].includes(file.type)) {
-      reject(new Error("Only JPG and PNG files are allowed."));
+    if (!file.type || !file.type.startsWith("image/")) {
+      reject(new Error("Please select a valid image file."));
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      resolve({
-        mimeType: file.type,
-        data: String(reader.result).split(",")[1]
-      });
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+
+    img.onload = () => {
+      try {
+        URL.revokeObjectURL(objectUrl);
+        const maxDim = 1000;
+        let width = img.width;
+        let height = img.height;
+
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+        resolve({
+          mimeType: "image/jpeg",
+          data: dataUrl.split(",")[1]
+        });
+      } catch (e) {
+        reject(new Error("Could not process image file."));
+      }
     };
-    reader.onerror = () => reject(new Error("Could not read uploaded image."));
-    reader.readAsDataURL(file);
+
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("This image format could not be read by your browser. Please try another image."));
+    };
+
+    img.src = objectUrl;
   });
 }
 
