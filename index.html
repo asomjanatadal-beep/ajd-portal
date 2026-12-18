@@ -1193,10 +1193,14 @@
               <select class="form-control" id="lg_candAc"></select>
             </div>
 
-            <!-- Autonomous Council -->
+            <!-- Autonomous Council (Mandatory cascading constituency list!) -->
             <div class="form-group" id="lg_candCouncilWrap" style="display:none;">
               <label class="form-label">Autonomous Council <span class="req">*</span></label>
-              <select class="form-control" id="lg_candCouncil"></select>
+              <select class="form-control" id="lg_candCouncil" onchange="onCandCouncilChange()"></select>
+            </div>
+            <div class="form-group" id="lg_candCouncilSeatWrap" style="display:none;">
+              <label class="form-label">Council Constituency (No. &amp; Name) <span class="req">*</span></label>
+              <select class="form-control" id="lg_candCouncilSeat"><option value="">Select Autonomous Council first</option></select>
             </div>
 
             <!-- Panchayat Level & Block -->
@@ -1213,20 +1217,22 @@
               <select class="form-control" id="lg_candBlock"><option value="">Select District first</option></select>
             </div>
 
-            <!-- Municipal Body Type -->
+            <!-- Municipal Body Type & Cascading ULB Name -->
             <div class="form-group" id="lg_candMunTypeWrap" style="display:none;">
               <label class="form-label">Urban Local Body Type <span class="req">*</span></label>
               <select class="form-control" id="lg_candMunType">
-                <option value="Municipal Corporation">Municipal Corporation (e.g. GMC / Dibrugarh)</option>
+                <option value="Municipal Corporation">Municipal Corporation (GMC / Silchar / Dibrugarh)</option>
                 <option value="Municipal Board">Municipal Board</option>
                 <option value="Town Committee">Town Committee</option>
               </select>
             </div>
-
-            <!-- Optional seat/ward text for Council/Panchayat/Municipal -->
+            <div class="form-group" id="lg_candUlbWrap" style="display:none;">
+              <label class="form-label">Municipality / Town Body <span class="req">*</span></label>
+              <select class="form-control" id="lg_candUlb"><option value="">Select District first</option></select>
+            </div>
             <div class="form-group" id="lg_candSeatTextWrap" style="display:none;">
-              <label class="form-label" id="lg_candSeatTextLabel">Constituency / Ward No. &amp; Name</label>
-              <input class="form-control" id="lg_candSeatText" placeholder="e.g. Ward 12 / No. 5 Banekuchi" />
+              <label class="form-label" id="lg_candSeatTextLabel">Ward / Seat No. &amp; Name <span class="req">*</span></label>
+              <input class="form-control" id="lg_candSeatText" placeholder="e.g. Ward No. 12 / GP Name" />
             </div>
 
             <button type="button" class="btn btn-navy btn-sm" style="width:100%;" onclick="confirmCandSelection()">Continue to Login →</button>
@@ -1752,6 +1758,9 @@
     const ASSAM_PCS = [[1, "Kokrajhar (ST)"], [2, "Dhubri"], [3, "Barpeta"], [4, "Darrang–Udalguri"], [5, "Guwahati"], [6, "Diphu (ST)"], [7, "Karimganj"], [8, "Silchar (SC)"], [9, "Nagaon"], [10, "Kaziranga"], [11, "Sonitpur"], [12, "Lakhimpur"], [13, "Dibrugarh"], [14, "Jorhat"]];
     const ASSAM_ACS = [[1, "Gossaigaon", "Kokrajhar", "Kokrajhar"], [2, "Dotma (ST)", "Kokrajhar", "Kokrajhar"], [3, "Kokrajhar (ST)", "Kokrajhar", "Kokrajhar"], [4, "Baokhungri", "Kokrajhar", "Kokrajhar"], [5, "Parbatjhora", "Kokrajhar", "Kokrajhar"], [6, "Golakganj", "Dhubri", "Dhubri"], [7, "Gauripur", "Dhubri", "Dhubri"], [8, "Dhubri", "Dhubri", "Dhubri"], [9, "Birsing Jarua", "Dhubri", "Dhubri"], [10, "Bilasipara", "Dhubri", "Dhubri"], [11, "Mankachar", "South Salmara-Mankachar", "Dhubri"], [12, "Jaleshwar", "Goalpara", "Dhubri"], [13, "Goalpara West (ST)", "Goalpara", "Guwahati"], [14, "Goalpara East", "Goalpara", "Dhubri"], [15, "Dudhnai (ST)", "Goalpara", "Guwahati"], [16, "Abhayapuri", "Bongaigaon", "Barpeta"], [17, "Srijangram", "Bongaigaon", "Dhubri"], [18, "Bongaigaon", "Bongaigaon", "Barpeta"], [19, "Sidli–Chirang (ST)", "Chirang", "Kokrajhar"], [20, "Bijni", "Chirang", "Kokrajhar"], [21, "Bhowanipur–Sorbhog", "Bajali", "Barpeta"], [22, "Mandia", "Barpeta", "Dhubri"], [23, "Chenga", "Barpeta", "Dhubri"], [24, "Barpeta (SC)", "Barpeta", "Barpeta"], [25, "Pakabetbari", "Barpeta", "Barpeta"], [26, "Bajali", "Bajali", "Barpeta"], [27, "Chamaria", "Kamrup", "Guwahati"], [28, "Boko–Chaygaon (ST)", "Kamrup", "Guwahati"], [29, "Palasbari", "Kamrup", "Guwahati"], [30, "Hajo–Sualkuchi (SC)", "Kamrup", "Barpeta"], [31, "Rangiya", "Kamrup", "Darrang–Udalguri"], [32, "Kamalpur", "Kamrup", "Darrang–Udalguri"], [33, "Dispur", "Kamrup Metro", "Guwahati"], [34, "Dimoria (SC)", "Kamrup Metro", "Guwahati"], [35, "New Guwahati", "Kamrup Metro", "Guwahati"], [36, "Guwahati Central", "Kamrup Metro", "Guwahati"], [37, "Jalukbari", "Kamrup Metro", "Guwahati"], [38, "Barkhetri", "Nalbari", "Barpeta"], [39, "Nalbari", "Nalbari", "Barpeta"], [40, "Tihu", "Nalbari", "Barpeta"], [41, "Manas", "Baksa", "Kokrajhar"], [42, "Baksa (ST)", "Baksa", "Kokrajhar"], [43, "Tamulpur (ST)", "Tamulpur", "Darrang–Udalguri"], [44, "Goreshwar", "Tamulpur", "Darrang–Udalguri"], [45, "Bhergaon", "Udalguri", "Darrang–Udalguri"], [46, "Udalguri (ST)", "Udalguri", "Darrang–Udalguri"], [47, "Majbat", "Udalguri", "Darrang–Udalguri"], [48, "Tangla", "Udalguri", "Darrang–Udalguri"], [49, "Sipajhar", "Darrang", "Darrang–Udalguri"], [50, "Mangaldai", "Darrang", "Darrang–Udalguri"], [51, "Dalgaon", "Darrang", "Darrang–Udalguri"], [52, "Jagiroad (SC)", "Morigaon", "Nagaon"], [53, "Laharighat", "Morigaon", "Nagaon"], [54, "Morigaon", "Morigaon", "Nagaon"], [55, "Dhing", "Nagaon", "Nagaon"], [56, "Rupohihat", "Nagaon", "Nagaon"], [57, "Kaliabor", "Nagaon", "Kaziranga"], [58, "Samaguri", "Nagaon", "Nagaon"], [59, "Barhampur", "Nagaon", "Kaziranga"], [60, "Nagaon–Batadraba", "Nagaon", "Nagaon"], [61, "Raha (SC)", "Nagaon", "Nagaon"], [62, "Binnakandi", "Hojai", "Kaziranga"], [63, "Hojai", "Hojai", "Kaziranga"], [64, "Lumding", "Hojai", "Kaziranga"], [65, "Dhekiajuli", "Sonitpur", "Sonitpur"], [66, "Barchalla", "Sonitpur", "Sonitpur"], [67, "Tezpur", "Sonitpur", "Sonitpur"], [68, "Rangapara", "Sonitpur", "Sonitpur"], [69, "Nadaur", "Sonitpur", "Sonitpur"], [70, "Biswanath", "Biswanath", "Sonitpur"], [71, "Behali (SC)", "Biswanath", "Sonitpur"], [72, "Gohpur", "Biswanath", "Sonitpur"], [73, "Bihpuria", "Lakhimpur", "Sonitpur"], [74, "Rongonadi", "Lakhimpur", "Lakhimpur"], [75, "Naoboicha (SC)", "Lakhimpur", "Lakhimpur"], [76, "Lakhimpur", "Lakhimpur", "Lakhimpur"], [77, "Dhakuakhana (ST)", "Lakhimpur", "Lakhimpur"], [78, "Dhemaji (ST)", "Dhemaji", "Lakhimpur"], [79, "Sissiborgaon", "Dhemaji", "Lakhimpur"], [80, "Jonai (ST)", "Dhemaji", "Lakhimpur"], [81, "Sadiya", "Tinsukia", "Lakhimpur"], [82, "Doom Dooma", "Tinsukia", "Lakhimpur"], [83, "Margherita", "Tinsukia", "Dibrugarh"], [84, "Digboi", "Tinsukia", "Dibrugarh"], [85, "Makum", "Tinsukia", "Dibrugarh"], [86, "Tinsukia", "Tinsukia", "Dibrugarh"], [87, "Chabua–Lahowal", "Dibrugarh", "Dibrugarh"], [88, "Dibrugarh", "Dibrugarh", "Dibrugarh"], [89, "Khowang", "Dibrugarh", "Dibrugarh"], [90, "Duliajan", "Dibrugarh", "Dibrugarh"], [91, "Tingkhong", "Dibrugarh", "Dibrugarh"], [92, "Naharkatia", "Dibrugarh", "Dibrugarh"], [93, "Sonari", "Charaideo", "Jorhat"], [94, "Mahmora", "Charaideo", "Jorhat"], [95, "Demow", "Sivasagar", "Jorhat"], [96, "Sibsagar", "Sivasagar", "Jorhat"], [97, "Nazira", "Sivasagar", "Jorhat"], [98, "Majuli (ST)", "Majuli", "Jorhat"], [99, "Teok", "Jorhat", "Jorhat"], [100, "Jorhat", "Jorhat", "Jorhat"], [101, "Mariani", "Jorhat", "Jorhat"], [102, "Titabor", "Jorhat", "Jorhat"], [103, "Golaghat", "Golaghat", "Kaziranga"], [104, "Dergaon", "Golaghat", "Kaziranga"], [105, "Bokakhat", "Golaghat", "Kaziranga"], [106, "Khumtai", "Golaghat", "Kaziranga"], [107, "Sarupathar", "Golaghat", "Kaziranga"], [108, "Bokajan (ST)", "Karbi Anglong", "Diphu"], [109, "Howraghat (ST)", "Karbi Anglong", "Diphu"], [110, "Diphu (ST)", "Karbi Anglong", "Diphu"], [111, "Rongkhang (ST)", "West Karbi Anglong", "Diphu"], [112, "Amri (ST)", "West Karbi Anglong", "Diphu"], [113, "Haflong (ST)", "Dima Hasao", "Diphu"], [114, "Lakhipur", "Cachar", "Silchar"], [115, "Udharbond", "Cachar", "Silchar"], [116, "Katigorah", "Cachar", "Silchar"], [117, "Borkhola", "Cachar", "Silchar"], [118, "Silchar", "Cachar", "Silchar"], [119, "Sonai", "Cachar", "Silchar"], [120, "Dholai (SC)", "Cachar", "Silchar"], [121, "Hailakandi", "Hailakandi", "Karimganj"], [122, "Algapur–Katlicherra", "Hailakandi", "Karimganj"], [123, "Karimganj North", "Karimganj", "Karimganj"], [124, "Karimganj South", "Karimganj", "Karimganj"], [125, "Patharkandi", "Karimganj", "Karimganj"], [126, "Ram Krishna Nagar (SC)", "Karimganj", "Karimganj"]];
     const ASSAM_COUNCILS = ["BTC (Bodoland Territorial Council — Sixth Schedule)", "KAAC (Karbi Anglong Autonomous Council — Sixth Schedule)", "DHAC (Dima Hasao Autonomous Council — Sixth Schedule)", "Mising Autonomous Council", "Rabha Hasong Autonomous Council", "Tiwa Autonomous Council", "Deori Autonomous Council", "Thengal Kachari Autonomous Council", "Sonowal Kachari Autonomous Council"];
+    const COUNCIL_SEATS = {"BTC": ["1 - Parbatjhora (ST)", "2 - Guma", "3 - Srirampur", "4 - Jamduar (ST)", "5 - Soraibil (ST)", "6 - Kachugaon (ST)", "7 - Fakiragram", "8 - Dotma (ST)", "9 - Banargaon (ST)", "10 - Debargaon (ST)", "11 - Baokhungri (ST)", "12 - Salakati (ST)", "13 - Chirang (ST)", "14 - Chirang Duars (ST)", "15 - Kajalgaon (ST)", "16 - Nichima (ST)", "17 - Sobhaijhar (ST)", "18 - Manas Serfang (ST)", "19 - Thuribari", "20 - Mathanguri", "21 - Salbari (ST)", "22 - Koklabari (ST)", "23 - Dihira", "24 - Mushalpur (ST)", "25 - Baganpara (ST)", "26 - Darrangajuli (ST)", "27 - Nagrijuli", "28 - Goibari (ST)", "29 - Suklai Serfang (ST)", "30 - Goreswar (ST)", "31 - Khwirwbari (ST)", "32 - Bhergaon (ST)", "33 - Nonwi Serfang", "34 - Khaling Duar (ST)", "35 - Mwdwibari", "36 - Horisinga (ST)", "37 - Dwhwnsri (ST)", "38 - Bhairabkunda (ST)", "39 - Pasnwi Serfang (ST)", "40 - Rowta (ST)"], "KAAC": ["1 - Duaramla", "2 - Amri", "3 - Chinthong", "4 - Socheng", "5 - Rongkhang", "6 - Bithung Rengthama", "7 - Kopili", "8 - Hamren", "9 - Amreng", "10 - Howraghat", "11 - Langfer", "12 - Phuloni", "13 - Langhin", "14 - Karkanthi", "15 - Mahamaya", "16 - Namati", "17 - Socheng Dhenta", "18 - Lumbajong", "19 - Dhansiri", "20 - Singhason", "21 - Borjan", "22 - Sarupathar", "23 - Bokajan", "24 - Deopani", "25 - Nilip", "26 - Duar Bagori"], "DHAC": ["1 - Haflong", "2 - Jatinga", "3 - Borail", "4 - Mahur", "5 - Jinam", "6 - Hangrum", "7 - Laisong", "8 - Dautohaja", "9 - Maibang East", "10 - Maibang West", "11 - Kalachand", "12 - Wajao", "13 - Hajadisa", "14 - Langting", "15 - Hatikhali", "16 - Diyungbra", "17 - Garampani", "18 - Kharthong", "19 - Dehangi", "20 - Gunjung", "21 - Hadingma", "22 - Dihamlao", "23 - Harangajao", "24 - Hamri", "25 - Lower Kharthong", "26 - Dolong", "27 - Diger", "28 - Semkhor"], "Mising Autonomous Council": ["1 - Lali", "2 - Murkongselek", "3 - Gali Bijoypur", "4 - Debing Detak", "5 - Owang Jonai", "6 - Sanjari Nwgwr", "7 - Simen Somkong", "8 - Silasuti", "9 - Muktiar", "10 - Akajan", "11 - Ujani Sisi Tongani", "12 - Namoni Sisi Tongani", "13 - Sisimukh", "14 - Jiadhal", "15 - Gogamukh", "16 - Nalbari", "17 - Mingmang", "18 - Bhimpora Boginodi", "19 - Ghunasuti Pub Telahi", "20 - Obonori", "21 - Pub Dhakuakhana", "22 - Kherkota Danghora", "23 - Luhit Pashim", "24 - Ranganadi", "25 - Dikrong", "26 - Jiabhoroli", "27 - Lohitmukh", "28 - Dhansiri Disoi", "29 - Gelabil", "30 - Sangga Majuli", "31 - Phuloni Jokaibowa", "32 - Ra:dang Rikkong Majuli", "33 - Jorhat", "34 - Dikhow-Disang", "35 - Dihing Sessa", "36 - Sadiya"], "Sonowal Kachari Autonomous Council": ["1 - Sadiya", "2 - Saikhowa", "3 - Dangori", "4 - Dirak-Sumoni", "5 - Tinsukia", "6 - Burhi Dehing", "7 - Rongchangi", "8 - Tengakhat", "9 - Kheremia", "10 - Komargaon", "11 - Naharkatia", "12 - Khatuwa", "13 - Lepetkata", "14 - Mancotta", "15 - Kutuha", "16 - Khowang", "17 - Bamunbari", "18 - Tinthengia", "19 - Chaharikata", "20 - Bamrajabari", "21 - Borholla", "22 - Bojalkata", "23 - Golaghat", "24 - Doyang", "25 - Bihpuria", "26 - Telahi-Kekuri", "27 - Boginadi", "28 - Gugamukh", "29 - Batgharia", "30 - Dhemaji", "31 - Silapathar", "32 - Jonai"], "Rabha Hasong Autonomous Council": ["1 - Goalpara Core Area", "2 - Dudhnoi", "3 - Krishnai", "4 - Rongjuli", "5 - Matia", "6 - Lakhipur", "7 - Balijana", "8 - Boko", "9 - Chaygaon", "10 - Hahim", "11 - Rani", "12 - Bamunigaon"], "Tiwa Autonomous Council": ["1 - Morigaon", "2 - Jagiroad", "3 - Mayong", "4 - Bhuragaon", "5 - Laharighat", "6 - Nagaon", "7 - Raha", "8 - Kampur", "9 - Hojai", "10 - Sonapur", "11 - Dimoria"], "Deori Autonomous Council": ["1 - Narayanpur", "2 - Bihpuria", "3 - Lakhimpur", "4 - Dhemaji", "5 - Sisiborgaon", "6 - Sadiya", "7 - Dibrugarh", "8 - Majuli", "9 - Jorhat", "10 - Sivasagar"], "Thengal Kachari Autonomous Council": ["1 - Titabor", "2 - Jorhat", "3 - Teok", "4 - Golaghat", "5 - Dergaon", "6 - Sarupathar", "7 - Nagaon", "8 - Lakhimpur", "9 - Karbi Anglong"]};
+    const DISTRICT_ULBS = {"Bajali": ["Pathsala MB", "Patacharkuchi MB"], "Baksa": ["Goreswar MB"], "Barpeta": ["Barpeta MB", "Howly MB", "Sarthebari MB", "Barpeta Road MB", "Sorbhog MB"], "Biswanath": ["Gohpur MB", "Biswanath Chariali MB", "Sootea MB"], "Bongaigaon": ["Bongaigaon MB", "Abhayapuri MB"], "Cachar": ["Silchar Municipal Corporation", "Lakhipur MB (Cachar)", "Sonai MB", "Udharbond MB"], "Charaideo": ["Sonari MB", "Moran MB"], "Chirang": ["Bijni MB", "Basugaon MB", "Kajalgaon MB"], "Darrang": ["Mangaldoi MB", "Kharupetia MB", "Sipajhar MB"], "Dhemaji": ["Dhemaji MB", "Silapathar MB"], "Dhubri": ["Dhubri MB", "Gauripur MB", "Bilasipara MB", "Chapar MB", "Sapatgram MB", "Golakganj MB"], "Dibrugarh": ["Dibrugarh Municipal Corporation", "Naharkatia MB", "Chabua MB", "Namrup MB"], "Dima Hasao": ["Haflong MB", "Mahur MB", "Maibang MB", "Umrangshu MB"], "Goalpara": ["Goalpara MB", "Lakhipur MB (Goalpara)"], "Golaghat": ["Golaghat MB", "Dergaon MB", "Bokakhat MB", "Sarupathar MB", "Barpathar MB"], "Hailakandi": ["Hailakandi MB", "Lala MB"], "Hojai": ["Lanka MB", "Hojai MB", "Doboka MB", "Lumding MB"], "Jorhat": ["Jorhat MB", "Mariani MB", "Titabor MB", "Teok MB"], "Kamrup": ["Palasbari MB", "North Guwahati MB", "Rangia MB", "Mirza-Bijoynagar MB"], "Kamrup Metro": ["Guwahati Municipal Corporation (GMC)"], "Karbi Anglong": ["Diphu MB", "Dokmoka MB", "Howraghat MB", "Bokajan MB", "Bokolia MB", "Langhin MB"], "Karimganj": ["Karimganj MB", "Badarpur MB", "Ramkrishna Nagar MB"], "Kokrajhar": ["Kokrajhar MB", "Gossaigaon MB", "Fakiragram MB"], "Lakhimpur": ["North Lakhimpur MB", "Bihpuria MB", "Dhakuakhana MB", "Narayanpur MB", "Laluk MB", "Ghilamara MB"], "Majuli": ["Majuli MB"], "Morigaon": ["Morigaon MB"], "Nagaon": ["Nagaon MB", "Kampur MB", "Raha MB", "Dhing MB"], "Nalbari": ["Nalbari MB", "Tihu MB"], "Sivasagar": ["Sibsagar MB", "Nazira MB", "Amguri MB", "Simaluguri MB", "Demow MB"], "Sonitpur": ["Tezpur MB", "Dhekiajuli MB", "Rangapara MB", "Jamugurihat MB"], "South Salmara-Mankachar": ["Hatsingimari / Mankachar ULB"], "Tamulpur": ["Tamulpur ULB"], "Tinsukia": ["Tinsukia MB", "Doom Dooma MB", "Makum MB", "Digboi MB", "Margherita MB", "Chapakhowa MB"], "Udalguri": ["Udalguri MB", "Tangla MB"], "West Karbi Anglong": ["Hamren MB", "Donkamokam MB", "Baithalangso MB"]};
+    function getDistName(d) { return (d && typeof d === "object") ? (d.name || "") : String(d || ""); }
     let selCandElec = "", selCandDist = "", selCandLac = "";
     function initCandDropdowns() {
       const pcOpts = '<option value="">Select Lok Sabha (PC)</option>' + ASSAM_PCS.map(p => `<option value="${p[0]} - ${esc(p[1])}">${p[0]} - ${esc(p[1])}</option>`).join("");
@@ -1760,18 +1769,58 @@
       const cnOpts = '<option value="">Select Autonomous Council</option>' + ASSAM_COUNCILS.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
       const lgCn = document.getElementById("lg_candCouncil");
       if (lgCn) lgCn.innerHTML = cnOpts;
+      const lgCnSeat = document.getElementById("lg_candCouncilSeat");
+      if (lgCnSeat) lgCnSeat.innerHTML = '<option value="">Select Autonomous Council first</option>';
       const lgDist = document.getElementById("lg_candDist");
       if (lgDist && typeof DISTRICTS !== "undefined") {
-        lgDist.innerHTML = '<option value="">All Districts (Show all 126)</option>' + DISTRICTS.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+        const placeholder = (selCandElec === "Panchayat (3-Tier)" || selCandElec === "Municipal / ULB")
+          ? '<option value="">Select District</option>'
+          : '<option value="">Select District (to view LACs)</option>';
+        lgDist.innerHTML = placeholder + DISTRICTS.map(d => {
+          const nm = getDistName(d);
+          return `<option value="${esc(nm)}">${esc(nm)}</option>`;
+        }).join("");
       }
-      populateAcSelect("lg_candAc", "");
+      const acEl = document.getElementById("lg_candAc");
+      if (acEl) {
+        if (selCandElec === "Vidhan Sabha (MLA)" || selCandElec === "By-Election") {
+          acEl.innerHTML = '<option value="">Select District first</option>';
+        } else {
+          populateAcSelect("lg_candAc", "");
+        }
+      }
       onAdminCandElecChange();
     }
     function populateAcSelect(selId, distFilter) {
       const el = document.getElementById(selId);
       if (!el) return;
-      const list = distFilter ? ASSAM_ACS.filter(a => a[2].toLowerCase() === distFilter.toLowerCase()) : ASSAM_ACS;
-      el.innerHTML = '<option value="">Select Assembly Constituency (LAC)</option>' + list.map(a => `<option value="${a[0]} - ${esc(a[1])}" data-dist="${esc(a[2])}">${a[0]} - ${esc(a[1])} (${esc(a[2])})</option>`).join("");
+      if (!distFilter) {
+        el.innerHTML = '<option value="">Select District first</option>';
+        return;
+      }
+      const list = ASSAM_ACS.filter(a => a[2].toLowerCase() === distFilter.toLowerCase());
+      el.innerHTML = '<option value="">Select Assembly Constituency (LAC)</option>' + list.map(a => `<option value="${a[0]} - ${esc(a[1])}" data-dist="${esc(a[2])}">${a[0]} - ${esc(a[1])}</option>`).join("");
+    }
+    function onCandCouncilChange() {
+      const cn = (document.getElementById("lg_candCouncil")?.value || "");
+      const seatEl = document.getElementById("lg_candCouncilSeat");
+      if (!seatEl) return;
+      const key = cn.split(" (")[0];
+      const seats = COUNCIL_SEATS[key] || COUNCIL_SEATS[cn] || [];
+      if (!cn) { seatEl.innerHTML = '<option value="">Select Autonomous Council first</option>'; return; }
+      if (seats.length) {
+        seatEl.innerHTML = '<option value="">Select Council Constituency (No. & Name)</option>' + seats.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+      } else {
+        seatEl.innerHTML = '<option value="General Constituency">General Constituency</option>';
+      }
+    }
+    function fillUlbs(distId, ulbId) {
+      const dist = document.getElementById(distId)?.value || "";
+      const el = document.getElementById(ulbId);
+      if (!el) return;
+      if (!dist) { el.innerHTML = '<option value="">Select District first</option>'; return; }
+      const list = DISTRICT_ULBS[dist] || [dist + " Municipal Board"];
+      el.innerHTML = '<option value="">Select Municipal Corporation / Board</option>' + list.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join("");
     }
     function resetCandidateSteps() {
       selCandElec = ""; selCandDist = ""; selCandLac = "";
@@ -1790,32 +1839,32 @@
       document.getElementById("candStep2").style.display = "block";
       document.getElementById("candStep2Title").textContent = "Step 2: " + elecType;
       initCandDropdowns();
-      ["lg_candByTypeWrap","lg_candPcWrap","lg_candDistWrap","lg_candAcWrap","lg_candCouncilWrap","lg_candPanLevelWrap","lg_candBlockWrap","lg_candMunTypeWrap","lg_candSeatTextWrap"].forEach(id => {
-        document.getElementById(id).style.display = "none";
+      ["lg_candByTypeWrap","lg_candPcWrap","lg_candDistWrap","lg_candAcWrap","lg_candCouncilWrap","lg_candCouncilSeatWrap","lg_candPanLevelWrap","lg_candBlockWrap","lg_candMunTypeWrap","lg_candUlbWrap","lg_candSeatTextWrap"].forEach(id => {
+        const el = document.getElementById(id); if (el) el.style.display = "none";
       });
       if (elecType === "Lok Sabha (MP)") {
         document.getElementById("lg_candPcWrap").style.display = "block";
       } else if (elecType === "Vidhan Sabha (MLA)") {
         document.getElementById("lg_candDistWrap").style.display = "block";
-        document.getElementById("lg_candDistLabel").textContent = "Filter by District (Optional)";
+        document.getElementById("lg_candDistLabel").innerHTML = 'District (Assam) <span class="req">*</span>';
         document.getElementById("lg_candAcWrap").style.display = "block";
       } else if (elecType === "Autonomous Council") {
         document.getElementById("lg_candCouncilWrap").style.display = "block";
-        document.getElementById("lg_candSeatTextWrap").style.display = "block";
-        document.getElementById("lg_candSeatTextLabel").textContent = "Council Constituency No. & Name (Optional)";
+        document.getElementById("lg_candCouncilSeatWrap").style.display = "block";
       } else if (elecType === "Panchayat (3-Tier)") {
         document.getElementById("lg_candPanLevelWrap").style.display = "block";
         document.getElementById("lg_candDistWrap").style.display = "block";
-        document.getElementById("lg_candDistLabel").textContent = "District (Assam) *";
+        document.getElementById("lg_candDistLabel").innerHTML = 'District (Assam) <span class="req">*</span>';
         document.getElementById("lg_candBlockWrap").style.display = "block";
         document.getElementById("lg_candSeatTextWrap").style.display = "block";
-        document.getElementById("lg_candSeatTextLabel").textContent = "Panchayat / ZP / Ward Name & No. (Optional)";
+        document.getElementById("lg_candSeatTextLabel").innerHTML = 'Panchayat / ZP / Ward Name &amp; No. <span class="req">*</span>';
       } else if (elecType === "Municipal / ULB") {
         document.getElementById("lg_candMunTypeWrap").style.display = "block";
         document.getElementById("lg_candDistWrap").style.display = "block";
-        document.getElementById("lg_candDistLabel").textContent = "District (Assam) *";
+        document.getElementById("lg_candDistLabel").innerHTML = 'District (Assam) <span class="req">*</span>';
+        document.getElementById("lg_candUlbWrap").style.display = "block";
         document.getElementById("lg_candSeatTextWrap").style.display = "block";
-        document.getElementById("lg_candSeatTextLabel").textContent = "City / Town & Ward No. (Optional)";
+        document.getElementById("lg_candSeatTextLabel").innerHTML = 'Ward No. <span class="req">*</span>';
       } else if (elecType === "By-Election") {
         document.getElementById("lg_candByTypeWrap").style.display = "block";
         updateCandByType();
@@ -1826,7 +1875,8 @@
       document.getElementById("lg_candPcWrap").style.display = t === "Lok Sabha (MP)" ? "block" : "none";
       document.getElementById("lg_candDistWrap").style.display = t === "Vidhan Sabha (MLA)" ? "block" : "none";
       document.getElementById("lg_candAcWrap").style.display = t === "Vidhan Sabha (MLA)" ? "block" : "none";
-      document.getElementById("lg_candDistLabel").textContent = "Filter by District (Optional)";
+      document.getElementById("lg_candDistLabel").innerHTML = 'District (Assam) <span class="req">*</span>';
+      if (t === "Vidhan Sabha (MLA)") onCandDistChange();
     }
     function onCandDistChange() {
       const d = document.getElementById("lg_candDist").value;
@@ -1836,6 +1886,9 @@
       if (selCandElec === "Panchayat (3-Tier)" && typeof fillBlocks === "function") {
         fillBlocks("lg_candDist", "lg_candBlock");
       }
+      if (selCandElec === "Municipal / ULB") {
+        fillUlbs("lg_candDist", "lg_candUlb");
+      }
     }
     function confirmCandSelection() {
       if (!selCandElec) { showToast("Please select an Election Type.", true); return; }
@@ -1843,27 +1896,32 @@
       let dist = "", lac = "";
       if (selCandElec === "Lok Sabha (MP)" || (selCandElec === "By-Election" && document.getElementById("lg_candByType").value === "Lok Sabha (MP)")) {
         lac = document.getElementById("lg_candPc").value;
-        if (!lac) { showToast("Please select a Lok Sabha Constituency.", true); return; }
+        if (!lac) { showToast("Please select a Lok Sabha Constituency (PC No. & Name).", true); return; }
       } else if (selCandElec === "Vidhan Sabha (MLA)" || (selCandElec === "By-Election" && document.getElementById("lg_candByType").value === "Vidhan Sabha (MLA)")) {
-        const acEl = document.getElementById("lg_candAc");
-        lac = acEl.value;
-        if (!lac) { showToast("Please select an Assembly Constituency (LAC).", true); return; }
-        dist = acEl.options[acEl.selectedIndex]?.dataset?.dist || document.getElementById("lg_candDist").value || "";
+        dist = document.getElementById("lg_candDist").value;
+        if (!dist) { showToast("Please select a District first.", true); return; }
+        lac = document.getElementById("lg_candAc").value;
+        if (!lac) { showToast("Please select an Assembly Constituency (LAC No. & Name).", true); return; }
       } else if (selCandElec === "Autonomous Council") {
         const cn = document.getElementById("lg_candCouncil").value;
+        const cSeat = document.getElementById("lg_candCouncilSeat").value;
         if (!cn) { showToast("Please select an Autonomous Council.", true); return; }
-        lac = seatTxt ? (cn.split(" (")[0] + " • " + seatTxt) : cn.split(" (")[0];
+        if (!cSeat) { showToast("Please select a Council Constituency (No. & Name).", true); return; }
+        lac = cn.split(" (")[0] + " • " + cSeat;
       } else if (selCandElec === "Panchayat (3-Tier)") {
         dist = document.getElementById("lg_candDist").value;
         const blk = document.getElementById("lg_candBlock").value;
         if (!dist || !blk) { showToast("Please select District and Block.", true); return; }
+        if (!seatTxt) { showToast("Please enter Panchayat / ZP / Ward Name & No.", true); return; }
         const lvl = document.getElementById("lg_candPanLevel").value;
-        lac = lvl + " • " + blk + (seatTxt ? " • " + seatTxt : "");
+        lac = lvl + " • " + blk + " • " + seatTxt;
       } else if (selCandElec === "Municipal / ULB") {
         dist = document.getElementById("lg_candDist").value;
+        const ulb = document.getElementById("lg_candUlb").value;
         if (!dist) { showToast("Please select a District.", true); return; }
-        const mType = document.getElementById("lg_candMunType").value;
-        lac = mType + (seatTxt ? " • " + seatTxt : "");
+        if (!ulb) { showToast("Please select a Municipality / Town Body.", true); return; }
+        if (!seatTxt) { showToast("Please enter your Ward No.", true); return; }
+        lac = ulb + " • " + seatTxt;
       }
       selCandDist = dist;
       selCandLac = lac;
