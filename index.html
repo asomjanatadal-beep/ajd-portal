@@ -2226,7 +2226,7 @@
       reader.readAsDataURL(file);
     }
 
-    /* ================= BACKEND API ================= */
+    /* ================= BACKEND API (EXACT MATCH WITH Code.gs) ================= */
     async function apiPost(payload) {
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
@@ -2234,21 +2234,53 @@
         body: JSON.stringify(payload)
       });
       const text = await res.text();
-      try { return JSON.parse(text); } catch (e) { return { success: false, error: "Invalid server response." }; }
+      try { return JSON.parse(text); } catch (e) { return { error: "Invalid server response." }; }
     }
 
     function normApp(a) {
       return {
         refNo: a.refNo || a.referenceNumber || a["Reference Number"] || "-",
         fullName: a.fullName || a["Full Name"] || "-",
+        fatherName: a.fatherName || "-",
+        dob: a.dob || "-",
+        age: a.age || "-",
+        ageGroup: a.ageGroup || "-",
+        gender: a.gender || "-",
+        category: a.category || "-",
+        bloodGroup: a.bloodGroup || "-",
         district: a.district || a.District || "-",
         block: a.block || a.developmentBlock || a["Development Block"] || "-",
+        lac: a.lac || "-",
+        village: a.village || "-",
+        postOffice: a.postOffice || "-",
+        policeStation: a.policeStation || "-",
+        pinCode: a.pinCode || "-",
         mobile: a.mobile || a.Mobile || "-",
-        submittedOn: a.submittedOn || a.timestamp || a.Timestamp || "-",
+        email: a.email || "-",
+        education: a.education || "-",
+        occupation: a.occupation || "-",
+        preferredWing: a.preferredWing || "-",
+        submittedOn: a.timestamp || a.submittedOn || a.Timestamp || "-",
         status: a.status || a.Status || "Pending",
+        remarks: a.remarks || "",
         pdfFileId: a.pdfFileId || a["PDF File ID"] || "",
+        photoFileId: a.photoFileId || "",
+        signatureFileId: a.signatureFileId || "",
         raw: a
       };
+    }
+
+    function formatShortDate(val) {
+      if (!val) return "-";
+      const d = new Date(val);
+      if (isNaN(d)) return String(val).slice(0, 16);
+      return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     /* ================= PUBLIC GRIEVANCE SUBMIT ================= */
@@ -2269,13 +2301,14 @@
           category: document.getElementById("pg_category").value,
           details: document.getElementById("pg_details").value.trim(),
           videoLink: document.getElementById("pg_videoLink").value.trim(),
-          photo: gPhotoData ? { base64: gPhotoData.base64, mimeType: gPhotoData.mimeType, name: gPhotoData.name } : null,
-          video: gVideoData ? { base64: gVideoData.base64, mimeType: gVideoData.mimeType, name: gVideoData.name } : null
+          photoBase64: gPhotoData ? gPhotoData.base64 : "",
+          videoBase64: gVideoData ? gVideoData.base64 : "",
+          videoMimeType: gVideoData ? gVideoData.mimeType : ""
         };
         const res = await apiPost(payload);
-        if (res.success) {
-          showToast("Grievance submitted! ID: " + (res.grievanceId || "Recorded"));
-          status.textContent = "✓ Submitted successfully. Reference: " + (res.grievanceId || "Recorded");
+        if (!res.error && res.grievanceId) {
+          showToast("Grievance submitted! ID: " + res.grievanceId);
+          status.textContent = "✓ Submitted successfully. Reference ID: " + res.grievanceId;
           e.target.reset();
           gPhotoData = null; gVideoData = null;
           document.getElementById("pg_photoPreviewBox").style.display = "none";
@@ -2295,21 +2328,22 @@
     /* ================= PUBLIC EVENTS ================= */
     async function loadPublicEvents() {
       try {
-        const res = await apiPost({ action: "getPublicEvents" });
+        const res = await apiPost({ action: "getEvents" });
         const events = res.events || [];
         if (!events.length) return;
         const grid = document.getElementById("publicEventsGrid");
         grid.innerHTML = events.slice(0, 6).map(ev => {
-          const dt = (ev.date || ev["Event Date"] || "").slice(0, 10);
-          const day = dt ? dt.split("-")[2] || "EV" : "EV";
-          const mon = dt ? dt.split("-")[1] || "" : "";
+          const dt = String(ev.eventDate || ev.date || "").slice(0, 10);
+          const dObj = dt ? new Date(dt) : null;
+          const day = dObj && !isNaN(dObj) ? String(dObj.getDate()).padStart(2, "0") : "EV";
+          const mon = dObj && !isNaN(dObj) ? dObj.toLocaleString("en-IN", { month: "short" }) : (ev.level || "AJD");
           return `
             <div class="card event-card">
-              <div class="event-date-box"><strong>${day}</strong><span>${mon || ev.level || "AJD"}</span></div>
+              <div class="event-date-box"><strong>${esc(day)}</strong><span>${esc(mon)}</span></div>
               <div>
-                <div class="event-meta">${ev.level || "STATE"} • ${ev.district || "ASSAM"}</div>
-                <h4>${ev.title || "AJD Programme"}</h4>
-                <p>${ev.venue ? "📍 " + ev.venue + " — " : ""}${ev.description || ""}</p>
+                <div class="event-meta">${esc(ev.level || "STATE")} • ${esc(ev.district || "ASSAM")}${ev.eventTime ? " • " + esc(ev.eventTime) : ""}</div>
+                <h4>${esc(ev.title || "AJD Programme")}</h4>
+                <p>${ev.venue ? "📍 " + esc(ev.venue) + (ev.description ? " — " : "") : ""}${esc(ev.description || "")}</p>
               </div>
             </div>
           `;
@@ -2321,7 +2355,7 @@
     async function initGoogleAuth() {
       if (!GOOGLE_CLIENT_ID) {
         try {
-          const cfg = await apiPost({ action: "getPublicConfig" });
+          const cfg = await apiPost({ action: "getConfig" });
           if (cfg && cfg.clientId) GOOGLE_CLIENT_ID = cfg.clientId;
         } catch (e) {}
       }
@@ -2335,7 +2369,7 @@
         });
       } else {
         document.getElementById("gSignInBtn").innerHTML =
-          '<p style="font-size:0.82rem;color:#b31e1e;background:#fdf2f2;padding:10px;border-radius:8px;">Set your <code>GOOGLE_CLIENT_ID</code> in <code>index.html</code> (top of &lt;script&gt;) to enable Google Sign-In.</p>';
+          '<p style="font-size:0.82rem;color:#b31e1e;background:#fdf2f2;padding:10px;border-radius:8px;">Google Sign-In library is still loading. Please try again in a second.</p>';
       }
     }
 
@@ -2352,22 +2386,31 @@
     async function handleGoogleCredential(response) {
       idToken = response.credential;
       closeModal("signInModal");
-      const res = await apiPost({ action: "verifyUser", idToken });
-      if (!res.success) {
+      showToast("Signing in...");
+      const res = await apiPost({ action: "getLoginProfile", idToken });
+      if (res.error || !res.email) {
         showToast(res.error || "Sign-in verification failed.", true);
         idToken = null;
         return;
       }
-      currentUser = res.user || res;
-      document.getElementById("wsUserInfo").textContent =
-        `${currentUser.email || ""} • ${currentUser.role || "Member"}${currentUser.district ? " (" + currentUser.district + ")" : ""}`;
+      currentUser = res;
+      const roleText = res.isSuperAdmin
+        ? "Super Admin (Central)"
+        : res.isOfficial && res.official
+          ? `${res.official.role || "Official"} Official${res.official.district ? " • " + res.official.district : ""}`
+          : res.isCandidate && res.candidate
+            ? `Candidate • ${res.candidate.district || ""} ${res.candidate.lac ? "/ " + res.candidate.lac : ""}`
+            : "Member";
 
-      document.getElementById("tabAdmin").style.display = (currentUser.isOfficial || currentUser.isAdmin || currentUser.isSuperAdmin) ? "inline-flex" : "none";
-      document.getElementById("tabCandidate").style.display = (currentUser.isCandidate || currentUser.isSuperAdmin) ? "inline-flex" : "none";
+      document.getElementById("wsUserInfo").textContent = `${res.email} • ${roleText}`;
+      document.getElementById("tabAdmin").style.display = (res.isSuperAdmin || res.isOfficial) ? "inline-flex" : "none";
+      document.getElementById("tabCandidate").style.display = (res.isCandidate || res.isSuperAdmin) ? "inline-flex" : "none";
 
       openPortalWorkspace(pendingTargetTab);
       loadMyApplications();
-      if (currentUser.isOfficial || currentUser.isAdmin || currentUser.isSuperAdmin) loadAllApplications();
+      if (res.isSuperAdmin || res.isOfficial) loadAllApplications();
+      if (res.isCandidate || res.isSuperAdmin) loadCandidateDashboard();
+      showToast("Welcome back!");
     }
 
     function openPortalWorkspace(tab) {
@@ -2393,7 +2436,10 @@
       document.querySelectorAll(".ws-tab").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".ws-pane").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
-      document.getElementById(btn.getAttribute("data-pane")).classList.add("active");
+      const paneId = btn.getAttribute("data-pane");
+      document.getElementById(paneId).classList.add("active");
+      if (paneId === "paneCandidate" && currentUser) loadCandidateDashboard();
+      if (paneId === "paneAdmin" && currentUser) loadAllApplications();
     }
 
     function switchAdminSub(btn) {
@@ -2407,7 +2453,11 @@
     async function loadMyApplications() {
       const tbody = document.getElementById("myAppsBody");
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--slate-500);padding:20px;">Loading...</td></tr>';
-      const res = await apiPost({ action: "getMyApplications", idToken });
+      const res = await apiPost({ action: "getMyDashboard", idToken });
+      if (res.error) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#b31e1e;padding:20px;">${esc(res.error)}</td></tr>`;
+        return;
+      }
       const apps = (res.applications || []).map(normApp);
       if (!apps.length) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--slate-500);padding:24px;">No applications submitted yet. Click <strong>New EOI Application</strong> to register.</td></tr>';
@@ -2415,33 +2465,51 @@
       }
       tbody.innerHTML = apps.map(a => `
         <tr>
-          <td><strong>${a.refNo}</strong></td>
-          <td>${a.fullName}</td>
-          <td>${a.district} / ${a.block}</td>
-          <td>${String(a.submittedOn).slice(0, 16)}</td>
-          <td><span class="badge ${a.status === 'Approved' ? 'badge-approved' : a.status === 'Rejected' ? 'badge-rejected' : 'badge-pending'}">${a.status}</span></td>
-          <td><button type="button" class="btn btn-navy btn-sm" onclick="downloadPdf('${a.refNo}')">Download PDF</button></td>
+          <td><strong>${esc(a.refNo)}</strong></td>
+          <td>${esc(a.fullName)}</td>
+          <td>${esc(a.district)} / ${esc(a.block)}</td>
+          <td>${esc(formatShortDate(a.submittedOn))}</td>
+          <td><span class="badge ${a.status === 'Approved' ? 'badge-approved' : a.status === 'Rejected' ? 'badge-rejected' : 'badge-pending'}">${esc(a.status)}</span></td>
+          <td>${a.pdfFileId
+            ? `<button type="button" class="btn btn-navy btn-sm" onclick="downloadDocument('${esc(a.pdfFileId)}', '${esc(a.refNo)}.pdf')">Download PDF</button>`
+            : '<span style="color:var(--slate-500);font-size:0.78rem;">No PDF</span>'}</td>
         </tr>
       `).join("");
     }
 
-    async function downloadPdf(refNo) {
-      showToast("Preparing PDF for " + refNo + "...");
-      const res = await apiPost({ action: "downloadPdf", idToken, refNo });
-      if (!res.success || !res.base64) {
-        showToast(res.error || "PDF not returned by server.", true);
+    async function downloadDocument(fileId, fallbackName) {
+      if (!fileId) { showToast("File ID missing.", true); return; }
+      showToast("Preparing file...");
+      const res = await apiPost({ action: "getOfficialDocument", idToken, fileId });
+      if (res.error || !res.base64) {
+        showToast(res.error || "File not returned by server.", true);
         return;
       }
       const byteChars = atob(res.base64);
       const byteNums = new Array(byteChars.length);
       for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
-      const blob = new Blob([new Uint8Array(byteNums)], { type: "application/pdf" });
+      const blob = new Blob([new Uint8Array(byteNums)], { type: res.mimeType || "application/pdf" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = res.fileName || (refNo + "_Self_Declaration.pdf");
+      a.download = res.fileName || fallbackName || "document";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    async function openOfficialDoc(fileId) {
+      if (!fileId) { showToast("File ID missing.", true); return; }
+      showToast("Loading media...");
+      const res = await apiPost({ action: "getOfficialDocument", idToken, fileId });
+      if (res.error || !res.base64) {
+        showToast(res.error || "Could not load file.", true);
+        return;
+      }
+      const byteChars = atob(res.base64);
+      const byteNums = new Array(byteChars.length);
+      for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
+      const blob = new Blob([new Uint8Array(byteNums)], { type: res.mimeType || "application/octet-stream" });
+      window.open(URL.createObjectURL(blob), "_blank");
     }
 
     /* ================= SUBMIT EOI ================= */
@@ -2467,6 +2535,7 @@
       try {
         const photo = await compressImage(photoFile, 700, 0.85);
         const signature = await compressImage(sigFile, 700, 0.85);
+        const blockVal = document.getElementById("f_block").value.trim();
         const payload = {
           action: "submitApplication",
           idToken,
@@ -2481,8 +2550,8 @@
           mobile: document.getElementById("f_mobile").value.trim(),
           whatsapp: document.getElementById("f_whatsapp").value.trim() || document.getElementById("f_mobile").value.trim(),
           district: document.getElementById("f_district").value,
-          block: document.getElementById("f_block").value.trim(),
-          developmentBlock: document.getElementById("f_block").value.trim(),
+          block: blockVal,
+          developmentBlock: blockVal,
           lac: document.getElementById("f_lac").value.trim(),
           village: document.getElementById("f_village").value.trim(),
           postOffice: document.getElementById("f_po").value.trim(),
@@ -2493,14 +2562,15 @@
           occupation: document.getElementById("f_occupation").value.trim(),
           preferredWing: document.getElementById("f_wing").value,
           referredBy: document.getElementById("f_referredBy").value.trim(),
+          experience: "",
           motivation: document.getElementById("f_motivation").value.trim(),
-          photo: { base64: photo.base64, mimeType: photo.mimeType, name: photo.name },
-          signature: { base64: signature.base64, mimeType: signature.mimeType, name: signature.name }
+          photoBase64: photo.base64,
+          signatureBase64: signature.base64
         };
         const res = await apiPost(payload);
-        if (res.success) {
-          showToast("EOI Submitted! Ref No: " + (res.refNo || res.referenceNumber || ""));
-          msg.textContent = "✓ Submitted! Ref: " + (res.refNo || res.referenceNumber || "");
+        if (!res.error && res.refNo) {
+          showToast("EOI Submitted! Ref No: " + res.refNo);
+          msg.textContent = "✓ Submitted! Ref: " + res.refNo;
           e.target.reset();
           document.getElementById("ageReadout").style.display = "none";
           loadMyApplications();
@@ -2517,17 +2587,67 @@
       }
     }
 
+    /* ================= CANDIDATE WAR-ROOM ================= */
+    async function loadCandidateDashboard() {
+      const tbody = document.getElementById("candGrievBody");
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:18px;">Loading...</td></tr>';
+      const res = await apiPost({ action: "getCandidateDashboard", idToken });
+      if (res.error) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#b31e1e;padding:18px;">${esc(res.error)}</td></tr>`;
+        return;
+      }
+      const list = res.grievances || [];
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--slate-500);padding:20px;">No local grievances found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(g => {
+        const mediaBtns = [
+          g.photoFileId ? `<button class="btn btn-outline btn-sm" onclick="openOfficialDoc('${esc(g.photoFileId)}')">Photo</button>` : "",
+          g.videoFileId ? `<button class="btn btn-navy btn-sm" onclick="openOfficialDoc('${esc(g.videoFileId)}')">Video</button>` : "",
+          g.videoLink ? `<a class="btn btn-primary btn-sm" href="${esc(g.videoLink)}" target="_blank" rel="noopener">Link</a>` : ""
+        ].filter(Boolean).join(" ") || "—";
+        return `
+          <tr>
+            <td><strong>${esc(g.grievanceId || "-")}</strong></td>
+            <td>—</td>
+            <td>${esc(g.district || "-")} / ${esc(g.lac || "-")}</td>
+            <td>${esc(g.category || "-")}</td>
+            <td style="max-width:220px;">${esc(g.details || "-")}</td>
+            <td style="white-space:nowrap;">${mediaBtns}</td>
+            <td><span class="badge badge-pending">${esc(g.status || "Pending")}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function submitCandidateReport(e) {
+      e.preventDefault();
+      const res = await apiPost({
+        action: "submitCandidateReport",
+        idToken,
+        subject: document.getElementById("cr_subject").value.trim(),
+        reportDetails: document.getElementById("cr_details").value.trim()
+      });
+      if (!res.error && res.success) { showToast("Report submitted!"); e.target.reset(); }
+      else showToast(res.error || "Failed.", true);
+    }
+
     /* ================= ADMIN / OFFICIAL ACTIONS ================= */
     async function loadAllApplications() {
       const tbody = document.getElementById("adminAppsBody");
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--slate-500);padding:20px;">Loading...</td></tr>';
       const res = await apiPost({
-        action: "getAllApplications",
+        action: "getOfficialApplications",
         idToken,
         status: document.getElementById("adm_status").value,
         district: document.getElementById("adm_district").value,
         search: document.getElementById("adm_search").value.trim()
       });
+      if (res.error) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#b31e1e;padding:20px;">${esc(res.error)}</td></tr>`;
+        return;
+      }
       const apps = (res.applications || []).map(normApp);
       if (!apps.length) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--slate-500);padding:20px;">No applications found.</td></tr>';
@@ -2535,12 +2655,12 @@
       }
       tbody.innerHTML = apps.map(a => `
         <tr>
-          <td><strong>${a.refNo}</strong></td>
-          <td>${a.fullName}</td>
-          <td>${a.district} / ${a.block}</td>
-          <td>${a.mobile}</td>
-          <td><span class="badge ${a.status === 'Approved' ? 'badge-approved' : a.status === 'Rejected' ? 'badge-rejected' : 'badge-pending'}">${a.status}</span></td>
-          <td><button type="button" class="btn btn-navy btn-sm" onclick="openReviewModal('${a.refNo}')">Review</button></td>
+          <td><strong>${esc(a.refNo)}</strong></td>
+          <td>${esc(a.fullName)}</td>
+          <td>${esc(a.district)} / ${esc(a.block)}</td>
+          <td>${esc(a.mobile)}</td>
+          <td><span class="badge ${a.status === 'Approved' ? 'badge-approved' : a.status === 'Rejected' ? 'badge-rejected' : 'badge-pending'}">${esc(a.status)}</span></td>
+          <td><button type="button" class="btn btn-navy btn-sm" onclick="openReviewModal('${esc(a.refNo)}')">Review</button></td>
         </tr>
       `).join("");
     }
@@ -2549,30 +2669,43 @@
       openModal("reviewModal");
       document.getElementById("reviewModalTitle").textContent = "Review: " + refNo;
       document.getElementById("reviewModalBody").innerHTML = "Loading details...";
-      const res = await apiPost({ action: "getApplicationDetails", idToken, refNo });
-      if (!res.success) {
-        document.getElementById("reviewModalBody").innerHTML = `<p style="color:#b31e1e;">${res.error || "Could not load details."}</p>`;
+      const res = await apiPost({ action: "getOfficialApplicationDetail", idToken, refNo });
+      if (res.error || !res.application) {
+        document.getElementById("reviewModalBody").innerHTML = `<p style="color:#b31e1e;">${esc(res.error || "Application not found.")}</p>`;
         return;
       }
-      const a = normApp(res.application || res);
+      const a = normApp(res.application);
       document.getElementById("reviewModalBody").innerHTML = `
-        <p style="margin-bottom:8px;"><strong>Name:</strong> ${a.fullName}</p>
-        <p style="margin-bottom:8px;"><strong>District / Block:</strong> ${a.district} / ${a.block}</p>
-        <p style="margin-bottom:8px;"><strong>Mobile:</strong> ${a.mobile}</p>
-        <p style="margin-bottom:14px;"><strong>Current Status:</strong> ${a.status}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.86rem;margin-bottom:14px;">
+          <div><strong>Name:</strong> ${esc(a.fullName)}</div>
+          <div><strong>Father:</strong> ${esc(a.fatherName)}</div>
+          <div><strong>DOB / Age:</strong> ${esc(a.dob)} (${esc(a.age)} yrs)</div>
+          <div><strong>Gender:</strong> ${esc(a.gender)}</div>
+          <div><strong>District / Block:</strong> ${esc(a.district)} / ${esc(a.block)}</div>
+          <div><strong>LAC / Village:</strong> ${esc(a.lac)} / ${esc(a.village)}</div>
+          <div><strong>Mobile:</strong> ${esc(a.mobile)}</div>
+          <div><strong>Email:</strong> ${esc(a.email)}</div>
+          <div><strong>Wing:</strong> ${esc(a.preferredWing)}</div>
+          <div><strong>Status:</strong> ${esc(a.status)}</div>
+        </div>
         <div class="form-group">
           <label class="form-label">Update Status</label>
           <select class="form-control" id="rev_status">
-            <option>Pending</option><option>Approved</option><option>Rejected</option><option>On Hold</option>
+            <option ${a.status === 'Pending' ? 'selected' : ''}>Pending</option>
+            <option ${a.status === 'Approved' ? 'selected' : ''}>Approved</option>
+            <option ${a.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+            <option ${a.status === 'On Hold' ? 'selected' : ''}>On Hold</option>
           </select>
         </div>
         <div class="form-group">
           <label class="form-label">Remarks</label>
-          <textarea class="form-control" id="rev_remarks" placeholder="Official remarks..."></textarea>
+          <textarea class="form-control" id="rev_remarks" placeholder="Official remarks...">${esc(a.remarks)}</textarea>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="saveReview('${a.refNo}')">Save Decision</button>
-          <button type="button" class="btn btn-navy btn-sm" onclick="downloadPdf('${a.refNo}')">Download PDF</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveReview('${esc(a.refNo)}')">Save Decision</button>
+          ${a.pdfFileId ? `<button type="button" class="btn btn-navy btn-sm" onclick="downloadDocument('${esc(a.pdfFileId)}', '${esc(a.refNo)}.pdf')">Download PDF</button>` : ""}
+          ${a.photoFileId ? `<button type="button" class="btn btn-outline btn-sm" onclick="openOfficialDoc('${esc(a.photoFileId)}')">View Photo</button>` : ""}
+          ${a.signatureFileId ? `<button type="button" class="btn btn-outline btn-sm" onclick="openOfficialDoc('${esc(a.signatureFileId)}')">View Sign</button>` : ""}
         </div>
       `;
     }
@@ -2585,7 +2718,7 @@
         status: document.getElementById("rev_status").value,
         remarks: document.getElementById("rev_remarks").value.trim()
       });
-      if (res.success) {
+      if (!res.error && res.success) {
         showToast("Status updated for " + refNo);
         closeModal("reviewModal");
         loadAllApplications();
@@ -2595,49 +2728,49 @@
     }
 
     async function loadGrievances(tbodyId) {
+      if (tbodyId === "candGrievBody") { return loadCandidateDashboard(); }
       const tbody = document.getElementById(tbodyId);
       tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:18px;">Loading grievances...</td></tr>';
       const res = await apiPost({ action: "getGrievances", idToken });
+      if (res.error) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#b31e1e;padding:20px;">${esc(res.error)}</td></tr>`;
+        return;
+      }
       const list = res.grievances || [];
       if (!list.length) {
         tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--slate-500);padding:20px;">No grievances found.</td></tr>';
         return;
       }
       tbody.innerHTML = list.map(g => {
-        const photoId = g.photoFileId || g["Photo File ID"] || "";
-        const videoId = g.videoFileId || g["Video File ID"] || "";
-        const videoLink = g.videoLink || g["Video Link"] || "";
         const mediaBtns = [
-          photoId ? `<button class="btn btn-outline btn-sm" onclick="openOfficialDoc('${photoId}')">Photo</button>` : "",
-          videoId ? `<button class="btn btn-navy btn-sm" onclick="openOfficialDoc('${videoId}')">Video</button>` : "",
-          videoLink ? `<a class="btn btn-primary btn-sm" href="${videoLink}" target="_blank" rel="noopener">Link</a>` : ""
+          g.photoFileId ? `<button class="btn btn-outline btn-sm" onclick="openOfficialDoc('${esc(g.photoFileId)}')">Photo</button>` : "",
+          g.videoFileId ? `<button class="btn btn-navy btn-sm" onclick="openOfficialDoc('${esc(g.videoFileId)}')">Video</button>` : "",
+          g.videoLink ? `<a class="btn btn-primary btn-sm" href="${esc(g.videoLink)}" target="_blank" rel="noopener">Link</a>` : ""
         ].filter(Boolean).join(" ") || "—";
         return `
           <tr>
-            <td><strong>${g.grievanceId || g["Grievance ID"] || "-"}</strong></td>
-            <td>${g.name || "-"}<br><small>${g.mobile || ""}</small></td>
-            <td>${g.district || "-"} / ${g.lac || "-"}</td>
-            <td>${g.category || "-"}</td>
-            <td style="max-width:220px;">${g.details || "-"}</td>
+            <td><strong>${esc(g.grievanceId || "-")}</strong></td>
+            <td>${esc(g.name || "-")}<br><small>${esc(g.mobile || "")}</small></td>
+            <td>${esc(g.district || "-")} / ${esc(g.lac || "-")}</td>
+            <td>${esc(g.category || "-")}</td>
+            <td style="max-width:220px;">${esc(g.details || "-")}</td>
             <td style="white-space:nowrap;">${mediaBtns}</td>
-            <td><span class="badge badge-pending">${g.status || "Pending"}</span></td>
+            <td>
+              <select class="form-control" style="min-width:110px;padding:4px 8px;font-size:0.78rem;" onchange="updateGrievanceStatus('${esc(g.grievanceId)}', this.value)">
+                <option ${g.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option ${g.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                <option ${g.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+              </select>
+            </td>
           </tr>
         `;
       }).join("");
     }
 
-    async function openOfficialDoc(fileId) {
-      showToast("Loading media...");
-      const res = await apiPost({ action: "getOfficialDocument", idToken, fileId });
-      if (!res.success || !res.base64) {
-        showToast(res.error || "Could not load file.", true);
-        return;
-      }
-      const byteChars = atob(res.base64);
-      const byteNums = new Array(byteChars.length);
-      for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
-      const blob = new Blob([new Uint8Array(byteNums)], { type: res.mimeType || "application/octet-stream" });
-      window.open(URL.createObjectURL(blob), "_blank");
+    async function updateGrievanceStatus(grievanceId, status) {
+      const res = await apiPost({ action: "updateGrievanceStatus", idToken, grievanceId, status, remarks: "" });
+      if (!res.error && res.success) showToast("Grievance updated to " + status);
+      else showToast(res.error || "Update failed.", true);
     }
 
     async function submitEvent(e) {
@@ -2648,25 +2781,14 @@
         title: document.getElementById("ev_title").value.trim(),
         level: document.getElementById("ev_level").value,
         district: document.getElementById("ev_district").value,
+        block: "",
         eventDate: document.getElementById("ev_date").value,
         eventTime: document.getElementById("ev_time").value.trim(),
         venue: document.getElementById("ev_venue").value.trim(),
         description: document.getElementById("ev_desc").value.trim()
       });
-      if (res.success) { showToast("Event published!"); e.target.reset(); loadPublicEvents(); }
+      if (!res.error && res.eventId) { showToast("Event published!"); e.target.reset(); loadPublicEvents(); }
       else showToast(res.error || "Failed to publish event.", true);
-    }
-
-    async function submitCandidateReport(e) {
-      e.preventDefault();
-      const res = await apiPost({
-        action: "submitCandidateReport",
-        idToken,
-        subject: document.getElementById("cr_subject").value.trim(),
-        details: document.getElementById("cr_details").value.trim()
-      });
-      if (res.success) { showToast("Report submitted!"); e.target.reset(); }
-      else showToast(res.error || "Failed.", true);
     }
 
     async function loadCandidateReports() {
@@ -2674,14 +2796,20 @@
       const res = await apiPost({ action: "getCandidateReports", idToken });
       const rows = res.reports || [];
       tbody.innerHTML = rows.length ? rows.map(r => `
-        <tr><td>${String(r.timestamp || "").slice(0, 10)}</td><td>${r.candidateName || r.email || "-"}</td><td>${r.district || "-"} / ${r.lac || "-"}</td><td><strong>${r.subject || "-"}</strong></td><td>${r.details || "-"}</td></tr>
+        <tr>
+          <td>${esc(formatShortDate(r.timestamp))}</td>
+          <td>${esc(r.candidateName || r.candidateEmail || "-")}</td>
+          <td>${esc(r.district || "-")} / ${esc(r.lac || "-")}</td>
+          <td><strong>${esc(r.subject || "-")}</strong></td>
+          <td>${esc(r.reportDetails || "-")}</td>
+        </tr>
       `).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--slate-500);padding:20px;">No reports yet.</td></tr>';
     }
 
     async function loadOfficials() {
       const res = await apiPost({ action: "getOfficials", idToken });
       document.getElementById("officialsBody").innerHTML = (res.officials || []).map(o => `
-        <tr><td>${o.email}</td><td>${o.fullName}</td><td>${o.role}</td><td>${o.district || "Central"} / ${o.block || "-"}</td><td>${o.position || "-"}</td><td>${o.status || "Active"}</td></tr>
+        <tr><td>${esc(o.email)}</td><td>${esc(o.fullName)}</td><td>${esc(o.role)}</td><td>${esc(o.district || "Central")} / ${esc(o.block || "-")}</td><td>${esc(o.position || "-")}</td><td>${esc(o.status || "Active")}</td></tr>
       `).join("");
     }
 
@@ -2694,16 +2822,17 @@
         role: document.getElementById("off_role").value,
         district: document.getElementById("off_district").value,
         block: document.getElementById("off_block").value.trim(),
-        position: document.getElementById("off_position").value.trim()
+        position: document.getElementById("off_position").value.trim(),
+        status: "Active"
       });
-      if (res.success) { showToast("Official saved!"); e.target.reset(); loadOfficials(); }
+      if (!res.error && res.success) { showToast("Official saved!"); e.target.reset(); loadOfficials(); }
       else showToast(res.error || "Failed.", true);
     }
 
     async function loadCandidates() {
       const res = await apiPost({ action: "getCandidates", idToken });
       document.getElementById("candidatesBody").innerHTML = (res.candidates || []).map(c => `
-        <tr><td>${c.email}</td><td>${c.fullName}</td><td>${c.district}</td><td>${c.lac}</td><td>${c.status || "Active"}</td></tr>
+        <tr><td>${esc(c.email)}</td><td>${esc(c.fullName)}</td><td>${esc(c.district)}</td><td>${esc(c.lac)}</td><td>${esc(c.status || "Active")}</td></tr>
       `).join("");
     }
 
@@ -2714,9 +2843,11 @@
         email: document.getElementById("cand_email").value.trim(),
         fullName: document.getElementById("cand_name").value.trim(),
         district: document.getElementById("cand_district").value,
-        lac: document.getElementById("cand_lac").value.trim()
+        lac: document.getElementById("cand_lac").value.trim(),
+        electionType: "Assembly (LAC)",
+        status: "Active"
       });
-      if (res.success) { showToast("Candidate saved!"); e.target.reset(); loadCandidates(); }
+      if (!res.error && res.success) { showToast("Candidate saved!"); e.target.reset(); loadCandidates(); }
       else showToast(res.error || "Failed.", true);
     }
 
