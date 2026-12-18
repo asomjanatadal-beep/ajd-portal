@@ -268,9 +268,150 @@
       .district-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: 1fr; }
     }
+
+    /* ==================== UX ENHANCEMENTS (PRELOADER, LOADER, TOAST, EYE TOGGLE, MOBILE BAR) ==================== */
+    #topProgressBar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--red-600), #ff8a8a, var(--navy-800));
+      z-index: 9999; transition: width 0.3s ease, opacity 0.3s ease; opacity: 0;
+      pointer-events: none;
+    }
+    #topProgressBar.active { opacity: 1; width: 78%; }
+    #topProgressBar.done { opacity: 0; width: 100%; }
+
+    /* Branded Page Preloader */
+    #sitePreloader {
+      position: fixed; inset: 0; z-index: 9500;
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #sitePreloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader-ring {
+      position: relative; width: 88px; height: 88px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .preloader-ring::before {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.18);
+      border-top-color: var(--red-600);
+      border-right-color: #fff;
+      animation: ajdSpin 0.9s linear infinite;
+    }
+    .preloader-logo {
+      width: 62px; height: 62px; border-radius: 50%;
+      background: var(--navy-900); border: 2px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: 0.05em;
+    }
+    .preloader-title { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.06em; }
+    .preloader-sub { font-size: 0.8rem; color: rgba(255,255,255,0.75); margin-top: 4px; }
+    @keyframes ajdSpin { to { transform: rotate(360deg); } }
+
+    /* Global Action Loader Overlay */
+    #actionLoader {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(7, 18, 43, 0.56); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    #actionLoader.open { display: flex; }
+    .loader-card {
+      background: #fff; border-radius: 16px; padding: 26px 32px;
+      text-align: center; box-shadow: var(--shadow-lg);
+      border-top: 4px solid var(--red-600); min-width: 250px; max-width: 340px;
+    }
+    .loader-spinner {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 4px solid var(--navy-100); border-top-color: var(--navy-800);
+      border-right-color: var(--red-600);
+      margin: 0 auto 14px; animation: ajdSpin 0.85s linear infinite;
+    }
+    .loader-card strong { display: block; color: var(--navy-900); font-size: 0.96rem; margin-bottom: 4px; }
+    .loader-card span { font-size: 0.8rem; color: var(--slate-500); }
+
+    /* Password Eye Toggle */
+    .pw-wrap { position: relative; }
+    .pw-wrap .form-control { padding-right: 42px; }
+    .pw-eye {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: none; cursor: pointer;
+      color: var(--slate-500); font-size: 0.92rem; padding: 4px 6px; border-radius: 6px;
+    }
+    .pw-eye:hover { background: var(--slate-100); color: var(--navy-900); }
+    .pw-strength { height: 4px; border-radius: 4px; background: var(--slate-200); margin-top: 6px; overflow: hidden; }
+    .pw-strength i { display: block; height: 100%; width: 0%; transition: width 0.25s, background 0.25s; }
+
+    /* Enhanced Toast */
+    #toast {
+      display: none; align-items: center; gap: 10px;
+      padding: 13px 16px; border-radius: 10px;
+    }
+    #toast.show { display: flex; }
+    #toastClose {
+      background: transparent; border: none; color: rgba(255,255,255,0.7);
+      font-size: 1.1rem; cursor: pointer; margin-left: 6px; line-height: 1;
+    }
+
+    /* Back to Top */
+    #backToTop {
+      position: fixed; right: 20px; bottom: 82px; z-index: 900;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--navy-800); color: #fff; border: 2px solid #fff;
+      box-shadow: var(--shadow-md); cursor: pointer; font-size: 1.1rem; font-weight: 800;
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+    #backToTop.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    #backToTop:hover { background: var(--red-600); }
+
+    /* Mobile Bottom Sticky Bar */
+    .mobile-bottom-bar {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 950;
+      background: rgba(255,255,255,0.98); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--slate-200);
+      box-shadow: 0 -4px 16px rgba(11,26,60,0.08);
+      padding: 8px 12px; gap: 8px;
+    }
+    .mobile-bottom-bar .btn { flex: 1; padding: 9px 6px; font-size: 0.78rem; }
+
+    /* Session Resume Banner */
+    #resumeBanner {
+      display: none; background: var(--navy-50); border-bottom: 1px solid var(--navy-100);
+      padding: 8px 0; font-size: 0.84rem; color: var(--navy-900);
+    }
+    #resumeBanner.show { display: block; }
+    .resume-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      body { padding-bottom: 64px; }
+      .mobile-bottom-bar { display: flex; }
+      #toast { bottom: 76px; right: 14px; left: 14px; max-width: none; }
+    }
   </style>
 </head>
 <body>
+  <div id="topProgressBar"></div>
+
+  <!-- Branded Initial Preloader -->
+  <div id="sitePreloader" aria-live="polite">
+    <div class="preloader-ring"><div class="preloader-logo">AJD</div></div>
+    <div class="preloader-title">AXOM JONOTA DOL</div>
+    <div class="preloader-sub">অসমৰ বাবে, জনতাৰ বাবে • Loading Portal...</div>
+  </div>
+
+  <!-- Global Action Loader -->
+  <div id="actionLoader" aria-live="assertive" role="status">
+    <div class="loader-card">
+      <div class="loader-spinner"></div>
+      <strong id="loaderTitle">Please wait...</strong>
+      <span id="loaderSub">Processing your request securely</span>
+    </div>
+  </div>
+
   <div class="gamosa-ribbon"></div>
 
   <!-- Utility Bar -->
@@ -331,6 +472,17 @@
       </div>
     </div>
   </header>
+
+  <!-- Resume Logged-in Session Banner -->
+  <div id="resumeBanner">
+    <div class="container resume-inner">
+      <span id="resumeText">You are currently signed in.</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-navy btn-sm" onclick="openWorkspace()">Open My Dashboard</button>
+        <button class="btn btn-outline btn-sm" onclick="doLogout()">Log Out</button>
+      </div>
+    </div>
+  </div>
 
   <!-- AUTHENTICATED WORKSPACE -->
   <section id="workspace">
@@ -815,7 +967,16 @@
     </div>
   </div>
 
-  <div id="toast"></div>
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-bottom-bar">
+    <button type="button" class="btn btn-primary" onclick="openRegisterModal('')">Join AJD</button>
+    <a href="#grievance" class="btn btn-navy" onclick="closeWorkspace()">Voice</a>
+    <button type="button" class="btn btn-outline" onclick="sessionUser && sessionToken ? openWorkspace() : openLoginModal('member')">Login</button>
+  </div>
+
+  <button type="button" id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <div id="toast" role="alert"><span id="toastIcon">✓</span><span id="toastMsg"></span><button id="toastClose" type="button" onclick="hideToast()">×</button></div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzYy02k024EicVru6IXEevCZzinl4mD9_5TTeMJUdVPxMIZD_esaa_yuzSfEiGLGMc0cw/exec";
@@ -857,14 +1018,6 @@
     function esc(s) {
       return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
     }
-    function showToast(msg, isErr) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.borderLeftColor = isErr ? "#ff5252" : "#22c55e";
-      t.style.display = "block";
-      clearTimeout(window.__tt);
-      window.__tt = setTimeout(() => t.style.display = "none", 4500);
-    }
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function setLang(l) {
@@ -880,14 +1033,114 @@
       const d = new Date(v);
       return isNaN(d) ? String(v).slice(0, 16) : d.toLocaleDateString("en-IN", { day:"2-digit", month:"short", year:"numeric" });
     }
+    function showLoader(title, sub) {
+      document.getElementById("loaderTitle").textContent = title || "Please wait...";
+      document.getElementById("loaderSub").textContent = sub || "Processing your request securely";
+      document.getElementById("actionLoader").classList.add("open");
+    }
+    function hideLoader() {
+      document.getElementById("actionLoader").classList.remove("open");
+    }
+    function hideToast() {
+      document.getElementById("toast").classList.remove("show");
+    }
+    function showToast(msg, isErr) {
+      const t = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      document.getElementById("toastIcon").textContent = isErr ? "⚠" : "✓";
+      t.style.borderLeftColor = isErr ? "#ff5252" : "#22c55e";
+      t.classList.add("show");
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(hideToast, 4600);
+    }
+
+    const ACTION_LABELS = {
+      login: ["Signing you in...", "Verifying your credentials securely"],
+      registerMember: ["Creating Membership...", "Assigning your AJD00012000+ ID"],
+      addMemberByMember: ["Adding New Member...", "Saving details under your referral"],
+      requestPasswordOtp: ["Sending 6-Digit OTP...", "Check your Gmail inbox & spam folder"],
+      resetPasswordWithOtp: ["Updating Password...", "Securing your account"],
+      forgotUserId: ["Sending User ID...", "Check your registered email"],
+      updateMemberProfile: ["Saving Changes...", "Updating your profile details"],
+      applyActiveMember: ["Submitting Application...", "Sending Active Member request"],
+      generateMemberPdf: ["Generating Official PDF...", "Rendering latest design with your photo"],
+      submitGrievance: ["Submitting Grievance...", "Uploading your report & proof media"],
+      getOfficialDocument: ["Loading File...", "Fetching secure document from Drive"],
+      createEvent: ["Publishing Event...", "Adding event to public portal"],
+      saveOfficial: ["Saving Official...", "Updating committee permissions"],
+      saveCandidate: ["Saving Candidate...", "Updating candidate list"]
+    };
+
     async function apiPost(payload) {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
+      const bar = document.getElementById("topProgressBar");
+      bar.className = "active";
+      const label = payload && ACTION_LABELS[payload.action];
+      if (label) showLoader(label[0], label[1]);
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const txt = await res.text();
+        try { return JSON.parse(txt); } catch(e) { return { error: "Invalid server response." }; }
+      } catch (netErr) {
+        return { error: "Network issue. Please check your internet connection." };
+      } finally {
+        if (label) hideLoader();
+        bar.className = "done";
+        setTimeout(() => { bar.className = ""; }, 350);
+      }
+    }
+
+    function enhancePasswordInputs() {
+      document.querySelectorAll('input[type="password"]').forEach(inp => {
+        if (inp.parentElement.classList.contains("pw-wrap")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "pw-wrap";
+        inp.parentNode.insertBefore(wrap, inp);
+        wrap.appendChild(inp);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pw-eye";
+        btn.setAttribute("aria-label", "Show or hide password");
+        btn.textContent = "👁";
+        btn.onclick = () => {
+          const isPw = inp.type === "password";
+          inp.type = isPw ? "text" : "password";
+          btn.textContent = isPw ? "🙈" : "👁";
+        };
+        wrap.appendChild(btn);
+
+        if (inp.id === "r_password" || inp.id === "rec_newpw") {
+          const meter = document.createElement("div");
+          meter.className = "pw-strength";
+          meter.innerHTML = "<i></i>";
+          wrap.parentNode.appendChild(meter);
+          const bar = meter.querySelector("i");
+          inp.addEventListener("input", () => {
+            const v = inp.value;
+            let score = 0;
+            if (v.length >= 8) score += 35;
+            if (/[A-Z]/.test(v)) score += 20;
+            if (/[0-9]/.test(v)) score += 20;
+            if (/[^A-Za-z0-9]/.test(v)) score += 25;
+            bar.style.width = Math.min(100, score) + "%";
+            bar.style.background = score < 40 ? "#d92b2b" : score < 75 ? "#d97706" : "#16a34a";
+          });
+        }
       });
-      const txt = await res.text();
-      try { return JSON.parse(txt); } catch(e) { return { error: "Invalid server response." }; }
+    }
+
+    function updateResumeBanner() {
+      const b = document.getElementById("resumeBanner");
+      if (!b) return;
+      if (sessionToken && sessionUser && !document.getElementById("workspace").classList.contains("active")) {
+        document.getElementById("resumeText").innerHTML = `Welcome back, <strong>${esc(sessionUser.fullName || sessionUser.userId)}</strong> (${esc(sessionUser.userId)})`;
+        b.classList.add("show");
+      } else {
+        b.classList.remove("show");
+      }
     }
 
     function populateDistricts() {
@@ -1097,7 +1350,7 @@
       e.preventDefault();
       const res = await apiPost({ action: "requestPasswordOtp", identifier: document.getElementById("rec_id").value.trim() });
       showToast(res.message || res.error || "OTP sent", !!res.error);
-      if (!res.error) document.getElementById("otpStep2").style.display = "block";
+      if (!res.error) document.getElementById("otpStep2").style.display = "block"; enhancePasswordInputs();
     }
     async function submitResetPw(e) {
       e.preventDefault();
@@ -1188,7 +1441,7 @@
     function openWorkspace() {
       if (!sessionUser || !sessionToken) return;
       document.getElementById("publicSite").style.display = "none";
-      document.getElementById("workspace").classList.add("active");
+      document.getElementById("workspace").classList.add("active"); updateResumeBanner();
       window.scrollTo({ top: 0, behavior: "smooth" });
       document.getElementById("wsTitle").textContent = sessionUser.role + " Workspace";
       document.getElementById("wsSubtitle").textContent = `${sessionUser.userId} • ${sessionUser.email}`;
@@ -1217,7 +1470,7 @@
     }
     function closeWorkspace() {
       document.getElementById("workspace").classList.remove("active");
-      document.getElementById("publicSite").style.display = "block";
+      document.getElementById("publicSite").style.display = "block"; updateResumeBanner();
     }
     function switchWsPane(id) {
       document.querySelectorAll(".ws-tab").forEach(b => b.classList.toggle("active", b.getAttribute("data-pane") === id));
@@ -1427,6 +1680,40 @@
       populateDistricts();
       renderDistrictGrid();
       loadEvents();
+
+      enhancePasswordInputs();
+      updateResumeBanner();
+
+      // Modal backdrop click & Escape key close
+      document.querySelectorAll(".modal-bg").forEach(m => {
+        m.addEventListener("click", ev => { if (ev.target === m) m.classList.remove("open"); });
+      });
+      document.addEventListener("keydown", ev => {
+        if (ev.key === "Escape") document.querySelectorAll(".modal-bg.open").forEach(m => m.classList.remove("open"));
+      });
+
+      // Back-to-top visibility
+      const btt = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        btt.classList.toggle("show", window.scrollY > 380);
+      });
+
+      // Scroll reveal for sections
+      document.querySelectorAll("main section .card, main section .gw-card, main section .form-card").forEach(el => el.classList.add("reveal"));
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+        }, { threshold: 0.08 });
+        document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+      }
+
+      // Smoothly hide branded preloader
+      const hidePre = () => document.getElementById("sitePreloader")?.classList.add("hide");
+      setTimeout(hidePre, 550);
+      window.addEventListener("load", () => setTimeout(hidePre, 250));
+
       if (new URLSearchParams(window.location.search).get("ref")) {
         openRegisterModal(new URLSearchParams(window.location.search).get("ref"));
       }
