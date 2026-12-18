@@ -470,6 +470,43 @@
     .wf-step.done { background: var(--green-bg); color: var(--green-tx); border-color: #86efac; }
     .wf-step.active { background: var(--navy-800); color: #fff; border-color: var(--navy-800); }
     .wf-step.fail { background: var(--red-bg); color: var(--red-tx); border-color: #fca5a5; }
+
+    /* ==================== NUMBER CAPTCHA & OFFICIAL STEP SELECTOR ==================== */
+    .captcha-box {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+      background: var(--navy-50); border: 1px solid var(--navy-100);
+      border-radius: var(--radius-sm); padding: 8px 10px;
+    }
+    .captcha-code {
+      font-family: 'Courier New', monospace; font-size: 1.25rem; font-weight: 800;
+      letter-spacing: 5px; color: var(--navy-900); background: #fff;
+      border: 1px dashed var(--navy-800); border-radius: 6px; padding: 5px 12px;
+      user-select: none; min-width: 126px; text-align: center;
+      text-decoration: line-through rgba(217,43,43,0.35);
+    }
+    .captcha-refresh {
+      background: #fff; border: 1px solid var(--slate-300); border-radius: 6px;
+      padding: 6px 9px; cursor: pointer; font-weight: 800; color: var(--navy-800);
+    }
+    .captcha-refresh:hover { background: var(--red-50); border-color: var(--red-600); color: var(--red-600); }
+    .off-step-box {
+      background: var(--slate-50); border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm); padding: 12px; margin-bottom: 12px;
+    }
+    .off-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .off-choice {
+      background: #fff; border: 1px solid var(--slate-300); border-radius: 8px;
+      padding: 9px 10px; font-size: 0.78rem; font-weight: 700; color: var(--navy-900);
+      cursor: pointer; text-align: center; transition: 0.15s;
+    }
+    .off-choice:hover, .off-choice.active {
+      border-color: var(--red-600); background: var(--red-50); color: var(--red-700);
+    }
+    .off-summary-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--navy-50); border: 1px solid var(--navy-100); border-radius: 8px;
+      padding: 7px 10px; font-size: 0.76rem; font-weight: 700; color: var(--navy-900); margin-bottom: 10px;
+    }
   </style>
 </head>
 <body>
@@ -759,10 +796,11 @@
 
             <div class="admin-subpane" id="subOfficials">
               <form onsubmit="saveOfficial(event)" class="card" style="box-shadow:none;margin-bottom:16px;">
-                <h4 style="margin-bottom:4px;">Add / Update Official (Must Already Be a Registered Member)</h4><p style="font-size:0.78rem;color:var(--slate-500);margin-bottom:10px;">Fresh Gmail is not allowed. System generates a one-time temporary password for their Official Login.</p><div id="tempPwBanner" style="display:none;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:0.84rem;color:#92400e;"></div>
+                <h4 style="margin-bottom:4px;">Add / Update Official (Must Already Be a Registered Member)</h4><p style="font-size:0.78rem;color:var(--slate-500);margin-bottom:10px;">Member MUST already be registered AND an Approved Active Member. System generates a one-time temporary password for their Official Login.</p><div id="tempPwBanner" style="display:none;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:0.84rem;color:#92400e;"></div>
                 <div class="form-grid">
                   <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-control" id="off_email" required /></div>
                   <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="off_name" required /></div>
+                  <div class="form-group"><label class="form-label">Wing *</label><select class="form-control" id="off_wing"><option>Main / Core Committee</option><option>Youth Wing</option><option>Women's Wing</option><option>Farmers &amp; Labour Wing</option></select></div>
                   <div class="form-group"><label class="form-label">Level</label><select class="form-control" id="off_role"><option>Block</option><option>District</option><option>Central</option></select></div>
                   <div class="form-group"><label class="form-label">District</label><select class="form-control" id="off_district"></select></div>
                   <div class="form-group"><label class="form-label">Block</label><input class="form-control" id="off_block" /></div>
@@ -998,7 +1036,50 @@
           <button class="role-pill" id="rp_official" onclick="setLoginRole('official')">Official</button>
           <button class="role-pill" id="rp_admin" onclick="setLoginRole('admin')">Admin</button>
         </div>
-        <form onsubmit="submitLogin(event)">
+        <!-- Multi-Step Official Committee Selector (shown only on Official tab) -->
+        <div id="officialStepBox" style="display:none;">
+          <div class="off-step-box" id="offStep1">
+            <strong style="font-size:0.8rem;color:var(--navy-900);">Step 1: Select Wing / Committee</strong>
+            <div class="off-choice-grid">
+              <button type="button" class="off-choice" onclick="pickOffWing('Main / Core Committee')">Main / Core Committee</button>
+              <button type="button" class="off-choice" onclick="pickOffWing('Youth Wing')">Youth Wing</button>
+              <button type="button" class="off-choice" onclick="pickOffWing('Women\'s Wing')">Women's Wing</button>
+              <button type="button" class="off-choice" onclick="pickOffWing('Farmers & Labour Wing')">Farmers &amp; Labour Wing</button>
+            </div>
+          </div>
+          <div class="off-step-box" id="offStep2" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:0.8rem;color:var(--navy-900);">Step 2: Select Committee Level</strong>
+              <button type="button" class="utility-link" style="color:var(--red-600);" onclick="resetOfficialSteps()">← Change Wing</button>
+            </div>
+            <div class="off-choice-grid" style="grid-template-columns:1fr;">
+              <button type="button" class="off-choice" onclick="pickOffLevel('Central')">Central Committee Login (All Assam)</button>
+              <button type="button" class="off-choice" onclick="pickOffLevel('District')">District Committee Login</button>
+              <button type="button" class="off-choice" onclick="pickOffLevel('Block')">Block Committee Login</button>
+            </div>
+          </div>
+          <div class="off-step-box" id="offStep3" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:0.8rem;color:var(--navy-900);" id="offStep3Title">Select District</strong>
+              <button type="button" class="utility-link" style="color:var(--red-600);" onclick="backToOffStep2()">← Back</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label">District (Assam) <span class="req">*</span></label>
+              <select class="form-control" id="lg_offDistrict"></select>
+            </div>
+            <div class="form-group" id="lg_offBlockWrap" style="display:none;">
+              <label class="form-label">Development Block <span class="req">*</span></label>
+              <input class="form-control" id="lg_offBlock" placeholder="Enter your Block name" />
+            </div>
+            <button type="button" class="btn btn-navy btn-sm" style="width:100%;" onclick="confirmOffLocation()">Continue to Login →</button>
+          </div>
+        </div>
+
+        <form onsubmit="submitLogin(event)" id="loginCredsForm">
+          <div class="off-summary-chip" id="offSummaryChip" style="display:none;">
+            <span id="offSummaryText">—</span>
+            <button type="button" style="background:none;border:none;color:var(--red-600);font-weight:800;cursor:pointer;font-size:0.74rem;" onclick="resetOfficialSteps()">Change</button>
+          </div>
           <div class="form-group">
             <label class="form-label" id="loginIdLabel">Email or Membership ID (User ID) <span class="req">*</span></label>
             <input class="form-control" id="lg_identifier" required placeholder="e.g. AJD00012000 or name@gmail.com" />
@@ -1006,6 +1087,12 @@
           <div class="form-group">
             <label class="form-label">Password (min 8 characters) <span class="req">*</span></label>
             <input type="password" class="form-control" id="lg_password" required minlength="8" placeholder="Enter your password" />
+          </div>
+          <label class="form-label">Number Captcha <span class="req">*</span></label>
+          <div class="captcha-box">
+            <div class="captcha-code" id="lg_capCode">000000</div>
+            <button type="button" class="captcha-refresh" onclick="refreshCaptcha('lg')">↻</button>
+            <input type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" class="form-control" id="lg_capInput" required placeholder="Enter digits" />
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit">Log In</button>
         </form>
@@ -1076,6 +1163,12 @@
             <input type="checkbox" required style="margin-top:3px;" />
             <span>I voluntarily register as a member of Axom Jonota Dol (AJD), a proposed regional political organisation in Assam, and confirm I am 18+ years of age and all details are true.</span>
           </label>
+          <label class="form-label">Number Captcha <span class="req">*</span></label>
+          <div class="captcha-box" style="max-width:380px;">
+            <div class="captcha-code" id="rg_capCode">000000</div>
+            <button type="button" class="captcha-refresh" onclick="refreshCaptcha('rg')">↻</button>
+            <input type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" class="form-control" id="rg_capInput" required placeholder="Enter digits" />
+          </div>
           <button type="submit" class="btn btn-primary btn-lg" id="btnRegSubmit">Register &amp; Get Membership ID</button>
           <span id="regMsg" style="margin-left:10px;font-size:0.84rem;color:var(--slate-600);"></span>
         </form>
@@ -1277,7 +1370,7 @@
     }
 
     function populateDistricts() {
-      ["pg_district","r_district","ep_district","adm_district","ev_district","off_district","cand_district"].forEach(id => {
+      ["pg_district","r_district","ep_district","adm_district","ev_district","off_district","cand_district","lg_offDistrict"].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         const isF = id === "adm_district" || id === "ev_district" || id === "off_district";
@@ -1409,6 +1502,77 @@
     }
 
     /* Auth Modals */
+
+    /* ==================== NUMBER CAPTCHA & MULTI-STEP OFFICIAL LOGIN ==================== */
+    const CAPTCHAS = { lg: "", rg: "", sp: "" };
+    function refreshCaptcha(key) {
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      CAPTCHAS[key] = code;
+      const el = document.getElementById(key + "_capCode");
+      if (el) el.textContent = code;
+      const inp = document.getElementById(key + "_capInput");
+      if (inp) inp.value = "";
+    }
+    function verifyCaptcha(key) {
+      const inp = (document.getElementById(key + "_capInput")?.value || "").trim();
+      if (!inp || inp !== CAPTCHAS[key]) {
+        showToast("Incorrect Number Captcha. Please enter the new digits.", true);
+        refreshCaptcha(key);
+        return false;
+      }
+      return true;
+    }
+
+    let selOffWing = "", selOffLevel = "", selOffDistrict = "", selOffBlock = "";
+    function resetOfficialSteps() {
+      selOffWing = ""; selOffLevel = ""; selOffDistrict = ""; selOffBlock = "";
+      document.getElementById("offStep1").style.display = "block";
+      document.getElementById("offStep2").style.display = "none";
+      document.getElementById("offStep3").style.display = "none";
+      document.getElementById("offSummaryChip").style.display = "none";
+      document.getElementById("loginCredsForm").style.display = "none";
+    }
+    function pickOffWing(wing) {
+      selOffWing = wing;
+      document.getElementById("offStep1").style.display = "none";
+      document.getElementById("offStep2").style.display = "block";
+    }
+    function backToOffStep2() {
+      document.getElementById("offStep3").style.display = "none";
+      document.getElementById("offStep2").style.display = "block";
+    }
+    function pickOffLevel(level) {
+      selOffLevel = level;
+      if (level === "Central") {
+        selOffDistrict = ""; selOffBlock = "";
+        showOfficialCredsForm();
+      } else {
+        document.getElementById("offStep2").style.display = "none";
+        document.getElementById("offStep3").style.display = "block";
+        document.getElementById("offStep3Title").textContent = level === "Block" ? "Step 3: Select District & Block" : "Step 3: Select District";
+        document.getElementById("lg_offBlockWrap").style.display = level === "Block" ? "block" : "none";
+      }
+    }
+    function confirmOffLocation() {
+      const dist = document.getElementById("lg_offDistrict").value;
+      const blk = (document.getElementById("lg_offBlock").value || "").trim();
+      if (!dist) { showToast("Please select a District.", true); return; }
+      if (selOffLevel === "Block" && !blk) { showToast("Please enter your Block name.", true); return; }
+      selOffDistrict = dist; selOffBlock = selOffLevel === "Block" ? blk : "";
+      showOfficialCredsForm();
+    }
+    function showOfficialCredsForm() {
+      document.getElementById("offStep1").style.display = "none";
+      document.getElementById("offStep2").style.display = "none";
+      document.getElementById("offStep3").style.display = "none";
+      const chip = document.getElementById("offSummaryChip");
+      chip.style.display = "flex";
+      document.getElementById("offSummaryText").textContent =
+        `${selOffWing} • ${selOffLevel}${selOffDistrict ? " • " + selOffDistrict : ""}${selOffBlock ? " • " + selOffBlock : ""}`;
+      document.getElementById("loginCredsForm").style.display = "block";
+      refreshCaptcha("lg");
+    }
+
     function openLoginModal(role) {
       setLoginRole(role || "member");
       openModal("loginModal");
@@ -1420,14 +1584,28 @@
         role === "admin" ? "Super Admin Login" : role === "official" ? "Official Login" : "Member Login";
       document.getElementById("loginRegHint").style.display = role === "member" ? "block" : "none";
       document.getElementById("btnOfficialSetPw").style.display = role === "official" ? "inline-block" : "none";
+      refreshCaptcha("lg");
+      if (role === "official") {
+        document.getElementById("officialStepBox").style.display = "block";
+        resetOfficialSteps();
+      } else {
+        document.getElementById("officialStepBox").style.display = "none";
+        document.getElementById("offSummaryChip").style.display = "none";
+        document.getElementById("loginCredsForm").style.display = "block";
+      }
     }
     async function submitLogin(e) {
       e.preventDefault();
+      if (!verifyCaptcha("lg")) return;
       const btn = document.getElementById("btnLoginSubmit");
       btn.disabled = true; btn.textContent = "Logging in...";
       const res = await apiPost({
         action: "login",
         loginType: currentLoginRole,
+        wing: selOffWing,
+        level: selOffLevel,
+        district: selOffDistrict,
+        block: selOffBlock,
         identifier: document.getElementById("lg_identifier").value.trim(),
         password: document.getElementById("lg_password").value
       });
@@ -1510,10 +1688,12 @@
       const refInput = document.getElementById("r_referredBy");
       const urlRef = new URLSearchParams(window.location.search).get("ref") || "";
       refInput.value = refCode || urlRef || "";
+      refreshCaptcha("rg");
       openModal("registerModal");
     }
     async function submitRegistration(e) {
       e.preventDefault();
+      if (!verifyCaptcha("rg")) return;
       const ageInfo = calcAge(document.getElementById("r_dob").value);
       if (!ageInfo || ageInfo.age < 18) { showToast("Member must be 18+ years old.", true); return; }
       const pFile = document.getElementById("r_photo").files[0];
@@ -1927,7 +2107,7 @@
         <tr>
           <td>${esc(o.email)}</td>
           <td>${esc(o.fullName)}</td>
-          <td>${esc(o.role)}</td>
+          <td>${esc(o.role)}<br><small style="color:var(--slate-500);">${esc(o.wing || "")}</small></td>
           <td>${esc(o.district || "All")} / ${esc(o.block || "—")}</td>
           <td><span class="badge ${String(o.passwordStatus).includes("Permanent")?'badge-ok':'badge-wait'}">${esc(o.passwordStatus || "Temp")}</span></td>
           <td><button class="btn btn-outline btn-sm" onclick="resetOfficialTempPw('${esc(o.email)}')">Reset Temp Pw</button></td>
@@ -1936,7 +2116,7 @@
     }
     async function saveOfficial(e) {
       e.preventDefault();
-      const res = await apiPost({ action:"saveOfficial", sessionToken, email:off_email.value.trim(), fullName:off_name.value.trim(), role:off_role.value, district:off_district.value, block:off_block.value.trim(), position:off_position.value.trim(), status:"Active" });
+      const res = await apiPost({ action:"saveOfficial", sessionToken, wing:off_wing.value, email:off_email.value.trim(), fullName:off_name.value.trim(), role:off_role.value, district:off_district.value, block:off_block.value.trim(), position:off_position.value.trim(), status:"Active" });
       if (res.error) { showToast(res.error, true); return; }
       if (res.tempPassword) {
         const b = document.getElementById("tempPwBanner");
@@ -2091,6 +2271,7 @@
       document.getElementById("footerYear").textContent = new Date().getFullYear();
       populateDistricts();
       renderDistrictGrid();
+      refreshCaptcha("lg"); refreshCaptcha("rg");
       loadEvents();
 
       enhancePasswordInputs();
