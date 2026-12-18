@@ -453,6 +453,23 @@
       .header-actions .guest-only { display: none !important; }
       .profile-dropdown { width: 278px; right: -4px; }
     }
+
+    /* ==================== MULTI-STAGE WORKFLOW STATUS TRACKER ==================== */
+    .wf-card {
+      background: #fff; border: 1px solid var(--slate-200); border-left: 4px solid var(--navy-800);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .wf-card.approved { border-left-color: #16a34a; }
+    .wf-card.rejected { border-left-color: var(--red-600); }
+    .wf-steps { display: flex; align-items: center; gap: 6px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .wf-step {
+      flex: 1; min-width: 82px; text-align: center; font-size: 0.7rem; font-weight: 700;
+      padding: 6px 8px; border-radius: 8px; background: var(--slate-100); color: var(--slate-500);
+      border: 1px solid var(--slate-200); white-space: nowrap;
+    }
+    .wf-step.done { background: var(--green-bg); color: var(--green-tx); border-color: #86efac; }
+    .wf-step.active { background: var(--navy-800); color: #fff; border-color: var(--navy-800); }
+    .wf-step.fail { background: var(--red-bg); color: var(--red-tx); border-color: #fca5a5; }
   </style>
 </head>
 <body>
@@ -593,6 +610,8 @@
                   <button class="btn btn-navy btn-sm" onclick="downloadMemberPdf('declaration')">📄 Self-Declaration PDF</button>
                   <button class="btn btn-primary btn-sm" onclick="downloadMemberPdf('certificate')">🏅 Membership Certificate</button>
                   <button class="btn btn-outline btn-sm" onclick="downloadMemberPdf('idcard')">🪪 Membership ID Card</button>
+                  <button class="btn btn-navy btn-sm" id="btnActiveCert" style="display:none;background:#166534;" onclick="downloadMemberPdf('active_cert')">🌟 Active Member Cert</button>
+                  <button class="btn btn-primary btn-sm" id="btnCancelCert" style="display:none;" onclick="downloadMemberPdf('cancel_cert')">📜 Cancellation Cert</button>
                 </div>
               </div>
               <div class="card" style="box-shadow:none;">
@@ -603,7 +622,11 @@
                   <button class="btn btn-navy btn-sm" onclick="copyReferralLink()">Copy Link</button>
                   <button class="btn btn-outline btn-sm" style="border-color:#16a34a;color:#15803d;" onclick="shareReferralWhatsApp()">WhatsApp Share</button>
                 </div>
-                <button class="btn btn-primary btn-sm" id="btnApplyActive" onclick="applyActiveMember()">Apply to Become Active Member</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" id="btnApplyActive" onclick="applyActiveMember()">Apply to Become Active Member</button>
+                  <button class="btn btn-outline btn-sm" id="btnCancelReq" style="border-color:#d92b2b;color:#d92b2b;" onclick="applyCancellation()">Request Cancellation</button>
+                  <button class="btn btn-navy btn-sm" id="btnReactivateReq" style="display:none;background:#166534;" onclick="applyReactivation()">Request Reactivation</button>
+                </div>
               </div>
             </div>
 
@@ -615,6 +638,7 @@
               <div id="mp_detailsGrid" class="form-grid" style="font-size:0.88rem;"></div>
             </div>
 
+            <div id="mp_wfTracker" style="margin-bottom:20px;"></div>
             <h4 style="color:var(--navy-900);margin-bottom:10px;">Members Referred / Added by Me</h4>
             <div class="table-wrap">
               <table>
@@ -673,6 +697,7 @@
           <div class="ws-pane" id="paneAdmin">
             <div class="sub-tabs">
               <button class="sub-tab active" data-sub="subMembers" onclick="switchAdminSub(this)">Members</button>
+              <button class="sub-tab" data-sub="subRequests" onclick="switchAdminSub(this);loadWorkflowRequests();">Requests &amp; Approvals</button>
               <button class="sub-tab" data-sub="subEvents" onclick="switchAdminSub(this)">Events Manager</button>
               <button class="sub-tab" data-sub="subGriev" onclick="switchAdminSub(this);loadGrievances();">Grievances</button>
               <button class="sub-tab" id="btnSubOfficials" data-sub="subOfficials" onclick="switchAdminSub(this);loadOfficials();">Manage Officials</button>
@@ -694,6 +719,19 @@
               </div>
             </div>
 
+            
+            <div class="admin-subpane" id="subRequests">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                <strong style="color:var(--navy-900);font-size:0.9rem;" id="wfScopeLabel">3-Tier Committee Requests</strong>
+                <button class="btn btn-outline btn-sm" onclick="loadWorkflowRequests()">↻ Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Req ID</th><th>Member</th><th>District / Block</th><th>Type &amp; Reason</th><th>Stage / Status</th><th>Action</th></tr></thead>
+                  <tbody id="wfAdminBody"><tr><td colspan="6" style="text-align:center;padding:18px;">Loading requests...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
             <div class="admin-subpane" id="subEvents">
               <form onsubmit="submitEvent(event)" class="card" style="box-shadow:none;margin-bottom:16px;">
                 <h4 style="margin-bottom:10px;">Post Public Event / Rally</h4>
@@ -725,7 +763,7 @@
                 <div class="form-grid">
                   <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-control" id="off_email" required /></div>
                   <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="off_name" required /></div>
-                  <div class="form-group"><label class="form-label">Level</label><select class="form-control" id="off_role"><option>Block</option><option>District</option><option>State</option></select></div>
+                  <div class="form-group"><label class="form-label">Level</label><select class="form-control" id="off_role"><option>Block</option><option>District</option><option>Central</option></select></div>
                   <div class="form-group"><label class="form-label">District</label><select class="form-control" id="off_district"></select></div>
                   <div class="form-group"><label class="form-label">Block</label><input class="form-control" id="off_block" /></div>
                   <div class="form-group"><label class="form-label">Position</label><input class="form-control" id="off_position" /></div>
@@ -1160,7 +1198,10 @@
       saveCandidate: ["Saving Candidate...", "Updating candidate list"],
       changeOfficialPassword: ["Updating Password...", "Setting your permanent Official password"],
       resetOfficialTempPassword: ["Generating Temp Password...", "Creating new one-time password"],
-      removeMember: ["Removing Member...", "Deleting record permanently"]
+      removeMember: ["Removing Member...", "Deleting record permanently"],
+      applyCancellation: ["Submitting Cancellation...", "Sending to your Block Committee"],
+      applyReactivation: ["Submitting Reactivation...", "Sending to your Block Committee"],
+      actWorkflowRequest: ["Processing Decision...", "Updating committee workflow"]
     };
 
     async function apiPost(payload) {
@@ -1543,7 +1584,7 @@
 
       const mode = sessionUser.portalMode || (sessionUser.role === "Super Admin" ? "admin" : (sessionUser.role || "").includes("Official") ? "official" : "member");
       document.getElementById("wsTitle").textContent =
-        mode === "admin" ? "Super Admin Control Panel" : mode === "official" ? "Official Dashboard" : "Member Dashboard";
+        mode === "admin" ? "Super Admin Control Panel" : mode === "official" ? ((sessionUser.official?.level || "Committee") + " Committee Dashboard" + (sessionUser.official?.district ? " — " + sessionUser.official.district : " — All Assam")) : "Member Dashboard";
       document.getElementById("wsSubtitle").textContent = `${sessionUser.userId || ""} • ${sessionUser.email || ""} (${mode.toUpperCase()})`;
 
       const tabs = [];
@@ -1590,6 +1631,115 @@
     }
 
     /* Member Profile & Dynamic PDFs */
+
+    function renderWorkflowTracker(reqs) {
+      const box = document.getElementById("mp_wfTracker");
+      if (!box) return;
+      if (!reqs || !reqs.length) { box.innerHTML = ""; return; }
+      const stages = ["BLOCK", "DISTRICT", "CENTRAL", "SUPER_ADMIN", "COMPLETED"];
+      const labels = { BLOCK: "Block", DISTRICT: "District", CENTRAL: "Central", SUPER_ADMIN: "Super Admin", COMPLETED: "Final" };
+      box.innerHTML = `<h4 style="color:var(--navy-900);margin-bottom:10px;">My Request Status Tracker</h4>` + reqs.map(r => {
+        const curIdx = stages.indexOf(r.stage);
+        const cls = r.status === "Approved" ? "approved" : r.status === "Rejected" ? "rejected" : "";
+        const stepsHtml = stages.map((st, idx) => {
+          if (st === "SUPER_ADMIN" && r.stage !== "SUPER_ADMIN" && !r.adminRemark && r.status === "Pending") return "";
+          let sCls = "";
+          if (r.status === "Approved") sCls = "done";
+          else if (r.status === "Rejected") sCls = (st === "COMPLETED" ? "fail" : (idx < curIdx ? "done" : ""));
+          else if (idx < curIdx) sCls = "done";
+          else if (idx === curIdx) sCls = "active";
+          return `<div class="wf-step ${sCls}">${labels[st]}</div>`;
+        }).join("");
+        const remarks = [
+          r.blockRemark ? `Block: ${esc(r.blockRemark)}` : "",
+          r.districtRemark ? `District: ${esc(r.districtRemark)}` : "",
+          r.centralRemark ? `Central: ${esc(r.centralRemark)}` : "",
+          r.adminRemark ? `Admin: ${esc(r.adminRemark)}` : ""
+        ].filter(Boolean).join(" • ");
+        return `
+          <div class="wf-card ${cls}">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <strong>${esc(r.type.replace("_"," "))} (${esc(r.requestId)})</strong>
+              <span class="badge ${r.status==='Approved'?'badge-ok':r.status==='Rejected'?'badge-no':'badge-wait'}">${esc(r.status)} • ${esc(r.stage)}</span>
+            </div>
+            <div style="font-size:0.78rem;color:var(--slate-600);margin-top:4px;">Reason: ${esc(r.reason || "—")}</div>
+            <div class="wf-steps">${stepsHtml}</div>
+            ${remarks ? `<div style="font-size:0.74rem;color:var(--slate-500);margin-top:6px;">${remarks}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function applyCancellation() {
+      const reason = prompt("Enter reason for Membership Cancellation (sent to Block → District → Central Committee):");
+      if (!reason || !reason.trim()) return;
+      const res = await apiPost({ action: "applyCancellation", sessionToken, reason: reason.trim() });
+      showToast(res.message || res.error || "Submitted", !!res.error);
+      if (!res.error) loadMemberProfile();
+    }
+
+    async function applyReactivation() {
+      const reason = prompt("Optional message for Membership Reactivation request:") || "Requesting membership reactivation";
+      const res = await apiPost({ action: "applyReactivation", sessionToken, reason: reason.trim() });
+      showToast(res.message || res.error || "Submitted", !!res.error);
+      if (!res.error) loadMemberProfile();
+    }
+
+    async function loadWorkflowRequests() {
+      const tbody = document.getElementById("wfAdminBody");
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:18px;">Loading...</td></tr>';
+      const res = await apiPost({ action: "getWorkflowRequests", sessionToken });
+      if (res.error) { tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#b31e1e;padding:18px;">${esc(res.error)}</td></tr>`; return; }
+      const scope = res.scope || { level: "CENTRAL" };
+      document.getElementById("wfScopeLabel").textContent =
+        scope.level === "BLOCK" ? `Block Committee Requests (${scope.district} • ${scope.block})`
+        : scope.level === "DISTRICT" ? `District Committee Requests (${scope.district})`
+        : scope.level === "SUPER_ADMIN" ? "Super Admin — Escalated & Final Requests"
+        : "Central Committee Requests (All Assam)";
+
+      const list = res.requests || [];
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--slate-500);padding:18px;">No requests in your queue.</td></tr>'; return; }
+
+      tbody.innerHTML = list.map(r => {
+        let btns = "—";
+        if (r.status === "Pending") {
+          if (scope.level === "BLOCK" && r.stage === "BLOCK") {
+            btns = `<button class="btn btn-navy btn-sm" onclick="actWf('${esc(r.requestId)}','FORWARD')">Verify &amp; Forward → District</button>`;
+          } else if (scope.level === "DISTRICT" && r.stage === "DISTRICT") {
+            btns = `<button class="btn btn-navy btn-sm" onclick="actWf('${esc(r.requestId)}','FORWARD')">Verify &amp; Forward → Central</button>`;
+          } else if (scope.level === "CENTRAL" && r.stage !== "SUPER_ADMIN") {
+            btns = `<div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button class="btn btn-navy btn-sm" style="background:#166534;" onclick="actWf('${esc(r.requestId)}','APPROVE')">Approve</button>
+              <button class="btn btn-primary btn-sm" onclick="actWf('${esc(r.requestId)}','REJECT')">Reject</button>
+              <button class="btn btn-outline btn-sm" onclick="actWf('${esc(r.requestId)}','ESCALATE')">→ Super Admin</button>
+            </div>`;
+          } else if (scope.level === "SUPER_ADMIN") {
+            btns = `<div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button class="btn btn-navy btn-sm" style="background:#166534;" onclick="actWf('${esc(r.requestId)}','APPROVE')">Approve</button>
+              <button class="btn btn-primary btn-sm" onclick="actWf('${esc(r.requestId)}','REJECT')">Reject</button>
+            </div>`;
+          }
+        }
+        return `
+          <tr>
+            <td><strong>${esc(r.requestId)}</strong></td>
+            <td><strong>${esc(r.fullName)}</strong><br><small>${esc(r.memberId)}</small></td>
+            <td>${esc(r.district)} / ${esc(r.block)}</td>
+            <td><span class="badge badge-info">${esc(r.type.replace("_"," "))}</span><br><small>${esc(r.reason || "")}</small></td>
+            <td><span class="badge ${r.status==='Approved'?'badge-ok':r.status==='Rejected'?'badge-no':'badge-wait'}">${esc(r.stage)} • ${esc(r.status)}</span></td>
+            <td>${btns}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function actWf(requestId, decision) {
+      const remark = prompt("Optional remark for " + decision + ":") || "";
+      const res = await apiPost({ action: "actWorkflowRequest", sessionToken, requestId, decision, remark });
+      showToast(res.message || res.error || "Updated", !!res.error);
+      if (!res.error) loadWorkflowRequests();
+    }
+
     async function loadMemberProfile() {
       const res = await apiPost({ action: "getMemberProfile", sessionToken });
       if (res.error) { showToast(res.error, true); return; }
@@ -1610,6 +1760,12 @@
       if (p.activeMemberStatus === "Approved") { btnAct.textContent = "✓ Approved Active Member"; btnAct.disabled = true; }
       else if (p.activeMemberStatus === "Pending") { btnAct.textContent = "Active Member Application Pending"; btnAct.disabled = true; }
       else { btnAct.textContent = "Apply to Become Active Member"; btnAct.disabled = false; }
+      const isCancelled = String(p.status || "").toLowerCase() === "cancelled";
+      document.getElementById("btnActiveCert").style.display = p.activeMemberStatus === "Approved" ? "inline-flex" : "none";
+      document.getElementById("btnCancelCert").style.display = isCancelled ? "inline-flex" : "none";
+      document.getElementById("btnCancelReq").style.display = isCancelled ? "none" : "inline-flex";
+      document.getElementById("btnReactivateReq").style.display = isCancelled ? "inline-flex" : "none";
+      renderWorkflowTracker(res.workflowRequests || []);
 
       document.getElementById("mp_detailsGrid").innerHTML = `
         <div><strong>Full Name:</strong> ${esc(p.fullName || "—")}</div>
