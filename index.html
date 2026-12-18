@@ -887,7 +887,14 @@
                   </div>
                   <div class="form-group"><label class="form-label">District *</label><select class="form-control" id="cand_district" required onchange="onAdminCandDistChange()"></select></div>
                   <div class="form-group" id="adminCandLacSelectWrap"><label class="form-label" id="adminCandLacLabel">Constituency (No. &amp; Name) *</label><select class="form-control" id="cand_lacSelect"></select></div>
-                  <div class="form-group" id="adminCandLacTextWrap" style="display:none;"><label class="form-label">Council / Panchayat / Ward No. &amp; Name *</label><input class="form-control" id="cand_lac" placeholder="e.g. BTC - 12 Gossaigaon / Ward 5" /></div>
+                  <div class="form-group" id="adminCandLacTextWrap" style="display:none;">
+                    <label class="form-label" id="adminCandSubLabel">Council / Body / Ward *</label>
+                    <select class="form-control" id="cand_lac" onchange="onAdminCandSubChange()"></select>
+                  </div>
+                  <div class="form-group" id="adminCandWardWrap" style="display:none;">
+                    <label class="form-label" id="adminCandWardLabel">Seat / Constituency / Ward No. *</label>
+                    <select class="form-control" id="cand_wardSelect"></select>
+                  </div>
                 </div>
                 <button type="submit" class="btn btn-navy btn-sm">Save Candidate</button>
               </form>
@@ -1206,7 +1213,7 @@
             <!-- Panchayat Level & Block -->
             <div class="form-group" id="lg_candPanLevelWrap" style="display:none;">
               <label class="form-label">Panchayat Level <span class="req">*</span></label>
-              <select class="form-control" id="lg_candPanLevel">
+              <select class="form-control" id="lg_candPanLevel" onchange="onCandPanLevelChange()">
                 <option value="Zilla Parishad (ZPM)">Zilla Parishad (ZPM — District)</option>
                 <option value="Anchalik Panchayat (APM)">Anchalik Panchayat (APM — Block)</option>
                 <option value="Gaon Panchayat (GP)">Gaon Panchayat (GP — Village)</option>
@@ -1228,11 +1235,15 @@
             </div>
             <div class="form-group" id="lg_candUlbWrap" style="display:none;">
               <label class="form-label">Municipality / Town Body <span class="req">*</span></label>
-              <select class="form-control" id="lg_candUlb"><option value="">Select District first</option></select>
+              <select class="form-control" id="lg_candUlb" onchange="onCandUlbChange()"><option value="">Select District first</option></select>
             </div>
-            <div class="form-group" id="lg_candSeatTextWrap" style="display:none;">
-              <label class="form-label" id="lg_candSeatTextLabel">Ward / Seat No. &amp; Name <span class="req">*</span></label>
-              <input class="form-control" id="lg_candSeatText" placeholder="e.g. Ward No. 12 / GP Name" />
+            <div class="form-group" id="lg_candSeatSelectWrap" style="display:none;">
+              <label class="form-label" id="lg_candSeatSelectLabel">Ward / Constituency No. <span class="req">*</span></label>
+              <select class="form-control" id="lg_candSeatSelect"><option value="">Select Option</option></select>
+            </div>
+            <div class="form-group" id="lg_candWardSelectWrap" style="display:none;">
+              <label class="form-label">Ward No. <span class="req">*</span></label>
+              <select class="form-control" id="lg_candWardSelect"><option value="">Select Ward No.</option></select>
             </div>
 
             <button type="button" class="btn btn-navy btn-sm" style="width:100%;" onclick="confirmCandSelection()">Continue to Login →</button>
@@ -1822,6 +1833,75 @@
       const list = DISTRICT_ULBS[dist] || [dist + " Municipal Board"];
       el.innerHTML = '<option value="">Select Municipal Corporation / Board</option>' + list.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join("");
     }
+    function populateNumberSelect(selId, prefix, maxNum, placeholder) {
+      const el = document.getElementById(selId);
+      if (!el) return;
+      let opts = `<option value="">${placeholder}</option>`;
+      for (let i = 1; i <= maxNum; i++) {
+        opts += `<option value="${prefix} ${i}">${prefix} ${i}</option>`;
+      }
+      el.innerHTML = opts;
+    }
+    function onCandPanLevelChange() {
+      const lvl = document.getElementById("lg_candPanLevel")?.value || "";
+      const seatLbl = document.getElementById("lg_candSeatSelectLabel");
+      const wardWrap = document.getElementById("lg_candWardSelectWrap");
+      if (lvl.includes("Zilla")) {
+        if (seatLbl) seatLbl.innerHTML = 'ZP Constituency No. <span class="req">*</span>';
+        populateNumberSelect("lg_candSeatSelect", "ZP Constituency No.", 25, "Select ZP Constituency No.");
+        if (wardWrap) wardWrap.style.display = "none";
+      } else if (lvl.includes("Anchalik")) {
+        if (seatLbl) seatLbl.innerHTML = 'AP Seat No. <span class="req">*</span>';
+        populateNumberSelect("lg_candSeatSelect", "AP Seat No.", 20, "Select AP Seat No.");
+        if (wardWrap) wardWrap.style.display = "none";
+      } else {
+        if (seatLbl) seatLbl.innerHTML = 'Gaon Panchayat (GP) No. <span class="req">*</span>';
+        populateNumberSelect("lg_candSeatSelect", "GP No.", 25, "Select GP No.");
+        if (wardWrap) wardWrap.style.display = "block";
+        populateNumberSelect("lg_candWardSelect", "Ward No.", 10, "Select Ward No.");
+      }
+    }
+    function getMaxWardsForUlb(ulbName) {
+      const n = String(ulbName || "").toLowerCase();
+      if (n.includes("guwahati municipal corporation") || n.includes("gmc")) return 60;
+      if (n.includes("silchar municipal corporation")) return 42;
+      if (n.includes("dibrugarh municipal corporation")) return 22;
+      return 30;
+    }
+    function onCandUlbChange() {
+      const ulb = document.getElementById("lg_candUlb")?.value || "";
+      if (!ulb) {
+        const w = document.getElementById("lg_candWardSelect");
+        if (w) w.innerHTML = '<option value="">Select Municipality first</option>';
+        return;
+      }
+      populateNumberSelect("lg_candWardSelect", "Ward No.", getMaxWardsForUlb(ulb), "Select Ward No.");
+    }
+    function onAdminCandSubChange() {
+      const t = document.getElementById("cand_elecType")?.value || "";
+      const val = document.getElementById("cand_lac")?.value || "";
+      const wWrap = document.getElementById("adminCandWardWrap");
+      const wLbl = document.getElementById("adminCandWardLabel");
+      if (t === "Autonomous Council") {
+        const key = val.split(" (")[0];
+        const seats = COUNCIL_SEATS[key] || [];
+        wWrap.style.display = "block";
+        wLbl.textContent = "Council Constituency (No. & Name) *";
+        document.getElementById("cand_wardSelect").innerHTML = seats.length
+          ? '<option value="">Select Constituency</option>' + seats.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("")
+          : '<option value="General Constituency">General Constituency</option>';
+      } else if (t === "Municipal / ULB") {
+        wWrap.style.display = "block";
+        wLbl.textContent = "Ward No. *";
+        populateNumberSelect("cand_wardSelect", "Ward No.", getMaxWardsForUlb(val), "Select Ward No.");
+      } else if (t === "Panchayat (3-Tier)") {
+        wWrap.style.display = "block";
+        wLbl.textContent = "Seat / Ward No. *";
+        populateNumberSelect("cand_wardSelect", "Ward / Seat No.", 25, "Select Seat / Ward No.");
+      } else {
+        wWrap.style.display = "none";
+      }
+    }
     function resetCandidateSteps() {
       selCandElec = ""; selCandDist = ""; selCandLac = "";
       document.getElementById("candStep1").style.display = "block";
@@ -1839,7 +1919,7 @@
       document.getElementById("candStep2").style.display = "block";
       document.getElementById("candStep2Title").textContent = "Step 2: " + elecType;
       initCandDropdowns();
-      ["lg_candByTypeWrap","lg_candPcWrap","lg_candDistWrap","lg_candAcWrap","lg_candCouncilWrap","lg_candCouncilSeatWrap","lg_candPanLevelWrap","lg_candBlockWrap","lg_candMunTypeWrap","lg_candUlbWrap","lg_candSeatTextWrap"].forEach(id => {
+      ["lg_candByTypeWrap","lg_candPcWrap","lg_candDistWrap","lg_candAcWrap","lg_candCouncilWrap","lg_candCouncilSeatWrap","lg_candPanLevelWrap","lg_candBlockWrap","lg_candMunTypeWrap","lg_candUlbWrap","lg_candSeatSelectWrap","lg_candWardSelectWrap"].forEach(id => {
         const el = document.getElementById(id); if (el) el.style.display = "none";
       });
       if (elecType === "Lok Sabha (MP)") {
@@ -1856,15 +1936,16 @@
         document.getElementById("lg_candDistWrap").style.display = "block";
         document.getElementById("lg_candDistLabel").innerHTML = 'District (Assam) <span class="req">*</span>';
         document.getElementById("lg_candBlockWrap").style.display = "block";
-        document.getElementById("lg_candSeatTextWrap").style.display = "block";
-        document.getElementById("lg_candSeatTextLabel").innerHTML = 'Panchayat / ZP / Ward Name &amp; No. <span class="req">*</span>';
+        document.getElementById("lg_candSeatSelectWrap").style.display = "block";
+        document.getElementById("lg_candWardSelectWrap").style.display = "block";
+        onCandPanLevelChange();
       } else if (elecType === "Municipal / ULB") {
         document.getElementById("lg_candMunTypeWrap").style.display = "block";
         document.getElementById("lg_candDistWrap").style.display = "block";
         document.getElementById("lg_candDistLabel").innerHTML = 'District (Assam) <span class="req">*</span>';
         document.getElementById("lg_candUlbWrap").style.display = "block";
-        document.getElementById("lg_candSeatTextWrap").style.display = "block";
-        document.getElementById("lg_candSeatTextLabel").innerHTML = 'Ward No. <span class="req">*</span>';
+        document.getElementById("lg_candWardSelectWrap").style.display = "block";
+        onCandUlbChange();
       } else if (elecType === "By-Election") {
         document.getElementById("lg_candByTypeWrap").style.display = "block";
         updateCandByType();
@@ -1892,7 +1973,8 @@
     }
     function confirmCandSelection() {
       if (!selCandElec) { showToast("Please select an Election Type.", true); return; }
-      const seatTxt = (document.getElementById("lg_candSeatText").value || "").trim();
+      const seatSel = (document.getElementById("lg_candSeatSelect")?.value || "").trim();
+      const wardSel = (document.getElementById("lg_candWardSelect")?.value || "").trim();
       let dist = "", lac = "";
       if (selCandElec === "Lok Sabha (MP)" || (selCandElec === "By-Election" && document.getElementById("lg_candByType").value === "Lok Sabha (MP)")) {
         lac = document.getElementById("lg_candPc").value;
@@ -1911,17 +1993,18 @@
       } else if (selCandElec === "Panchayat (3-Tier)") {
         dist = document.getElementById("lg_candDist").value;
         const blk = document.getElementById("lg_candBlock").value;
-        if (!dist || !blk) { showToast("Please select District and Block.", true); return; }
-        if (!seatTxt) { showToast("Please enter Panchayat / ZP / Ward Name & No.", true); return; }
         const lvl = document.getElementById("lg_candPanLevel").value;
-        lac = lvl + " • " + blk + " • " + seatTxt;
+        if (!dist || !blk) { showToast("Please select District and Block.", true); return; }
+        if (!seatSel) { showToast("Please select your ZP / AP / GP Constituency No.", true); return; }
+        if (lvl.includes("Gaon") && !wardSel) { showToast("Please select your Ward No.", true); return; }
+        lac = lvl + " • " + blk + " • " + seatSel + (lvl.includes("Gaon") && wardSel ? " • " + wardSel : "");
       } else if (selCandElec === "Municipal / ULB") {
         dist = document.getElementById("lg_candDist").value;
         const ulb = document.getElementById("lg_candUlb").value;
         if (!dist) { showToast("Please select a District.", true); return; }
         if (!ulb) { showToast("Please select a Municipality / Town Body.", true); return; }
-        if (!seatTxt) { showToast("Please enter your Ward No.", true); return; }
-        lac = ulb + " • " + seatTxt;
+        if (!wardSel) { showToast("Please select your Ward No.", true); return; }
+        lac = ulb + " • " + wardSel;
       }
       selCandDist = dist;
       selCandLac = lac;
@@ -1951,12 +2034,28 @@
         populateAcSelect("cand_lacSelect", document.getElementById("cand_district")?.value || "");
       } else {
         selWrap.style.display = "none"; txtWrap.style.display = "block";
+        const subSel = document.getElementById("cand_lac");
+        const subLbl = document.getElementById("adminCandSubLabel");
+        if (t === "Autonomous Council") {
+          subLbl.textContent = "Autonomous Council *";
+          subSel.innerHTML = '<option value="">Select Council</option>' + ASSAM_COUNCILS.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        } else if (t === "Municipal / ULB") {
+          subLbl.textContent = "Municipality / Town Body *";
+          fillUlbs("cand_district", "cand_lac");
+        } else {
+          subLbl.textContent = "Panchayat Level *";
+          subSel.innerHTML = '<option value="Zilla Parishad (ZPM)">Zilla Parishad (ZPM)</option><option value="Anchalik Panchayat (APM)">Anchalik Panchayat (APM)</option><option value="Gaon Panchayat (GP)">Gaon Panchayat (GP)</option>';
+        }
+        onAdminCandSubChange();
       }
     }
     function onAdminCandDistChange() {
       const t = document.getElementById("cand_elecType")?.value || "";
       if (t === "Vidhan Sabha (MLA)" || t === "By-Election") {
         populateAcSelect("cand_lacSelect", document.getElementById("cand_district")?.value || "");
+      } else if (t === "Municipal / ULB") {
+        fillUlbs("cand_district", "cand_lac");
+        onAdminCandSubChange();
       }
     }
 
@@ -2580,7 +2679,7 @@
       const elecType = document.getElementById("cand_elecType").value;
       const lacVal = (elecType === "Lok Sabha (MP)" || elecType === "Vidhan Sabha (MLA)" || elecType === "By-Election")
         ? document.getElementById("cand_lacSelect").value
-        : document.getElementById("cand_lac").value.trim();
+        : [document.getElementById("cand_lac").value.split(" (")[0], document.getElementById("cand_wardSelect")?.value || ""].filter(Boolean).join(" • ");
       if (!lacVal) { showToast("Please select or enter the Constituency / Ward.", true); return; }
       const res = await apiPost({ action:"saveCandidate", sessionToken, email:cand_email.value.trim(), fullName:cand_name.value.trim(), electionType:elecType, district:cand_district.value, lac:lacVal, status:"Active" });
       if (res.error) { showToast(res.error, true); return; }
