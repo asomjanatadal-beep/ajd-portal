@@ -507,6 +507,19 @@
       background: var(--navy-50); border: 1px solid var(--navy-100); border-radius: 8px;
       padding: 7px 10px; font-size: 0.76rem; font-weight: 700; color: var(--navy-900); margin-bottom: 10px;
     }
+
+    /* ==================== UNIVERSAL BACK BUTTON & CANDIDATE LOGIN ==================== */
+    .btn-back {
+      background: var(--slate-100); border: 1px solid var(--slate-200); color: var(--navy-900);
+      font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 7px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-back:hover { background: var(--navy-50); border-color: var(--navy-800); }
+    .modal-head-left { display: flex; align-items: center; gap: 10px; }
+    .role-switch.four { grid-template-columns: repeat(4, 1fr); }
+    .gateway-grid.five { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 1024px) { .gateway-grid.five { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .gateway-grid.five { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -538,6 +551,8 @@
         <a href="mailto:asomjanatadal@gmail.com" style="opacity:0.8;">✉ asomjanatadal@gmail.com</a>
       </div>
       <div class="utility-links">
+        <button class="utility-link" onclick="openLoginModal('candidate')">Candidate Login</button>
+        <span style="opacity:0.35;">|</span>
         <button class="utility-link" onclick="openLoginModal('official')">Official Login</button>
         <span style="opacity:0.35;">|</span>
         <button class="utility-link" onclick="openLoginModal('admin')">Admin Login</button>
@@ -687,6 +702,7 @@
 
           <!-- MEMBER: EDIT PROFILE -->
           <div class="ws-pane" id="paneEditProfile">
+            <button type="button" class="btn-back" style="margin-bottom:12px;" onclick="switchWsPane('paneMemberProfile')">← Back to Profile</button>
             <h4 style="color:var(--navy-900);margin-bottom:14px;">Edit My Profile Details</h4>
             <form onsubmit="saveMemberProfileEdit(event)">
               <div class="form-grid">
@@ -718,6 +734,7 @@
 
           <!-- MEMBER: ADD NEW MEMBER (REFERRED BY LOGGED-IN MEMBER) -->
           <div class="ws-pane" id="paneAddMember">
+            <button type="button" class="btn-back" style="margin-bottom:12px;" onclick="switchWsPane('paneMemberProfile')">← Back to Profile</button>
             <h4 style="color:var(--navy-900);margin-bottom:6px;">Add a New Member Under Your Referral</h4>
             <p style="font-size:0.84rem;color:var(--slate-600);margin-bottom:16px;">This new member will automatically be tagged with your Membership ID as their referrer.</p>
             <button class="btn btn-primary" onclick="openRegisterModal(sessionUser?.userId || '', true)">+ Open Add Member Form</button>
@@ -725,11 +742,50 @@
 
           <!-- MEMBER: PARTY PUBLIC CORNER -->
           <div class="ws-pane" id="panePublicCorner">
+            <button type="button" class="btn-back" style="margin-bottom:12px;" onclick="switchWsPane('paneMemberProfile')">← Back to Profile</button>
             <h4 style="color:var(--navy-900);margin-bottom:12px;">Party Public Updates, Events &amp; Citizen Corner</h4>
             <div class="grid-3" id="dashEventsGrid" style="margin-bottom:18px;"></div>
             <button class="btn btn-navy btn-sm" onclick="closeWorkspace();document.getElementById('grievance').scrollIntoView({behavior:'smooth'});">Go to Janata's Voice →</button>
           </div>
 
+
+          <!-- CANDIDATE WAR-ROOM -->
+          <div class="ws-pane" id="paneCandidate">
+            <div class="kpi-row">
+              <div class="kpi"><span>Constituency / LAC</span><strong id="cw_lac">—</strong></div>
+              <div class="kpi red"><span>District Members</span><strong id="cw_memCount">0</strong></div>
+              <div class="kpi"><span>Local Grievances</span><strong id="cw_grvCount">0</strong></div>
+              <div class="kpi"><span>Upcoming Events</span><strong id="cw_evCount">0</strong></div>
+            </div>
+            <div class="grid-2" style="margin-bottom:18px;">
+              <div class="card" style="box-shadow:none;">
+                <h4 style="margin-bottom:10px;">Submit Ground Report</h4>
+                <form onsubmit="submitCandReport(event)">
+                  <div class="form-group"><label class="form-label">Subject *</label><input class="form-control" id="cw_subj" required /></div>
+                  <div class="form-group"><label class="form-label">Field Update / Details *</label><textarea class="form-control" id="cw_details" required></textarea></div>
+                  <button type="submit" class="btn btn-primary btn-sm">Send Report to Central Committee</button>
+                </form>
+              </div>
+              <div class="card" style="box-shadow:none;">
+                <h4 style="margin-bottom:8px;">Upcoming District Events</h4>
+                <div id="cw_events" style="font-size:0.84rem;color:var(--slate-600);">Loading...</div>
+              </div>
+            </div>
+            <h4 style="color:var(--navy-900);margin-bottom:8px;">Constituency Members</h4>
+            <div class="table-wrap" style="margin-bottom:18px;">
+              <table>
+                <thead><tr><th>Member ID</th><th>Name</th><th>Block / LAC</th><th>Mobile</th><th>Active Status</th></tr></thead>
+                <tbody id="cw_membersBody"></tbody>
+              </table>
+            </div>
+            <h4 style="color:var(--navy-900);margin-bottom:8px;">Local Public Grievances</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>LAC</th><th>Category</th><th>Details</th><th>Media</th><th>Status</th></tr></thead>
+                <tbody id="cw_grievBody"></tbody>
+              </table>
+            </div>
+          </div>
           <!-- OFFICIAL / ADMIN PANEL -->
           <div class="ws-pane" id="paneAdmin">
             <div class="sub-tabs">
@@ -815,7 +871,7 @@
 
             <div class="admin-subpane" id="subCandidates">
               <form onsubmit="saveCandidate(event)" class="card" style="box-shadow:none;margin-bottom:16px;">
-                <h4 style="margin-bottom:10px;">Add Candidate</h4>
+                <h4 style="margin-bottom:4px;">Add Candidate (Must Be an Approved Active Member)</h4><div id="candTempPwBanner" style="display:none;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:0.84rem;color:#92400e;"></div>
                 <div class="form-grid">
                   <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-control" id="cand_email" required /></div>
                   <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="cand_name" required /></div>
@@ -873,7 +929,7 @@
 
     <!-- SEPARATE LOGIN GATEWAY STRIP -->
     <section class="gateway-strip">
-      <div class="container gateway-grid">
+      <div class="container gateway-grid five">
         <div class="gw-card red-top" onclick="openRegisterModal('')">
           <strong>New Member Registration</strong>
           <span>Direct Membership • Instant AJD00012000+ ID</span>
@@ -881,6 +937,10 @@
         <div class="gw-card navy-top" onclick="openLoginModal('member')">
           <strong>Member Login</strong>
           <span>Login via Member ID or Email + Password</span>
+        </div>
+        <div class="gw-card navy-top" onclick="openLoginModal('candidate')">
+          <strong>Candidate Login</strong>
+          <span>Constituency War-Room &amp; Reports</span>
         </div>
         <div class="gw-card navy-top" onclick="openLoginModal('official')">
           <strong>Official Login</strong>
@@ -1012,7 +1072,7 @@
           <strong style="color:#fff;font-size:1rem;">AXOM JONOTA DOL</strong>
           <p style="font-size:0.82rem;margin-top:8px;">Proposed regional political organisation working across all 35 districts of Assam. অসমৰ বাবে, জনতাৰ বাবে।</p>
         </div>
-        <div class="footer-col"><h5>Portal Access</h5><a href="javascript:void(0)" onclick="openRegisterModal('')">New Member Registration</a><a href="javascript:void(0)" onclick="openLoginModal('member')">Member Login</a><a href="javascript:void(0)" onclick="openLoginModal('official')">Official Login</a><a href="javascript:void(0)" onclick="openLoginModal('admin')">Admin Login</a></div>
+        <div class="footer-col"><h5>Portal Access</h5><a href="javascript:void(0)" onclick="openRegisterModal('')">New Member Registration</a><a href="javascript:void(0)" onclick="openLoginModal('member')">Member Login</a><a href="javascript:void(0)" onclick="openLoginModal('candidate')">Candidate Login</a><a href="javascript:void(0)" onclick="openLoginModal('official')">Official Login</a><a href="javascript:void(0)" onclick="openLoginModal('admin')">Admin Login</a></div>
         <div class="footer-col"><h5>Explore</h5><a href="#about">About AJD</a><a href="#vision">Vision</a><a href="#districts">35 Districts</a><a href="#grievance">Janata's Voice</a></div>
         <div class="footer-col"><h5>Contact</h5><p style="font-size:0.84rem;">Guwahati, Assam, India</p><a href="mailto:asomjanatadal@gmail.com">✉ asomjanatadal@gmail.com</a></div>
       </div>
@@ -1027,13 +1087,14 @@
   <div class="modal-bg" id="loginModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h4 id="loginModalTitle">Member Login</h4>
+        <div class="modal-head-left"><button type="button" class="btn-back" onclick="handleLoginBack()">← Back</button><h4 id="loginModalTitle">Member Login</h4></div>
         <button class="modal-x" onclick="closeModal('loginModal')">×</button>
       </div>
       <div class="modal-body">
-        <div class="role-switch">
+        <div class="role-switch four">
           <button class="role-pill active" id="rp_member" onclick="setLoginRole('member')">Member</button>
           <button class="role-pill" id="rp_official" onclick="setLoginRole('official')">Official</button>
+          <button class="role-pill" id="rp_candidate" onclick="setLoginRole('candidate')">Candidate</button>
           <button class="role-pill" id="rp_admin" onclick="setLoginRole('admin')">Admin</button>
         </div>
         <!-- Multi-Step Official Committee Selector (shown only on Official tab) -->
@@ -1112,7 +1173,7 @@
   <div class="modal-bg" id="recoveryModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h4 id="recTitle">Account Recovery</h4>
+        <div class="modal-head-left"><button type="button" class="btn-back" onclick="closeModal('recoveryModal');openLoginModal(currentLoginRole);">← Back</button><h4 id="recTitle">Account Recovery</h4></div>
         <button class="modal-x" onclick="closeModal('recoveryModal')">×</button>
       </div>
       <div class="modal-body" id="recBody"></div>
@@ -1123,7 +1184,7 @@
   <div class="modal-bg" id="registerModal">
     <div class="modal-box wide">
       <div class="modal-head">
-        <h4 id="regModalTitle">New Member Registration — Direct Membership</h4>
+        <div class="modal-head-left"><button type="button" class="btn-back" onclick="closeModal('registerModal')">← Back</button><h4 id="regModalTitle">New Member Registration</h4></div>
         <button class="modal-x" onclick="closeModal('registerModal')">×</button>
       </div>
       <div class="modal-body">
@@ -1180,7 +1241,7 @@
   <div class="modal-bg" id="reviewModal">
     <div class="modal-box wide">
       <div class="modal-head">
-        <h4 id="reviewTitle">Member Review</h4>
+        <div class="modal-head-left"><button type="button" class="btn-back" onclick="closeModal('reviewModal')">← Back</button><h4 id="reviewTitle">Member Review</h4></div>
         <button class="modal-x" onclick="closeModal('reviewModal')">×</button>
       </div>
       <div class="modal-body" id="reviewBody"></div>
@@ -1597,11 +1658,11 @@
     }
     function setLoginRole(role) {
       currentLoginRole = role;
-      ["member","official","admin"].forEach(r => document.getElementById("rp_" + r).classList.toggle("active", r === role));
+      ["member","official","candidate","admin"].forEach(r => document.getElementById("rp_" + r)?.classList.toggle("active", r === role));
       document.getElementById("loginModalTitle").textContent =
-        role === "admin" ? "Super Admin Login" : role === "official" ? "Official Login" : "Member Login";
+        role === "admin" ? "Super Admin Login" : role === "official" ? "Official Login" : role === "candidate" ? "Candidate Login" : "Member Login";
       document.getElementById("loginRegHint").style.display = role === "member" ? "block" : "none";
-      document.getElementById("btnOfficialSetPw").style.display = role === "official" ? "inline-block" : "none";
+      document.getElementById("btnOfficialSetPw").style.display = (role === "official" || role === "candidate") ? "inline-block" : "none";
       refreshCaptcha("lg");
       if (role === "official") {
         document.getElementById("officialStepBox").style.display = "block";
@@ -1782,7 +1843,7 @@
 
       const mode = sessionUser.portalMode || (sessionUser.role === "Super Admin" ? "admin" : (sessionUser.role || "").includes("Official") ? "official" : "member");
       document.getElementById("wsTitle").textContent =
-        mode === "admin" ? "Super Admin Control Panel" : mode === "official" ? ((sessionUser.official?.level || "Committee") + " Committee Dashboard" + (sessionUser.official?.district ? " — " + sessionUser.official.district : " — All Assam")) : "Member Dashboard";
+        mode === "admin" ? "Super Admin Control Panel" : mode === "candidate" ? "Candidate War-Room" : mode === "official" ? ((sessionUser.official?.level || "Committee") + " Committee Dashboard" + (sessionUser.official?.district ? " — " + sessionUser.official.district : " — All Assam")) : "Member Dashboard";
       document.getElementById("wsSubtitle").textContent = `${sessionUser.userId || ""} • ${sessionUser.email || ""} (${mode.toUpperCase()})`;
 
       const tabs = [];
@@ -1790,6 +1851,8 @@
         tabs.push({ id:"paneMemberProfile", lbl:"My Profile & PDFs" });
         tabs.push({ id:"paneAddMember", lbl:"Add / Refer Member" });
         tabs.push({ id:"panePublicCorner", lbl:"Party Public Corner" });
+      } else if (mode === "candidate") {
+        tabs.push({ id:"paneCandidate", lbl:"Candidate War-Room" });
       } else if (mode === "official") {
         tabs.push({ id:"paneAdmin", lbl:"Official Panel" });
       } else {
@@ -1807,6 +1870,7 @@
 
       if (tabs.length) switchWsPane(tabs[0].id);
       if (mode === "member") loadMemberProfile();
+      else if (mode === "candidate") loadCandidateWarRoom();
       else loadAdminMembers();
 
       if (mode === "official" && sessionUser.mustChangePassword) {
@@ -1936,6 +2000,46 @@
       const res = await apiPost({ action: "actWorkflowRequest", sessionToken, requestId, decision, remark });
       showToast(res.message || res.error || "Updated", !!res.error);
       if (!res.error) loadWorkflowRequests();
+    }
+
+
+    function handleLoginBack() {
+      if (currentLoginRole === "official") {
+        if (document.getElementById("loginCredsForm").style.display === "block") { resetOfficialSteps(); return; }
+        if (document.getElementById("offStep3").style.display === "block") { backToOffStep2(); return; }
+        if (document.getElementById("offStep2").style.display === "block") { resetOfficialSteps(); return; }
+      }
+      closeModal("loginModal");
+    }
+
+    async function loadCandidateWarRoom() {
+      const res = await apiPost({ action: "getCandidateDashboard", sessionToken });
+      if (res.error) { showToast(res.error, true); return; }
+      const c = res.candidate || {};
+      const mems = res.members || [];
+      const grvs = res.grievances || [];
+      const evs = res.events || [];
+      document.getElementById("cw_lac").textContent = (c.district || "All") + (c.lac ? " • " + c.lac : "");
+      document.getElementById("cw_memCount").textContent = mems.length;
+      document.getElementById("cw_grvCount").textContent = grvs.length;
+      document.getElementById("cw_evCount").textContent = evs.length;
+      document.getElementById("cw_events").innerHTML = evs.length ? evs.slice(0,5).map(e => `<div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--slate-100);"><strong>${esc(e.title)}</strong><br><small>${esc(e.eventDate)} • ${esc(e.venue || "")}</small></div>`).join("") : "No upcoming events.";
+      document.getElementById("cw_membersBody").innerHTML = mems.length ? mems.map(m => `<tr><td><strong>${esc(m.refNo)}</strong></td><td>${esc(m.fullName)}</td><td>${esc(m.block)} / ${esc(m.lac)}</td><td>${esc(m.mobile)}</td><td><span class="badge ${m.activeMemberStatus==='Approved'?'badge-ok':'badge-info'}">${esc(m.activeMemberStatus || "Member")}</span></td></tr>`).join("") : '<tr><td colspan="5" style="text-align:center;padding:16px;">No members found.</td></tr>';
+      document.getElementById("cw_grievBody").innerHTML = grvs.length ? grvs.map(g => {
+        const media = [
+          g.photoFileId ? `<button class="btn btn-outline btn-sm" onclick="openDoc('${esc(g.photoFileId)}')">Photo</button>` : "",
+          g.videoFileId ? `<button class="btn btn-navy btn-sm" onclick="openDoc('${esc(g.videoFileId)}')">Video</button>` : "",
+          g.videoLink ? `<a class="btn btn-primary btn-sm" href="${esc(g.videoLink)}" target="_blank">Link</a>` : ""
+        ].filter(Boolean).join(" ") || "—";
+        return `<tr><td><strong>${esc(g.grievanceId)}</strong></td><td>${esc(g.lac)}</td><td>${esc(g.category)}</td><td>${esc(g.details)}</td><td>${media}</td><td>${esc(g.status)}</td></tr>`;
+      }).join("") : '<tr><td colspan="6" style="text-align:center;padding:16px;">No grievances found.</td></tr>';
+    }
+
+    async function submitCandReport(e) {
+      e.preventDefault();
+      const res = await apiPost({ action: "submitCandidateReport", sessionToken, subject: cw_subj.value.trim(), reportDetails: cw_details.value.trim() });
+      showToast(res.message || res.error || "Submitted", !!res.error);
+      if (!res.error) e.target.reset();
     }
 
     async function loadMemberProfile() {
@@ -2152,16 +2256,22 @@
     }
     async function saveCandidate(e) {
       e.preventDefault();
-      const res = await apiPost({ action:"saveCandidate", sessionToken, email:cand_email.value, fullName:cand_name.value, district:cand_district.value, lac:cand_lac.value, status:"Active" });
-      showToast(res.error || "Candidate saved!", !!res.error);
-      if (!res.error) { e.target.reset(); loadCandidates(); }
+      const res = await apiPost({ action:"saveCandidate", sessionToken, email:cand_email.value.trim(), fullName:cand_name.value.trim(), district:cand_district.value, lac:cand_lac.value.trim(), status:"Active" });
+      if (res.error) { showToast(res.error, true); return; }
+      if (res.tempPassword) {
+        const b = document.getElementById("candTempPwBanner");
+        b.style.display = "block";
+        b.innerHTML = `<strong>Candidate Created (${esc(res.email)})! Temp Password:</strong> <code style="background:#fff;padding:2px 8px;border-radius:4px;font-weight:800;color:#b31e1e;">${esc(res.tempPassword)}</code>`;
+      }
+      showToast(res.message || "Candidate saved!");
+      e.target.reset(); loadCandidates();
     }
 
 
     function openOfficialSetPw() {
       closeModal("loginModal");
       openModal("recoveryModal");
-      document.getElementById("recTitle").textContent = "Official — Set Permanent Password";
+      document.getElementById("recTitle").textContent = (currentLoginRole === "candidate" ? "Candidate" : "Official") + " — Set Permanent Password";
       document.getElementById("recBody").innerHTML = `
         <p style="font-size:0.82rem;color:var(--slate-600);margin-bottom:12px;">Enter the temporary password given by Super Admin — no OTP required.</p>
         <form onsubmit="submitOfficialSetPw(event)">
@@ -2179,7 +2289,7 @@
         showToast("New password and Confirm password do not match.", true); return;
       }
       const res = await apiPost({
-        action: "changeOfficialPassword",
+        action: currentLoginRole === "candidate" ? "changeCandidatePassword" : "changeOfficialPassword",
         identifier: document.getElementById("sp_id").value.trim(),
         oldPassword: document.getElementById("sp_old").value,
         newPassword: document.getElementById("sp_new").value,
@@ -2273,7 +2383,7 @@
       const mode = sessionUser.portalMode || (sessionUser.role === "Super Admin" ? "admin" : (sessionUser.role || "").includes("Official") ? "official" : "member");
       const items = [
         `<button class="pd-item" onclick="closeProfileDropdown();closeWorkspace();">🏠 Home</button>`,
-        `<button class="pd-item" onclick="closeProfileDropdown();openWorkspace();">📊 ${mode === "admin" ? "Super Admin Panel" : mode === "official" ? "Official Dashboard" : "My Dashboard"}</button>`
+        `<button class="pd-item" onclick="closeProfileDropdown();openWorkspace();">📊 ${mode === "admin" ? "Super Admin Panel" : mode === "candidate" ? "Candidate War-Room" : mode === "official" ? "Official Dashboard" : "My Dashboard"}</button>`
       ];
       if (mode === "member") {
         items.push(`<button class="pd-item" onclick="closeProfileDropdown();openWorkspace();switchWsPane('paneEditProfile');">✎ Edit Profile</button>`);
