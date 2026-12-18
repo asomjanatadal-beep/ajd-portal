@@ -602,6 +602,7 @@
               <button class="sub-tab" data-sub="subGriev" onclick="switchAdminSub(this);loadGrievances();">Grievances</button>
               <button class="sub-tab" id="btnSubOfficials" data-sub="subOfficials" onclick="switchAdminSub(this);loadOfficials();">Manage Officials</button>
               <button class="sub-tab" id="btnSubCandidates" data-sub="subCandidates" onclick="switchAdminSub(this);loadCandidates();">Manage Candidates</button>
+              <button class="sub-tab" id="btnSubActivity" data-sub="subActivity" onclick="switchAdminSub(this);loadActivityLog();">Official Activity</button>
             </div>
 
             <div class="admin-subpane active" id="subMembers">
@@ -645,7 +646,7 @@
 
             <div class="admin-subpane" id="subOfficials">
               <form onsubmit="saveOfficial(event)" class="card" style="box-shadow:none;margin-bottom:16px;">
-                <h4 style="margin-bottom:10px;">Add / Update Official</h4>
+                <h4 style="margin-bottom:4px;">Add / Update Official (Must Already Be a Registered Member)</h4><p style="font-size:0.78rem;color:var(--slate-500);margin-bottom:10px;">Fresh Gmail is not allowed. System generates a one-time temporary password for their Official Login.</p><div id="tempPwBanner" style="display:none;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:0.84rem;color:#92400e;"></div>
                 <div class="form-grid">
                   <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-control" id="off_email" required /></div>
                   <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="off_name" required /></div>
@@ -657,7 +658,7 @@
                 <button type="submit" class="btn btn-navy btn-sm">Save Official</button>
               </form>
               <div class="table-wrap">
-                <table><thead><tr><th>Email</th><th>Name</th><th>Level</th><th>District / Block</th><th>Position</th><th>Status</th></tr></thead><tbody id="officialsBody"></tbody></table>
+                <table><thead><tr><th>Email</th><th>Name</th><th>Level</th><th>District / Block</th><th>Password Status</th><th>Action</th></tr></thead><tbody id="officialsBody"></tbody></table>
               </div>
             </div>
 
@@ -674,6 +675,18 @@
               </form>
               <div class="table-wrap">
                 <table><thead><tr><th>Email</th><th>Name</th><th>District</th><th>LAC</th><th>Status</th></tr></thead><tbody id="candidatesBody"></tbody></table>
+              </div>
+            </div>
+            <div class="admin-subpane" id="subActivity">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong style="color:var(--navy-900);font-size:0.9rem;">Official Activity &amp; Audit Log</strong>
+                <button class="btn btn-outline btn-sm" onclick="loadActivityLog()">↻ Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Time</th><th>Official</th><th>Action</th><th>Target</th><th>Details</th></tr></thead>
+                  <tbody id="activityBody"><tr><td colspan="5" style="text-align:center;padding:18px;">Loading activity log...</td></tr></tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -885,7 +898,8 @@
         </form>
         <div class="recovery-links">
           <button type="button" onclick="openRecovery('userid')">Forgot User ID?</button>
-          <button type="button" onclick="openRecovery('password')">Forgot / Set Password?</button>
+          <button type="button" id="btnOfficialSetPw" style="display:none;color:var(--red-600);" onclick="openOfficialSetPw()">Set New Password</button>
+          <button type="button" onclick="openRecovery('password')">Forgot Password?</button>
         </div>
         <p id="loginRegHint" style="text-align:center;font-size:0.8rem;color:var(--slate-600);margin-top:14px;">
           New to AJD? <a href="javascript:void(0)" style="color:var(--red-600);font-weight:700;" onclick="closeModal('loginModal');openRegisterModal('');">Register as a New Member</a>
@@ -1068,7 +1082,10 @@
       getOfficialDocument: ["Loading File...", "Fetching secure document from Drive"],
       createEvent: ["Publishing Event...", "Adding event to public portal"],
       saveOfficial: ["Saving Official...", "Updating committee permissions"],
-      saveCandidate: ["Saving Candidate...", "Updating candidate list"]
+      saveCandidate: ["Saving Candidate...", "Updating candidate list"],
+      changeOfficialPassword: ["Updating Password...", "Setting your permanent Official password"],
+      resetOfficialTempPassword: ["Generating Temp Password...", "Creating new one-time password"],
+      removeMember: ["Removing Member...", "Deleting record permanently"]
     };
 
     async function apiPost(payload) {
@@ -1286,6 +1303,7 @@
       document.getElementById("loginModalTitle").textContent =
         role === "admin" ? "Super Admin Login" : role === "official" ? "Official Login" : "Member Login";
       document.getElementById("loginRegHint").style.display = role === "member" ? "block" : "none";
+      document.getElementById("btnOfficialSetPw").style.display = role === "official" ? "inline-block" : "none";
     }
     async function submitLogin(e) {
       e.preventDefault();
@@ -1356,6 +1374,7 @@
       e.preventDefault();
       const res = await apiPost({
         action: "resetPasswordWithOtp",
+        loginType: currentLoginRole,
         identifier: document.getElementById("rec_id").value.trim(),
         otp: document.getElementById("rec_otp").value.trim(),
         newPassword: document.getElementById("rec_newpw").value
@@ -1443,30 +1462,39 @@
       document.getElementById("publicSite").style.display = "none";
       document.getElementById("workspace").classList.add("active"); updateResumeBanner();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      document.getElementById("wsTitle").textContent = sessionUser.role + " Workspace";
-      document.getElementById("wsSubtitle").textContent = `${sessionUser.userId} • ${sessionUser.email}`;
 
-      const isAdmin = sessionUser.role === "Super Admin" || sessionUser.isSuperAdmin;
-      const isOff = isAdmin || (sessionUser.role || "").includes("Official") || sessionUser.isOfficial;
+      const mode = sessionUser.portalMode || (sessionUser.role === "Super Admin" ? "admin" : (sessionUser.role || "").includes("Official") ? "official" : "member");
+      document.getElementById("wsTitle").textContent =
+        mode === "admin" ? "Super Admin Control Panel" : mode === "official" ? "Official Dashboard" : "Member Dashboard";
+      document.getElementById("wsSubtitle").textContent = `${sessionUser.userId || ""} • ${sessionUser.email || ""} (${mode.toUpperCase()})`;
 
       const tabs = [];
-      if (!isAdmin && !isOff || sessionUser.userId.startsWith("AJD")) {
+      if (mode === "member") {
         tabs.push({ id:"paneMemberProfile", lbl:"My Profile & PDFs" });
         tabs.push({ id:"paneAddMember", lbl:"Add / Refer Member" });
         tabs.push({ id:"panePublicCorner", lbl:"Party Public Corner" });
+      } else if (mode === "official") {
+        tabs.push({ id:"paneAdmin", lbl:"Official Panel" });
+      } else {
+        tabs.push({ id:"paneAdmin", lbl:"Super Admin Panel" });
       }
-      if (isOff) tabs.push({ id:"paneAdmin", lbl: isAdmin ? "Super Admin Panel" : "Official Panel" });
 
       document.getElementById("wsTabs").innerHTML = tabs.map((t,i) =>
         `<button class="ws-tab ${i===0?'active':''}" data-pane="${t.id}" onclick="switchWsPane('${t.id}')">${t.lbl}</button>`
       ).join("");
 
+      const isAdmin = (mode === "admin");
       document.getElementById("btnSubOfficials").style.display = isAdmin ? "inline-block" : "none";
       document.getElementById("btnSubCandidates").style.display = isAdmin ? "inline-block" : "none";
+      document.getElementById("btnSubActivity").style.display = isAdmin ? "inline-block" : "none";
 
       if (tabs.length) switchWsPane(tabs[0].id);
-      if (tabs.some(t => t.id === "paneMemberProfile")) loadMemberProfile();
-      if (isOff) loadAdminMembers();
+      if (mode === "member") loadMemberProfile();
+      else loadAdminMembers();
+
+      if (mode === "official" && sessionUser.mustChangePassword) {
+        showToast("Please change your temporary password using 'Set New Password' on Official Login.", true);
+      }
     }
     function closeWorkspace() {
       document.getElementById("workspace").classList.remove("active");
@@ -1619,6 +1647,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-navy btn-sm" onclick="setActiveStatus('${esc(a.refNo)}','Approved')">Approve Active Member</button>
           <button class="btn btn-outline btn-sm" onclick="setActiveStatus('${esc(a.refNo)}','Rejected')">Reject Active Member</button>
+          ${sessionUser && sessionUser.portalMode === "admin" ? `<button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="removeMemberAdmin('${esc(a.refNo)}')">Remove Member</button>` : ""}
         </div>
       `;
     }
@@ -1656,13 +1685,29 @@
     }
     async function loadOfficials() {
       const res = await apiPost({ action:"getOfficials", sessionToken });
-      document.getElementById("officialsBody").innerHTML = (res.officials || []).map(o => `<tr><td>${esc(o.email)}</td><td>${esc(o.fullName)}</td><td>${esc(o.role)}</td><td>${esc(o.district)} / ${esc(o.block)}</td><td>${esc(o.position)}</td><td>${esc(o.status)}</td></tr>`).join("");
+      document.getElementById("officialsBody").innerHTML = (res.officials || []).map(o => `
+        <tr>
+          <td>${esc(o.email)}</td>
+          <td>${esc(o.fullName)}</td>
+          <td>${esc(o.role)}</td>
+          <td>${esc(o.district || "All")} / ${esc(o.block || "—")}</td>
+          <td><span class="badge ${String(o.passwordStatus).includes("Permanent")?'badge-ok':'badge-wait'}">${esc(o.passwordStatus || "Temp")}</span></td>
+          <td><button class="btn btn-outline btn-sm" onclick="resetOfficialTempPw('${esc(o.email)}')">Reset Temp Pw</button></td>
+        </tr>
+      `).join("") || '<tr><td colspan="6" style="text-align:center;padding:18px;">No officials yet.</td></tr>';
     }
     async function saveOfficial(e) {
       e.preventDefault();
-      const res = await apiPost({ action:"saveOfficial", sessionToken, email:off_email.value, fullName:off_name.value, role:off_role.value, district:off_district.value, block:off_block.value, position:off_position.value, status:"Active" });
-      showToast(res.error || "Official saved!", !!res.error);
-      if (!res.error) { e.target.reset(); loadOfficials(); }
+      const res = await apiPost({ action:"saveOfficial", sessionToken, email:off_email.value.trim(), fullName:off_name.value.trim(), role:off_role.value, district:off_district.value, block:off_block.value.trim(), position:off_position.value.trim(), status:"Active" });
+      if (res.error) { showToast(res.error, true); return; }
+      if (res.tempPassword) {
+        const b = document.getElementById("tempPwBanner");
+        b.style.display = "block";
+        b.innerHTML = `<strong>Official Created (${esc(res.email)})! Temporary Password:</strong> <code style="background:#fff;padding:2px 8px;border-radius:4px;font-size:0.95rem;color:#b31e1e;font-weight:800;">${esc(res.tempPassword)}</code><br><small>Share this with the Official. They must click <strong>Official Login → Set New Password</strong> to set their permanent password (no OTP needed).</small>`;
+      }
+      showToast(res.message || "Official saved!");
+      e.target.reset();
+      loadOfficials();
     }
     async function loadCandidates() {
       const res = await apiPost({ action:"getCandidates", sessionToken });
@@ -1673,6 +1718,69 @@
       const res = await apiPost({ action:"saveCandidate", sessionToken, email:cand_email.value, fullName:cand_name.value, district:cand_district.value, lac:cand_lac.value, status:"Active" });
       showToast(res.error || "Candidate saved!", !!res.error);
       if (!res.error) { e.target.reset(); loadCandidates(); }
+    }
+
+
+    function openOfficialSetPw() {
+      closeModal("loginModal");
+      openModal("recoveryModal");
+      document.getElementById("recTitle").textContent = "Official — Set Permanent Password";
+      document.getElementById("recBody").innerHTML = `
+        <p style="font-size:0.82rem;color:var(--slate-600);margin-bottom:12px;">Enter the temporary password given by Super Admin — no OTP required.</p>
+        <form onsubmit="submitOfficialSetPw(event)">
+          <div class="form-group"><label class="form-label">Official Email or Member ID *</label><input class="form-control" id="sp_id" required /></div>
+          <div class="form-group"><label class="form-label">Old / Temporary Password *</label><input type="password" class="form-control" id="sp_old" required /></div>
+          <div class="form-group"><label class="form-label">New Password (min 8 chars) *</label><input type="password" class="form-control" id="sp_new" required minlength="8" /></div>
+          <div class="form-group"><label class="form-label">Confirm New Password *</label><input type="password" class="form-control" id="sp_conf" required minlength="8" /></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit &amp; Set New Password</button>
+        </form>`;
+      enhancePasswordInputs();
+    }
+    async function submitOfficialSetPw(e) {
+      e.preventDefault();
+      if (document.getElementById("sp_new").value !== document.getElementById("sp_conf").value) {
+        showToast("New password and Confirm password do not match.", true); return;
+      }
+      const res = await apiPost({
+        action: "changeOfficialPassword",
+        identifier: document.getElementById("sp_id").value.trim(),
+        oldPassword: document.getElementById("sp_old").value,
+        newPassword: document.getElementById("sp_new").value,
+        confirmPassword: document.getElementById("sp_conf").value
+      });
+      showToast(res.message || res.error || "Done", !!res.error);
+      if (!res.error) { closeModal("recoveryModal"); openLoginModal("official"); }
+    }
+
+    async function removeMemberAdmin(refNo) {
+      if (!confirm("Permanently remove member " + refNo + "? This cannot be undone.")) return;
+      const res = await apiPost({ action: "removeMember", sessionToken, refNo });
+      showToast(res.error || ("Member " + refNo + " removed."), !!res.error);
+      if (!res.error) { closeModal("reviewModal"); loadAdminMembers(); }
+    }
+
+    async function resetOfficialTempPw(email) {
+      const res = await apiPost({ action: "resetOfficialTempPassword", sessionToken, email });
+      if (res.error) { showToast(res.error, true); return; }
+      const b = document.getElementById("tempPwBanner");
+      b.style.display = "block";
+      b.innerHTML = `<strong>Temporary Password for ${esc(email)}:</strong> <code style="background:#fff;padding:2px 8px;border-radius:4px;font-size:0.95rem;color:#b31e1e;font-weight:800;">${esc(res.tempPassword)}</code> &nbsp;<small>(Share with Official; they will change it via Official Login → Set New Password)</small>`;
+      showToast("Temporary password generated!");
+      loadOfficials();
+    }
+
+    async function loadActivityLog() {
+      const res = await apiPost({ action: "getOfficialActivityLog", sessionToken });
+      const logs = res.logs || [];
+      document.getElementById("activityBody").innerHTML = logs.length ? logs.map(l => `
+        <tr>
+          <td style="white-space:nowrap;">${formatDate(l.timestamp)}</td>
+          <td><strong>${esc(l.name || "")}</strong><br><small>${esc(l.email || "")}</small></td>
+          <td><span class="badge badge-info">${esc(l.action)}</span></td>
+          <td>${esc(l.target || "—")}</td>
+          <td>${esc(l.details || "")}</td>
+        </tr>
+      `).join("") : '<tr><td colspan="5" style="text-align:center;padding:18px;">No official activity yet.</td></tr>';
     }
 
     document.addEventListener("DOMContentLoaded", () => {
