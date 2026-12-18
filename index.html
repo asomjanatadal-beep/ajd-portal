@@ -694,8 +694,8 @@
                 <div class="form-group"><label class="form-label">Mobile</label><input class="form-control" id="ep_mobile" pattern="[0-9]{10}" maxlength="10" /></div>
                 <div class="form-group"><label class="form-label">WhatsApp</label><input class="form-control" id="ep_whatsapp" pattern="[0-9]{10}" maxlength="10" /></div>
                 <div class="form-group"><label class="form-label">Blood Group</label><input class="form-control" id="ep_bloodGroup" /></div>
-                <div class="form-group"><label class="form-label">District</label><select class="form-control" id="ep_district"></select></div>
-                <div class="form-group"><label class="form-label">Development Block</label><input class="form-control" id="ep_block" /></div>
+                <div class="form-group"><label class="form-label">District</label><select class="form-control" id="ep_district" onchange="fillBlocks('ep_district','ep_block')"></select></div>
+                <div class="form-group"><label class="form-label">Development Block</label><select class="form-control" id="ep_block"><option value="">Select District first</option></select></div>
                 <div class="form-group"><label class="form-label">LAC</label><input class="form-control" id="ep_lac" /></div>
                 <div class="form-group"><label class="form-label">Village / Ward</label><input class="form-control" id="ep_village" /></div>
                 <div class="form-group"><label class="form-label">Post Office</label><input class="form-control" id="ep_po" /></div>
@@ -802,8 +802,8 @@
                   <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="off_name" required /></div>
                   <div class="form-group"><label class="form-label">Wing *</label><select class="form-control" id="off_wing"><option>Main / Core Committee</option><option>Youth Wing</option><option>Women's Wing</option><option>Farmers &amp; Labour Wing</option></select></div>
                   <div class="form-group"><label class="form-label">Level</label><select class="form-control" id="off_role"><option>Block</option><option>District</option><option>Central</option></select></div>
-                  <div class="form-group"><label class="form-label">District</label><select class="form-control" id="off_district"></select></div>
-                  <div class="form-group"><label class="form-label">Block</label><input class="form-control" id="off_block" /></div>
+                  <div class="form-group"><label class="form-label">District</label><select class="form-control" id="off_district" onchange="fillBlocks('off_district','off_block')"></select></div>
+                  <div class="form-group"><label class="form-label">Block</label><select class="form-control" id="off_block"><option value="">All / Optional</option></select></div>
                   <div class="form-group"><label class="form-label">Position</label><input class="form-control" id="off_position" /></div>
                 </div>
                 <button type="submit" class="btn btn-navy btn-sm">Save Official</button>
@@ -1065,11 +1065,11 @@
             </div>
             <div class="form-group">
               <label class="form-label">District (Assam) <span class="req">*</span></label>
-              <select class="form-control" id="lg_offDistrict"></select>
+              <select class="form-control" id="lg_offDistrict" onchange="fillBlocks('lg_offDistrict','lg_offBlock')"></select>
             </div>
             <div class="form-group" id="lg_offBlockWrap" style="display:none;">
               <label class="form-label">Development Block <span class="req">*</span></label>
-              <input class="form-control" id="lg_offBlock" placeholder="Enter your Block name" />
+              <select class="form-control" id="lg_offBlock"><option value="">Select District first</option></select>
             </div>
             <button type="button" class="btn btn-navy btn-sm" style="width:100%;" onclick="confirmOffLocation()">Continue to Login →</button>
           </div>
@@ -1143,8 +1143,8 @@
             </div>
             <div class="form-group"><label class="form-label">Mobile Number <span class="req">*</span></label><input type="tel" class="form-control" id="r_mobile" required pattern="[0-9]{10}" maxlength="10" /></div>
             <div class="form-group"><label class="form-label">WhatsApp Number</label><input type="tel" class="form-control" id="r_whatsapp" pattern="[0-9]{10}" maxlength="10" /></div>
-            <div class="form-group"><label class="form-label">District (Assam) <span class="req">*</span></label><select class="form-control" id="r_district" required></select></div>
-            <div class="form-group"><label class="form-label">Development Block <span class="req">*</span></label><input class="form-control" id="r_block" required /></div>
+            <div class="form-group"><label class="form-label">District (Assam) <span class="req">*</span></label><select class="form-control" id="r_district" required onchange="fillBlocks('r_district','r_block')"></select></div>
+            <div class="form-group"><label class="form-label">Development Block <span class="req">*</span></label><select class="form-control" id="r_block" required><option value="">Select District first</option></select></div>
             <div class="form-group"><label class="form-label">LAC (Constituency) <span class="req">*</span></label><input class="form-control" id="r_lac" required /></div>
             <div class="form-group"><label class="form-label">Village / Ward <span class="req">*</span></label><input class="form-control" id="r_village" required /></div>
             <div class="form-group"><label class="form-label">Post Office <span class="req">*</span></label><input class="form-control" id="r_po" required /></div>
@@ -1212,6 +1212,24 @@
       {name:"Sivasagar",blocks:5},{name:"Sonitpur",blocks:6},{name:"South Salmara-Mankachar",blocks:4},
       {name:"Tamulpur",blocks:3},{name:"Tinsukia",blocks:7},{name:"Udalguri",blocks:9},{name:"West Karbi Anglong",blocks:4}
     ];
+
+
+    const DISTRICT_BLOCKS = {"Bajali": ["Bajali", "Bhabanipur"], "Baksa": ["Barama", "Baska", "Dhamdhama", "Jalah"], "Barpeta": ["Barpeta", "Chakchaka", "Chenga", "Gobardhana", "Gomaphulbari", "Mandia", "Pakabetbari", "Ruposhi", "Sarukhetri"], "Biswanath": ["Baghmara", "Behali", "Biswanath", "Chaiduar", "Naduar", "Pub Chaiduar", "Sakomatha", "Sootea"], "Bongaigaon": ["Boitamari", "Dangtol", "Srijangram", "Tapattary"], "Cachar": ["Banskandi", "Barjalenga", "Binnakandi", "Borkhola", "Kalain", "Katigorah", "Lakhipur", "Narsingpur", "Palonghat", "Rajabazar", "Salchapra", "Silchar", "Sonai", "Tapang", "Udharbond"], "Charaideo": ["Lakuwa", "Sapekhati", "Sonari", "West Abhaipur"], "Chirang": ["Borobazar", "Manikpur", "Manikpur Part", "Sidli-Chirang"], "Darrang": ["Bechimari", "Dalgaon-Sialmari", "Goreswar", "Khoirabari", "Pachim-Mangaldai", "Pub-Mangaldai", "Sipajhar"], "Dhemaji": ["Bordoloni", "Dhemaji", "Machkhowa", "Murkongselek", "Sissiborgaon"], "Dhubri": ["Agomani", "Bilasipara", "Birshing-Jarua", "Chapar Salkocha", "Debitola", "Gauripur", "Golakganj", "Hatidhura", "Mahamaya", "Nayeralga", "Rupshi"], "Dibrugarh": ["Barbaruah", "Joypur", "Khowang", "Lahoal", "Panitola", "Tengakhat", "Tingkhong"], "Dima Hasao": ["Diyang Valley", "Diyungbra", "Harangajao", "Jatinga Valley", "New Sangbar"], "Goalpara": ["Balijana", "Jaleswar", "Kharmuza", "Krishnai", "Kuchdhowa", "Lakhipur", "Matia", "Rongjuli"], "Golaghat": ["Golaghat Central", "Golaghat East", "Golaghat North", "Golaghat South", "Golaghat West", "Gomariguri", "Kakodonga", "Morongi"], "Hailakandi": ["Algapur", "Hailakandi", "Katlicherra", "Lala", "South Hailakandi"], "Hojai": ["Binakandi", "Dhalpukhuri", "Jugijan", "Lumding", "Udali"], "Jorhat": ["Jorhat", "Jorhat Central", "Jorhat East", "Kaliapani", "North West Jorhat", "Titabor"], "Kamrup": ["Bezera", "Bihdia-Jajikona", "Boko", "Bongaon", "Chamaria", "Chayani", "Chaygaon", "Goroimari", "Hajo", "Kamalpur", "Rampur", "Rangia", "Rani", "Sualkuchi"], "Kamrup Metro": ["Bezera (Part)", "Chandrapur", "Dimoria", "Rani (Part)"], "Karbi Anglong": ["Bokajan", "Howraghat", "Langsomepi", "Lumbajong", "Nilip", "Rongmongwe", "Samelangso"], "Karimganj": ["Badarpur", "Dullavcherra", "Lowairpoa", "North Karimganj", "Patharkandi", "Ramkrishna Nagar", "South Karimganj"], "Kokrajhar": ["Chapor-Salkocha-BTC", "Dotma", "Gossaigaon", "Kachugaon", "Kokrajhar"], "Lakhimpur": ["Bihpuria", "Boginadi", "Dhakuakhana", "Ghilamara", "Karunabari", "Lakhimpur", "Narayanpur", "Nowboicha", "Telahi"], "Majuli": ["Majuli", "Ujani Majuli"], "Morigaon": ["Bhurbandha", "Dolongghat (Part)", "Kapili", "Laharighat", "Mayang", "Moirabari"], "Nagaon": ["Bajiagaon", "Barhampur", "Batadrava", "Dolongghat", "Juria", "Kaliabor", "Kapili Pt. I", "Kathiatoli", "Khagarijan", "Laokhowa", "Moirabari Part", "Pachim Kaliabor", "Pakhimoria", "Raha", "Rupahi"], "Nalbari": ["Barigog Banbhag", "Barkhetri", "Borbhag", "Madhupur", "Paschim Nalbari", "Pub Nalbari", "Tihu"], "Sivasagar": ["Amguri", "Demow", "Gaurisagar", "Nazira", "Sivasagar"], "Sonitpur": ["Balipara", "Bihaguri", "Borchala", "Dhekiajuli", "Gabhoru", "Rangapara"], "South Salmara-Mankachar": ["Fekamari", "Jamadarhat", "Mankachar", "South Salmara"], "Tamulpur": ["Goreswar", "Nagrijuli", "Tamulpur"], "Tinsukia": ["Guijan", "Hapjan", "Itakhuli", "Kakopathar", "Margherita", "Sadiya", "Saikhowa"], "Udalguri": ["Bechimari", "Bhergaon", "Borsola", "Kalaigaon", "Mazbat", "Odalguri", "Paschim-Mangaldai", "Pub-Mangaldai", "Rowta"], "West Karbi Anglong": ["Amri", "Chinthong", "Rongkhang", "Socheng"]};
+
+    function fillBlocks(distId, blockId, selectedBlock) {
+      const dist = document.getElementById(distId)?.value || "";
+      const bEl = document.getElementById(blockId);
+      if (!bEl) return;
+      const list = DISTRICT_BLOCKS[dist] || [];
+      if (!dist) {
+        bEl.innerHTML = '<option value="">Select District first</option>';
+        return;
+      }
+      bEl.innerHTML = '<option value="">Select Block</option>' + list.map(b =>
+        `<option value="${esc(b)}">${esc(b)}</option>`
+      ).join("");
+      if (selectedBlock) bEl.value = selectedBlock;
+    }
 
     const I18N = {
       en: {
@@ -1967,6 +1985,7 @@
         const map = { po:"postOffice", ps:"policeStation", pin:"pinCode", wing:"preferredWing" };
         el.value = p[map[k] || k] || "";
       });
+      fillBlocks("ep_district", "ep_block", p.block || "");
 
       const refs = res.referrals || [];
       document.getElementById("mp_referralsBody").innerHTML = refs.length ? refs.map(r => `
