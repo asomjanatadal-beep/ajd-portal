@@ -836,19 +836,28 @@
                   <div class="form-group"><label class="form-label">Time</label><input class="form-control" id="ev_time" placeholder="10:30 AM" /></div>
                   <div class="form-group"><label class="form-label">Venue *</label><input class="form-control" id="ev_venue" required /></div>
                   <div class="form-group full"><label class="form-label">Description</label><textarea class="form-control" id="ev_desc" placeholder="Event agenda, speakers, gathering details..."></textarea></div>
-                  <div class="form-group">
-                    <label class="form-label">Banner / Photo (Optional, Max 10 MB)</label>
-                    <input type="file" class="form-control" id="ev_banner" accept="image/*" onchange="onEvBannerSelect(this)" />
-                    <img id="ev_bannerPreview" style="display:none;margin-top:8px;width:100%;max-height:140px;object-fit:cover;border-radius:8px;border:1px solid var(--slate-200);" alt="Banner preview" />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Short Video (Optional, Max 25 MB)</label>
-                    <input type="file" class="form-control" id="ev_video" accept="video/mp4,video/webm" onchange="onEvVideoSelect(this)" />
-                    <video id="ev_videoPreview" controls style="display:none;margin-top:8px;width:100%;max-height:140px;border-radius:8px;border:1px solid var(--slate-200);"></video>
-                  </div>
                   <div class="form-group full">
-                    <label class="form-label">External Link / Large Video Link (YouTube, Google Drive, Live Stream, News)</label>
-                    <input type="url" class="form-control" id="ev_link" placeholder="https://youtube.com/... or https://drive.google.com/..." />
+                    <label class="form-label">Event Media Gallery (Multiple Photos, Banners, Videos &amp; Links — Full Control)</label>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                      <label class="btn btn-navy btn-sm" style="cursor:pointer;margin:0;">
+                        + Add Photos / Banners
+                        <input type="file" id="ev_multiPhotos" accept="image/*" multiple style="display:none;" onchange="addEvPhotos(this)" />
+                      </label>
+                      <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;">
+                        + Add Short Videos (≤25 MB)
+                        <input type="file" id="ev_multiVideos" accept="video/mp4,video/webm" multiple style="display:none;" onchange="addEvVideos(this)" />
+                      </label>
+                      <button type="button" class="btn btn-outline btn-sm" onclick="toggleEvLinkAdder()">+ Add Link / YouTube</button>
+                    </div>
+                    <div id="ev_linkAdder" style="display:none;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:10px;margin-bottom:10px;">
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <input type="url" class="form-control" id="ev_linkUrl" placeholder="https://youtube.com/... or https://drive.google.com/..." style="flex:2;min-width:200px;" />
+                        <input type="text" class="form-control" id="ev_linkLabel" placeholder="Label (e.g. Rally Live)" style="flex:1;min-width:140px;" />
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addEvLink()">Add</button>
+                      </div>
+                    </div>
+                    <div id="ev_mediaQueue" style="display:flex;flex-direction:column;gap:8px;"></div>
+                    <small style="color:var(--slate-500);font-size:0.74rem;display:block;margin-top:6px;">Item <strong>#1 (★ Main)</strong> appears first on the Event Card. Use <strong>↑ / ↓</strong> to reorder or <strong>Set as Main</strong> to pick your cover photo/video.</small>
                   </div>
                 </div>
                 <button type="submit" class="btn btn-primary btn-sm" id="btnPublishEvent">Publish Event</button>
@@ -1697,41 +1706,89 @@
     }
 
     /* Events */
+    let CACHED_EVENTS = [];
+    function openEventGallery(evIdx) {
+      const ev = CACHED_EVENTS[evIdx];
+      if (!ev) return;
+      document.getElementById("evGalTitle").textContent = ev.title + " (" + (ev.mediaList || []).length + " media)";
+      const body = document.getElementById("evGalBody");
+      body.innerHTML = (ev.mediaList || []).map((m, i) => {
+        const badge = i === 0 ? '<span class="badge badge-ok" style="margin-right:6px;">★ Main (#1)</span>' : `<span class="badge badge-info" style="margin-right:6px;">#${i + 1}</span>`;
+        if (m.type === "image") {
+          return `<div style="border:1px solid var(--slate-200);border-radius:10px;padding:10px;">
+            <div style="margin-bottom:6px;font-size:0.82rem;font-weight:700;">${badge}${esc(m.label || "Photo")}</div>
+            <a href="${esc(m.url)}" target="_blank"><img src="${esc(m.url)}" style="width:100%;max-height:360px;object-fit:contain;border-radius:8px;background:#0b1a3c08;" /></a>
+          </div>`;
+        } else if (m.type === "video") {
+          const iframeSrc = m.previewUrl || (m.fileId ? "https://drive.google.com/file/d/" + m.fileId + "/preview" : "");
+          return `<div style="border:1px solid var(--slate-200);border-radius:10px;padding:10px;">
+            <div style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:0.82rem;font-weight:700;">${badge}${esc(m.label || "Video")}</span>
+              <a href="${esc(m.url)}" target="_blank" class="btn btn-navy btn-sm">Open Full ↗</a>
+            </div>
+            ${iframeSrc ? `<iframe src="${esc(iframeSrc)}" style="width:100%;height:280px;border:0;border-radius:8px;" allow="autoplay; encrypted-media" allowfullscreen></iframe>` : ""}
+          </div>`;
+        } else {
+          return `<div style="border:1px solid var(--slate-200);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="font-size:0.84rem;font-weight:700;">${badge}🔗 ${esc(m.label || "External Link")}</span>
+            <a href="${esc(m.url)}" target="_blank" class="btn btn-primary btn-sm">Open Link ↗</a>
+          </div>`;
+        }
+      }).join("");
+      openModal("evGalleryModal");
+    }
     async function loadEvents() {
       const res = await apiPost({ action: "getEvents" });
       const evs = res.events || [];
+      CACHED_EVENTS = evs;
       const ab = document.getElementById("adminEventsBody");
       if (ab) {
-        ab.innerHTML = evs.length ? evs.map(ev => {
-          const mediaTags = [
-            ev.bannerUrl ? `<a href="${esc(ev.bannerUrl)}" target="_blank" class="badge badge-ok" style="text-decoration:none;">Banner</a>` : "",
-            ev.videoUrl ? `<a href="${esc(ev.videoUrl)}" target="_blank" class="badge badge-info" style="text-decoration:none;">Video</a>` : "",
-            ev.mediaLink ? `<a href="${esc(ev.mediaLink)}" target="_blank" class="badge badge-wait" style="text-decoration:none;">Link</a>` : ""
-          ].filter(Boolean).join(" ") || "—";
+        ab.innerHTML = evs.length ? evs.map((ev, idx) => {
+          const list = ev.mediaList || [];
+          const mediaSummary = list.length
+            ? `<button type="button" class="btn btn-outline btn-sm" onclick="openEventGallery(${idx})">🖼 ${list.length} item${list.length>1?"s":""}</button>`
+            : "—";
           return `<tr>
             <td><strong>${esc(ev.title)}</strong></td>
             <td>${esc(ev.eventDate)}${ev.eventTime ? " • " + esc(ev.eventTime) : ""}<br><small>${esc(ev.venue || "")}</small></td>
             <td>${esc(ev.level || "Central")}${ev.district ? "<br><small>" + esc(ev.district) + "</small>" : ""}</td>
-            <td>${mediaTags}</td>
+            <td>${mediaSummary}</td>
             <td><button class="btn btn-outline btn-sm" style="color:var(--red-600);border-color:var(--red-600);" onclick="deleteEvent('${esc(ev.eventId)}')">Delete</button></td>
           </tr>`;
         }).join("") : '<tr><td colspan="5" style="text-align:center;padding:16px;">No events published yet.</td></tr>';
       }
       if (!evs.length) return;
-      const html = evs.slice(0, 6).map(ev => {
-        const banner = ev.bannerUrl ? `<a href="${esc(ev.bannerUrl)}" target="_blank"><img src="${esc(ev.bannerUrl)}" alt="${esc(ev.title)}" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px;border:1px solid var(--slate-100);" onerror="this.style.display='none'" /></a>` : "";
-        const btns = [
-          ev.videoUrl ? `<a href="${esc(ev.videoUrl)}" target="_blank" class="btn btn-navy btn-sm">▶ Watch Video</a>` : "",
-          ev.mediaLink ? `<a href="${esc(ev.mediaLink)}" target="_blank" class="btn btn-primary btn-sm">🔗 View Link</a>` : ""
-        ].filter(Boolean).join(" ");
+      const html = evs.slice(0, 6).map((ev, idx) => {
+        const list = ev.mediaList || [];
+        const main = list[0] || null;
+        let heroHtml = "";
+        if (main && main.type === "image") {
+          heroHtml = `<img src="${esc(main.url)}" alt="${esc(ev.title)}" onclick="openEventGallery(${idx})" style="width:100%;height:170px;object-fit:cover;border-radius:8px;margin-bottom:10px;cursor:pointer;border:1px solid var(--slate-100);" onerror="this.style.display='none'" />`;
+        } else if (main && main.type === "video") {
+          const iframeSrc = main.previewUrl || (main.fileId ? "https://drive.google.com/file/d/" + main.fileId + "/preview" : "");
+          heroHtml = iframeSrc
+            ? `<iframe src="${esc(iframeSrc)}" style="width:100%;height:170px;border:0;border-radius:8px;margin-bottom:10px;" allowfullscreen></iframe>`
+            : `<a href="${esc(main.url)}" target="_blank" class="btn btn-navy btn-sm" style="margin-bottom:10px;width:100%;">▶ Play Main Video</a>`;
+        } else if (main && main.type === "link") {
+          heroHtml = `<a href="${esc(main.url)}" target="_blank" class="btn btn-primary btn-sm" style="margin-bottom:10px;width:100%;">🔗 ${esc(main.label || "Open Main Link")}</a>`;
+        }
+        const stripHtml = list.length > 1
+          ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+              ${list.slice(0, 4).map((m, mi) => m.type === "image"
+                ? `<img src="${esc(m.url)}" onclick="openEventGallery(${idx})" title="#${mi+1} ${esc(m.label||"Photo")}" style="width:44px;height:34px;object-fit:cover;border-radius:4px;cursor:pointer;border:${mi===0?'2px solid var(--red-600)':'1px solid var(--slate-200)'};" />`
+                : `<button type="button" onclick="openEventGallery(${idx})" style="height:34px;padding:0 8px;font-size:0.72rem;border-radius:4px;border:1px solid var(--slate-200);background:var(--slate-50);cursor:pointer;">${m.type==='video'?'▶ Video':'🔗 Link'}</button>`
+              ).join("")}
+              <button type="button" class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="openEventGallery(${idx})">View All (${list.length})</button>
+            </div>`
+          : (list.length === 1 ? `<div style="margin-top:8px;"><button type="button" class="btn btn-outline btn-sm" onclick="openEventGallery(${idx})">${main.type==='video'?'▶ Open Video':'🔍 View Media'}</button></div>` : "");
         return `
         <div class="card">
-          ${banner}
+          ${heroHtml}
           <span class="badge badge-info" style="margin-bottom:6px;">${esc(ev.level || "Central")} • ${esc(ev.district || "Assam")}</span>
           <h4>${esc(ev.title)}</h4>
           <p>${esc(ev.eventDate)} ${ev.eventTime ? "• " + esc(ev.eventTime) : ""}<br>${ev.venue ? "📍 " + esc(ev.venue) : ""}</p>
           <p style="margin-top:6px;">${esc(ev.description || "")}</p>
-          ${btns ? `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">${btns}</div>` : ""}
+          ${stripHtml}
         </div>`;
       }).join("");
       document.getElementById("publicEventsGrid").innerHTML = html;
@@ -2682,50 +2739,113 @@
       for (let i = 0; i < chars.length; i++) arr[i] = chars.charCodeAt(i);
       window.open(URL.createObjectURL(new Blob([arr], { type: res.mimeType || "application/octet-stream" })), "_blank");
     }
-    let evBannerB64 = "", evVideoB64 = "", evVideoMime = "";
-    async function onEvBannerSelect(input) {
-      const f = input.files?.[0];
-      const prev = document.getElementById("ev_bannerPreview");
-      evBannerB64 = "";
-      if (!f) { prev.style.display = "none"; return; }
-      if (f.size > 10 * 1024 * 1024) { showToast("Banner must be under 10 MB.", true); input.value = ""; prev.style.display = "none"; return; }
-      evBannerB64 = await compressImage(f, 1400, 0.82);
-      prev.src = "data:image/jpeg;base64," + evBannerB64;
-      prev.style.display = "block";
+    let evMediaQueue = [];
+    function renderEvMediaQueue() {
+      const box = document.getElementById("ev_mediaQueue");
+      if (!box) return;
+      if (!evMediaQueue.length) {
+        box.innerHTML = '<div style="font-size:0.78rem;color:var(--slate-400);padding:8px;border:1px dashed var(--slate-200);border-radius:8px;text-align:center;">No media added yet. Add multiple photos, banners, videos or links above.</div>';
+        return;
+      }
+      box.innerHTML = evMediaQueue.map((m, i) => {
+        const thumb = m.type === "image"
+          ? `<img src="data:image/jpeg;base64,${m.base64}" style="width:60px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;border:1px solid var(--slate-200);" />`
+          : m.type === "video"
+            ? `<div style="width:60px;height:44px;border-radius:6px;background:var(--navy-900);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;flex-shrink:0;">▶ VID</div>`
+            : `<div style="width:60px;height:44px;border-radius:6px;background:#fef3c7;color:#92400e;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;flex-shrink:0;">🔗 LINK</div>`;
+        const mainBadge = i === 0
+          ? `<span class="badge badge-ok" style="font-size:0.68rem;">★ Main</span>`
+          : `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:0.68rem;" onclick="setEvMediaMain(${i})">Set Main</button>`;
+        return `<div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid ${i===0?'#16a34a':'var(--slate-200)'};border-radius:8px;padding:7px 10px;flex-wrap:wrap;">
+          <strong style="font-size:0.8rem;color:var(--navy-900);min-width:22px;">#${i + 1}</strong>
+          ${thumb}
+          <div style="flex:1;min-width:120px;">
+            <input type="text" class="form-control" style="padding:4px 8px;font-size:0.78rem;" value="${esc(m.label || "")}" onchange="evMediaQueue[${i}].label=this.value" placeholder="Caption / label" />
+            <div style="font-size:0.68rem;color:var(--slate-500);margin-top:2px;">${m.type.toUpperCase()}${m.url ? " • " + esc(m.url.slice(0,40)) : ""}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            ${mainBadge}
+            <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:0.74rem;" ${i===0?'disabled':''} onclick="moveEvMedia(${i}, -1)" title="Move Up">↑</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:0.74rem;" ${i===evMediaQueue.length-1?'disabled':''} onclick="moveEvMedia(${i}, 1)" title="Move Down">↓</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:0.74rem;color:var(--red-600);border-color:var(--red-600);" onclick="removeEvMedia(${i})" title="Remove">✕</button>
+          </div>
+        </div>`;
+      }).join("");
     }
-    function onEvVideoSelect(input) {
-      const f = input.files?.[0];
-      const prev = document.getElementById("ev_videoPreview");
-      evVideoB64 = ""; evVideoMime = "";
-      if (!f) { prev.style.display = "none"; return; }
-      if (f.size > 25 * 1024 * 1024) { showToast("Short video must be under 25 MB. Use the Link field for larger videos.", true); input.value = ""; prev.style.display = "none"; return; }
-      const r = new FileReader();
-      r.onload = () => {
-        evVideoB64 = String(r.result).split(",")[1] || "";
-        evVideoMime = f.type || "video/mp4";
-        prev.src = URL.createObjectURL(f);
-        prev.style.display = "block";
-      };
-      r.readAsDataURL(f);
+    async function addEvPhotos(input) {
+      const files = Array.from(input.files || []);
+      for (const f of files) {
+        if (f.size > 10 * 1024 * 1024) { showToast(f.name + " is over 10 MB — skipped.", true); continue; }
+        const b64 = await compressImage(f, 1400, 0.82);
+        evMediaQueue.push({ type: "image", base64: b64, label: f.name.replace(/\.[^.]+$/, "") });
+      }
+      input.value = "";
+      renderEvMediaQueue();
+    }
+    function addEvVideos(input) {
+      const files = Array.from(input.files || []);
+      let pending = 0;
+      files.forEach(f => {
+        if (f.size > 25 * 1024 * 1024) { showToast(f.name + " exceeds 25 MB. Use '+ Add Link / YouTube' for large videos.", true); return; }
+        pending++;
+        const r = new FileReader();
+        r.onload = () => {
+          evMediaQueue.push({ type: "video", base64: String(r.result).split(",")[1] || "", mimeType: f.type || "video/mp4", label: f.name.replace(/\.[^.]+$/, "") });
+          pending--;
+          if (pending <= 0) renderEvMediaQueue();
+        };
+        r.readAsDataURL(f);
+      });
+      input.value = "";
+    }
+    function toggleEvLinkAdder() {
+      const el = document.getElementById("ev_linkAdder");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+    function addEvLink() {
+      const url = (document.getElementById("ev_linkUrl")?.value || "").trim();
+      const label = (document.getElementById("ev_linkLabel")?.value || "").trim() || "External Link";
+      if (!url || !/^https?:\/\//i.test(url)) { showToast("Please enter a valid https:// link.", true); return; }
+      evMediaQueue.push({ type: "link", url, label });
+      document.getElementById("ev_linkUrl").value = "";
+      document.getElementById("ev_linkLabel").value = "";
+      document.getElementById("ev_linkAdder").style.display = "none";
+      renderEvMediaQueue();
+    }
+    function moveEvMedia(idx, dir) {
+      const ni = idx + dir;
+      if (ni < 0 || ni >= evMediaQueue.length) return;
+      const tmp = evMediaQueue[idx];
+      evMediaQueue[idx] = evMediaQueue[ni];
+      evMediaQueue[ni] = tmp;
+      renderEvMediaQueue();
+    }
+    function setEvMediaMain(idx) {
+      if (idx <= 0 || idx >= evMediaQueue.length) return;
+      const [item] = evMediaQueue.splice(idx, 1);
+      evMediaQueue.unshift(item);
+      renderEvMediaQueue();
+    }
+    function removeEvMedia(idx) {
+      evMediaQueue.splice(idx, 1);
+      renderEvMediaQueue();
     }
     async function submitEvent(e) {
       e.preventDefault();
       const btn = document.getElementById("btnPublishEvent");
-      btn.disabled = true; btn.textContent = "Publishing...";
+      btn.disabled = true; btn.textContent = "Publishing (" + evMediaQueue.length + " media)...";
       const res = await apiPost({
         action:"createEvent", sessionToken,
         title:ev_title.value, level:ev_level.value, district:ev_district.value, block:"",
         eventDate:ev_date.value, eventTime:ev_time.value, venue:ev_venue.value, description:ev_desc.value,
-        bannerBase64:evBannerB64, videoBase64:evVideoB64, videoMimeType:evVideoMime,
-        mediaLink:(document.getElementById("ev_link")?.value || "").trim()
+        mediaItems: evMediaQueue.map((m, i) => ({ ...m, isMain: i === 0 }))
       });
       btn.disabled = false; btn.textContent = "Publish Event";
-      showToast(res.error || "Event published with media!", !!res.error);
+      showToast(res.error || "Event published with " + evMediaQueue.length + " media item(s)!", !!res.error);
       if (!res.error) {
         e.target.reset();
-        evBannerB64 = ""; evVideoB64 = ""; evVideoMime = "";
-        document.getElementById("ev_bannerPreview").style.display = "none";
-        document.getElementById("ev_videoPreview").style.display = "none";
+        evMediaQueue = [];
+        renderEvMediaQueue();
         loadEvents();
       }
     }
@@ -2735,6 +2855,7 @@
       showToast(res.error || "Event deleted.", !!res.error);
       if (!res.error) loadEvents();
     }
+    setTimeout(renderEvMediaQueue, 300);
     async function loadOfficials() {
       const res = await apiPost({ action:"getOfficials", sessionToken });
       document.getElementById("officialsBody").innerHTML = (res.officials || []).map(o => `
@@ -2963,5 +3084,16 @@
       }
     });
   </script>
+
+  <!-- EVENT MEDIA GALLERY MODAL -->
+  <div class="modal-bg" id="evGalleryModal">
+    <div class="modal-box" style="max-width:720px;">
+      <div class="modal-head">
+        <div class="modal-head-left"><button type="button" class="btn-back" onclick="closeModal('evGalleryModal')">← Back</button><h4 id="evGalTitle">Event Media Gallery</h4></div>
+        <button class="modal-x" onclick="closeModal('evGalleryModal')">×</button>
+      </div>
+      <div class="modal-body" id="evGalBody" style="display:flex;flex-direction:column;gap:14px;max-height:75vh;overflow-y:auto;"></div>
+    </div>
+  </div>
 </body>
 </html>
