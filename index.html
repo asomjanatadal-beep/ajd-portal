@@ -835,10 +835,30 @@
                   <div class="form-group"><label class="form-label">Date *</label><input type="date" class="form-control" id="ev_date" required /></div>
                   <div class="form-group"><label class="form-label">Time</label><input class="form-control" id="ev_time" placeholder="10:30 AM" /></div>
                   <div class="form-group"><label class="form-label">Venue *</label><input class="form-control" id="ev_venue" required /></div>
-                  <div class="form-group full"><label class="form-label">Description</label><textarea class="form-control" id="ev_desc"></textarea></div>
+                  <div class="form-group full"><label class="form-label">Description</label><textarea class="form-control" id="ev_desc" placeholder="Event agenda, speakers, gathering details..."></textarea></div>
+                  <div class="form-group">
+                    <label class="form-label">Banner / Photo (Optional, Max 10 MB)</label>
+                    <input type="file" class="form-control" id="ev_banner" accept="image/*" onchange="onEvBannerSelect(this)" />
+                    <img id="ev_bannerPreview" style="display:none;margin-top:8px;width:100%;max-height:140px;object-fit:cover;border-radius:8px;border:1px solid var(--slate-200);" alt="Banner preview" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Short Video (Optional, Max 25 MB)</label>
+                    <input type="file" class="form-control" id="ev_video" accept="video/mp4,video/webm" onchange="onEvVideoSelect(this)" />
+                    <video id="ev_videoPreview" controls style="display:none;margin-top:8px;width:100%;max-height:140px;border-radius:8px;border:1px solid var(--slate-200);"></video>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">External Link / Large Video Link (YouTube, Google Drive, Live Stream, News)</label>
+                    <input type="url" class="form-control" id="ev_link" placeholder="https://youtube.com/... or https://drive.google.com/..." />
+                  </div>
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm">Publish Event</button>
+                <button type="submit" class="btn btn-primary btn-sm" id="btnPublishEvent">Publish Event</button>
               </form>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Title</th><th>Date / Venue</th><th>Level</th><th>Media</th><th>Action</th></tr></thead>
+                  <tbody id="adminEventsBody"><tr><td colspan="5" style="text-align:center;padding:16px;">Loading events...</td></tr></tbody>
+                </table>
+              </div>
             </div>
 
             <div class="admin-subpane" id="subGriev">
@@ -1680,15 +1700,40 @@
     async function loadEvents() {
       const res = await apiPost({ action: "getEvents" });
       const evs = res.events || [];
+      const ab = document.getElementById("adminEventsBody");
+      if (ab) {
+        ab.innerHTML = evs.length ? evs.map(ev => {
+          const mediaTags = [
+            ev.bannerUrl ? `<a href="${esc(ev.bannerUrl)}" target="_blank" class="badge badge-ok" style="text-decoration:none;">Banner</a>` : "",
+            ev.videoUrl ? `<a href="${esc(ev.videoUrl)}" target="_blank" class="badge badge-info" style="text-decoration:none;">Video</a>` : "",
+            ev.mediaLink ? `<a href="${esc(ev.mediaLink)}" target="_blank" class="badge badge-wait" style="text-decoration:none;">Link</a>` : ""
+          ].filter(Boolean).join(" ") || "—";
+          return `<tr>
+            <td><strong>${esc(ev.title)}</strong></td>
+            <td>${esc(ev.eventDate)}${ev.eventTime ? " • " + esc(ev.eventTime) : ""}<br><small>${esc(ev.venue || "")}</small></td>
+            <td>${esc(ev.level || "Central")}${ev.district ? "<br><small>" + esc(ev.district) + "</small>" : ""}</td>
+            <td>${mediaTags}</td>
+            <td><button class="btn btn-outline btn-sm" style="color:var(--red-600);border-color:var(--red-600);" onclick="deleteEvent('${esc(ev.eventId)}')">Delete</button></td>
+          </tr>`;
+        }).join("") : '<tr><td colspan="5" style="text-align:center;padding:16px;">No events published yet.</td></tr>';
+      }
       if (!evs.length) return;
-      const html = evs.slice(0, 6).map(ev => `
+      const html = evs.slice(0, 6).map(ev => {
+        const banner = ev.bannerUrl ? `<a href="${esc(ev.bannerUrl)}" target="_blank"><img src="${esc(ev.bannerUrl)}" alt="${esc(ev.title)}" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px;border:1px solid var(--slate-100);" onerror="this.style.display='none'" /></a>` : "";
+        const btns = [
+          ev.videoUrl ? `<a href="${esc(ev.videoUrl)}" target="_blank" class="btn btn-navy btn-sm">▶ Watch Video</a>` : "",
+          ev.mediaLink ? `<a href="${esc(ev.mediaLink)}" target="_blank" class="btn btn-primary btn-sm">🔗 View Link</a>` : ""
+        ].filter(Boolean).join(" ");
+        return `
         <div class="card">
+          ${banner}
           <span class="badge badge-info" style="margin-bottom:6px;">${esc(ev.level || "Central")} • ${esc(ev.district || "Assam")}</span>
           <h4>${esc(ev.title)}</h4>
           <p>${esc(ev.eventDate)} ${ev.eventTime ? "• " + esc(ev.eventTime) : ""}<br>${ev.venue ? "📍 " + esc(ev.venue) : ""}</p>
           <p style="margin-top:6px;">${esc(ev.description || "")}</p>
-        </div>
-      `).join("");
+          ${btns ? `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">${btns}</div>` : ""}
+        </div>`;
+      }).join("");
       document.getElementById("publicEventsGrid").innerHTML = html;
       const dg = document.getElementById("dashEventsGrid");
       if (dg) dg.innerHTML = html;
@@ -2637,11 +2682,58 @@
       for (let i = 0; i < chars.length; i++) arr[i] = chars.charCodeAt(i);
       window.open(URL.createObjectURL(new Blob([arr], { type: res.mimeType || "application/octet-stream" })), "_blank");
     }
+    let evBannerB64 = "", evVideoB64 = "", evVideoMime = "";
+    async function onEvBannerSelect(input) {
+      const f = input.files?.[0];
+      const prev = document.getElementById("ev_bannerPreview");
+      evBannerB64 = "";
+      if (!f) { prev.style.display = "none"; return; }
+      if (f.size > 10 * 1024 * 1024) { showToast("Banner must be under 10 MB.", true); input.value = ""; prev.style.display = "none"; return; }
+      evBannerB64 = await compressImage(f, 1400, 0.82);
+      prev.src = "data:image/jpeg;base64," + evBannerB64;
+      prev.style.display = "block";
+    }
+    function onEvVideoSelect(input) {
+      const f = input.files?.[0];
+      const prev = document.getElementById("ev_videoPreview");
+      evVideoB64 = ""; evVideoMime = "";
+      if (!f) { prev.style.display = "none"; return; }
+      if (f.size > 25 * 1024 * 1024) { showToast("Short video must be under 25 MB. Use the Link field for larger videos.", true); input.value = ""; prev.style.display = "none"; return; }
+      const r = new FileReader();
+      r.onload = () => {
+        evVideoB64 = String(r.result).split(",")[1] || "";
+        evVideoMime = f.type || "video/mp4";
+        prev.src = URL.createObjectURL(f);
+        prev.style.display = "block";
+      };
+      r.readAsDataURL(f);
+    }
     async function submitEvent(e) {
       e.preventDefault();
-      const res = await apiPost({ action:"createEvent", sessionToken, title:ev_title.value, level:ev_level.value, district:ev_district.value, block:"", eventDate:ev_date.value, eventTime:ev_time.value, venue:ev_venue.value, description:ev_desc.value });
-      showToast(res.error || "Event published!", !!res.error);
-      if (!res.error) { e.target.reset(); loadEvents(); }
+      const btn = document.getElementById("btnPublishEvent");
+      btn.disabled = true; btn.textContent = "Publishing...";
+      const res = await apiPost({
+        action:"createEvent", sessionToken,
+        title:ev_title.value, level:ev_level.value, district:ev_district.value, block:"",
+        eventDate:ev_date.value, eventTime:ev_time.value, venue:ev_venue.value, description:ev_desc.value,
+        bannerBase64:evBannerB64, videoBase64:evVideoB64, videoMimeType:evVideoMime,
+        mediaLink:(document.getElementById("ev_link")?.value || "").trim()
+      });
+      btn.disabled = false; btn.textContent = "Publish Event";
+      showToast(res.error || "Event published with media!", !!res.error);
+      if (!res.error) {
+        e.target.reset();
+        evBannerB64 = ""; evVideoB64 = ""; evVideoMime = "";
+        document.getElementById("ev_bannerPreview").style.display = "none";
+        document.getElementById("ev_videoPreview").style.display = "none";
+        loadEvents();
+      }
+    }
+    async function deleteEvent(eventId) {
+      if (!confirm("Delete this published event?")) return;
+      const res = await apiPost({ action:"deleteEvent", sessionToken, eventId });
+      showToast(res.error || "Event deleted.", !!res.error);
+      if (!res.error) loadEvents();
     }
     async function loadOfficials() {
       const res = await apiPost({ action:"getOfficials", sessionToken });
